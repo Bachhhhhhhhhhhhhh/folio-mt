@@ -153,6 +153,11 @@ node scripts/secret-scan.mjs
 
 ## Kiểm tra lại ngày 22/12/2026
 
-Kết nối Google Drive của phiên hardening trả 404 khi đọc metadata của ROOT_A, ROOT_B, mục lục và tracker. Trạng thái hiện tại là BLOCKED. Các tổng số trước đó là số liệu bàn giao. Phiên này chưa xác minh lại số tệp và số trang, chưa làm mới tracker và chưa duyệt quyền nhập mục nào.
+Kết nối Google Drive của phiên hardening trả 404 khi đọc metadata của ROOT_A, ROOT_B, mục lục và tracker. Phiên trình duyệt đã đăng nhập đọc được hai root và xác nhận:
 
-Hai chế độ dry-run và reconcile trên manifest mẫu báo 8 mục phát hiện, 7 mục duy nhất, 1 trùng, 1 loại trừ riêng tư, 2 hạn chế, 1 chờ duyệt và 0 nhập. Bước tiếp theo là sử dụng kết nối Drive có quyền Viewer cho đúng bốn nguồn, kiểm kê chỉ đọc và đối soát với catalogue staging.
+- ROOT_A hiển thị 12 mục trực tiếp, gồm thư mục 00B và tài liệu mục lục. Nhánh CV 03 giữ ngoài kiểm kê nội dung.
+- ROOT_B hiển thị 13 PDF và breadcrumb xác nhận thuộc ROOT_A. Giữ một bản ghi canonical cho mỗi tệp.
+- Nhánh 00 hiển thị 28 PDF, tăng 8 so với số 20 ghi trong báo cáo bàn giao. Chưa đối chiếu ID và revision để nhận diện từng tệp thay đổi.
+- Tổng số trang vật lý đã xác minh và quyền nhập từng mục vẫn chưa có. Tracker chưa được đọc lại. Chưa có mục nào được nhập.
+
+Hai chế độ dry-run và reconcile trên manifest mẫu báo 8 mục phát hiện, 7 mục duy nhất, 1 trùng, 1 loại trừ riêng tư, 2 hạn chế, 1 chờ duyệt và 0 nhập. Bước tiếp theo là dùng kết nối Drive API có quyền đọc đúng bốn nguồn, kiểm kê chỉ đọc và đối soát với catalogue staging.

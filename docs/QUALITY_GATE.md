@@ -11,7 +11,7 @@ Trạng thái là kết quả của checkpoint trên nhánh hardening. Fixture l
 | TODAY-01 | Dashboard | Kiểm thử fixture đã mở CTA. NOT_RUN cho toàn bộ dữ liệu và trường hợp rỗng. |
 | ROAD-01 | Lộ trình | Kiểm thử fixture đã lưu mục tiêu. NOT_RUN cho toàn bộ vòng đời milestone. |
 | LIB-01 | Thư viện | Kiểm thử fixture tìm không dấu, bookmark, highlight và đọc tiếp. BLOCKED cho PDF/Drive được duyệt. |
-| IMP-01 | Drive import | BLOCKED. Hai root và hai nguồn chỉ mục trả 404. Dry-run/reconcile mẫu không ghi dữ liệu. |
+| IMP-01 | Drive import | BLOCKED. Kết nối API trả 404. Đã kiểm tra danh sách lớp đầu của hai root bằng trình duyệt. Chờ đối soát đệ quy, quyền và trang vật lý. |
 | TRACK-01 | Tracker | Fixture chạy trên Chromium. BLOCKED cho đối soát chương trình và link chính thức. |
 | QUIZ-01 | Practice | NOT_RUN toàn bộ practice, giải thích và kỹ năng. |
 | QUIZ-02 | Timed mock | Fixture kiểm tra đáp án ẩn và chấm điểm. NOT_RUN toàn bộ deadline/reload trên cloud. |

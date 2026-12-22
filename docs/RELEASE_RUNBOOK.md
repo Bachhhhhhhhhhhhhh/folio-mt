@@ -1,6 +1,6 @@
 # Phát hành Folio MT
 
-Trạng thái hiện tại **NO_GO**. Nhánh xét duyệt dùng `feat/folio-mt-build` làm base vì đây là nhánh mặc định đã xác minh trên GitHub. GitHub Deployments chưa trả về bản triển khai nào để đối chiếu với Vercel.
+Trạng thái hiện tại **NO_GO**. Nhánh xét duyệt dùng `feat/folio-mt-build` làm base vì đây là nhánh mặc định đã xác minh trên GitHub. GitHub Deployments chưa trả về bản triển khai. Dashboard Vercel không tìm thấy dự án Folio trong phạm vi đang truy cập. Project Supabase duy nhất hiện thấy đang tạm dừng và chưa có liên kết được xác minh với Folio.
 
 ## Chuẩn bị staging
 

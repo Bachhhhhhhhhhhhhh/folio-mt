@@ -4,10 +4,10 @@
 
 **NO_GO cho web production và phát hành native.** Baseline đã đọc từ GitHub là commit `679d282049d404e229c96aed942bfd99c583e386` trên nhánh mặc định `feat/folio-mt-build`. Các thay đổi ở `codex/production-hardening` bổ sung đường kết nối PostgreSQL/Storage cố định cho cloud, luồng xác thực native qua API, PWA offline, CI browser và điều chỉnh Expo SDK.
 
-- GitHub đọc được repo và chạy Actions. GitHub Deployments chưa có bản ghi để đối chiếu. Vercel CLI đang đăng xuất và dashboard yêu cầu đăng nhập. Preview, production URL và SHA deploy chưa được xác minh.
+- GitHub đọc được repo và chạy Actions. GitHub Deployments chưa có bản ghi. Dashboard Vercel đã mở được bằng tài khoản được cấp quyền, nhưng tìm “folio” không có kết quả và trình chọn phạm vi chỉ hiện nhóm cá nhân. Supabase chỉ liệt kê project BACH đã tạm dừng từ 22/06/2025 và dashboard báo không thể khôi phục tại chỗ. Chưa thấy liên kết BACH với Folio, project staging hoặc URL triển khai.
 - Migration `0003_hosted_runtime.sql` và `0004_private_cv_storage.sql` chỉ nằm trong nhánh xét duyệt. Chưa áp dụng lên dự án Supabase và chưa xác minh backup hoặc restore từ dữ liệu từ xa.
-- Kết nối Drive trả 404 cho ROOT_A, ROOT_B, mục lục và tracker. Số liệu dưới đây là số liệu bàn giao. [Đối soát nguồn](./SOURCE_IMPORT.md)
-- Cần xác định project Vercel/Supabase staging và hai tài khoản test có quyền trước khi chứng minh OAuth, Data API, private Storage và đồng bộ đa thiết bị. Cần quyền Viewer đúng bốn nguồn Drive để đối soát. Native ký, cài và launch còn chờ EAS project/quyền signing đã xác minh.
+- Kết nối Drive trả 404 cho bốn nguồn, nhưng trình duyệt đã mở được hai root. ROOT_A hiện 12 mục trực tiếp, ROOT_B lồng trong ROOT_A có 13 PDF, nhánh 00 hiện 28 PDF so với 20 theo lần bàn giao. Các tổng số đệ quy và tracker vẫn là số liệu bàn giao. [Đối soát nguồn](./SOURCE_IMPORT.md)
+- Cần xác định project Vercel/Supabase staging và hai tài khoản test có quyền trước khi chứng minh OAuth, Data API, private Storage và đồng bộ đa thiết bị. Cần kết nối Drive API với tài khoản đọc được nguồn để chạy lại kiểm kê đầy đủ và đối soát tracker. Native ký, cài và launch còn chờ EAS project/quyền signing đã xác minh.
 
 [Ma trận nghiệm thu](./QUALITY_GATE.md) · [Kết quả QA](./QA.md) · [Bảo mật](./SECURITY_REPORT.md) · [Runbook](./RELEASE_RUNBOOK.md)
 
