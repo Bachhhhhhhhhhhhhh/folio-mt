@@ -6,7 +6,7 @@ Trạng thái là kết quả của checkpoint trên nhánh hardening. Fixture l
 | --- | --- | --- |
 | AUTH-01 | Google OAuth | BLOCKED. Chưa xác minh được project, callback và consent trên staging. |
 | ACL-01 | Tenant isolation | BLOCKED cho Supabase Data API. RLS PGlite và browser fixture kiểm tra từ nhiều tài khoản. |
-| ACL-02 | Group và Storage | BLOCKED cho Storage thật. Có kiểm thử RLS nhóm và CV fixture. |
+| ACL-02 | Group và Storage | BLOCKED cho Storage thật. Có kiểm thử RLS nhóm, CV qua Chromium và migration Storage với bảng mô phỏng trên PostgreSQL/PGlite. |
 | SYNC-01 | Nhiều thiết bị | BLOCKED trên cloud. Chromium đã chạy hai context cùng UID trên fixture. |
 | TODAY-01 | Dashboard | Kiểm thử fixture đã mở CTA. NOT_RUN cho toàn bộ dữ liệu và trường hợp rỗng. |
 | ROAD-01 | Lộ trình | Kiểm thử fixture đã lưu mục tiêu. NOT_RUN cho toàn bộ vòng đời milestone. |

@@ -43,7 +43,7 @@ Windows, Node.js 24.12.0, pnpm 10.34.10 và Chromium Playwright. Mọi tài kho�
 | --- | --- |
 | `pnpm install --frozen-lockfile` | Baseline cài được từ lockfile, exit 0. CI xác nhận lại với lockfile mới. |
 | `pnpm typecheck`, `pnpm lint`, `pnpm build` | Xem lần chạy của PR. |
-| `pnpm test` | 14/14, exit 0. Thêm ca kiểm tra cấp profile trên role riêng và giữ nguyên membership hiện có. |
+| `pnpm test` | 15 bài unit/RLS. Lần bổ sung policy Storage đạt 9/9 bài RLS, gồm Storage bucket mô phỏng trên PGlite và quyền truy cập sau khi thu hồi membership. |
 | `pnpm test:e2e` | 5/5, exit 0 ở lần kiểm tra hardening. Gồm CV riêng tư, thay file, thu hồi link cũ, Chrome responsive 1440–320 px và Axe trong các tuyến có mặt trong suite. |
 | `next start` + Chromium, cổng 3101 | Exit 0. Fixture HTTP 403, chuyển hướng khi chưa đăng nhập, 3 PNG manifest, service worker active, mất mạng hiện trang công khai và cache không chứa URL riêng. |
 | `pnpm inventory:dry-run`, `pnpm inventory:reconcile` | Exit 0 trên manifest mẫu, 0 nhập. |
