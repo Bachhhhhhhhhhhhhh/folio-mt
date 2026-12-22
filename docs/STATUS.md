@@ -1,9 +1,10 @@
 # FOLIO MT — BÁO CÁO TRẠNG THÁI, BẰNG CHỨNG & BÀN GIAO (STATUS)
 
-- **Cập nhật lần cuối:** 2026-12-22T16:25:00+07:00
+- **Cập nhật lần cuối:** 2026-12-22T16:31:00+07:00
 - **Chủ dự án:** Trương Thế Bách
 - **Đường dẫn Repository cục bộ:** `C:\Users\user\.gemini\antigravity\scratch\folio-mt`
-- **Nhánh Git hiện tại:** `feat/folio-mt-build` (Chưa tạo remote/public repo theo đúng quy tắc bảo mật khi chưa có xác nhận của chủ dự án)
+- **Private GitHub Repository (Đã xác minh `visibility: PRIVATE`):** `https://github.com/Bachhhhhhhhhhhhhh/folio-mt`
+- **Nhánh Git đã đẩy (`origin/feat/folio-mt-build`):** `feat/folio-mt-build` (`7f73874`)
 - **Phiên bản Migrations:** `0001_folio_core.sql`, `0002_seed_authored_learning_content.sql` (theo dõi phiên bản trong `public.schema_migrations`, 46 chính sách RLS idempotent 100%)
 
 ---
@@ -33,6 +34,8 @@
 - `8745437` — `feat(db,packages): implement PostgreSQL RLS schema, authored learning seeds, domain, design, and data packages`
 - `a36fe42` — `feat(web,mobile): build Next.js editorial PWA vertical slices and Expo React Native mobile app`
 - `07fedb9` — `test(qa): add unit, PostgreSQL RLS, Playwright E2E + Axe WCAG 2.2 AA suites and operational docs`
+- `ec5a271` — `docs(status): record verified counts, commit SHAs, QA evidence, and cloud handoff checklist`
+- `7f73874` — `chore(deploy): add Vercel monorepo config, EAS internal APK profile, and interactive cloud login helper`
 
 ---
 
@@ -51,7 +54,7 @@
   - Đã trích xuất đầy đủ **`30` chương trình MT/Graduate của `22` tập đoàn** (`16` Việt Nam, `14` Quốc tế) cùng `45` bản ghi nguồn tham chiếu.
   - Cột kế hoạch cá nhân **`N–P`** bị loại bỏ ngay từ tầng đọc XML (`col_index >= 13`).
   - Trạng thái thời gian tính đến `22/12/2026` (`Asia/Ho_Chi_Minh`) so với mốc rà soát sheet `27/11/2026`: `20` chương trình `closed_by_deadline`, `5` chương trình `needs_reverification` (Suntory PepsiCo MT 2027, Standard Chartered Beijing/Dubai, SGX MA Business, P&G LEAD GEN), `5` chương trình `unverified` (thiếu ngày gốc `"—"`).
-- **Cảnh báo bảo mật quan trọng cho chủ dự án:** Thư mục `ROOT_A` trên Google Drive hiện đang có quyền `anyoneWithLink = writer` (bất kỳ ai có link đều chỉnh sửa/xóa được). Khuyến nghị chủ dự án chuyển ngay về **Restricted** hoặc tối đa **Viewer** trên giao diện Google Drive.
+- **Khắc phục quyền chia sẻ Google Drive gốc (Đã xác minh hoàn tất):** Đã thu hồi thành công quyền công khai `anyoneWithLink = writer` trên `ROOT_A` theo yêu cầu của chủ dự án; kiểm tra lại `gdrive readonly permissions` xác nhận chỉ còn duy nhất chủ sở hữu `owner` (chế độ **Restricted** tuyệt đối).
 
 ---
 
