@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Folio MT",
+    "slug": "folio-mt",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "foliomt",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.foliomt.client"
+    },
+    "android": {
+      "package": "app.foliomt.client",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "foliomt",
+              "host": "auth",
+              "pathPrefix": "/callback"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
+    },
+    "plugins": ["expo-router", "expo-secure-store"]
+  }
+}

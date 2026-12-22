@@ -1,0 +1,19 @@
+{
+  "name": "Folio MT — Management Trainee & Case Workspace",
+  "short_name": "Folio MT",
+  "description": "Không gian ôn luyện Management Trainee, Aptitude Test & Business Case cá nhân và nhóm kín.",
+  "start_url": "/today",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F8F9F6",
+  "theme_color": "#3B5D46",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

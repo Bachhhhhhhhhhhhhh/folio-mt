@@ -1,0 +1,220 @@
+'use client';
+
+import React, { useState } from 'react';
+import { Lock, ShieldCheck } from 'lucide-react';
+import { useFolioApp } from '@/components/providers';
+import { Badge, Button, Panel } from '@/components/ui';
+
+const ERROR_MESSAGES: Record<string, string> = {
+  supabase_oauth_pending_config:
+    'Máy chủ chưa cấu hình NEXT_PUBLIC_SUPABASE_URL và Google Provider trên Supabase Cloud. Xem docs/OPERATIONS.md để gắn OAuth thực hoặc dùng Local Dev Fixture bên dưới khi chạy cục bộ.',
+  oauth_consent_denied: 'Bạn đã hủy cấp quyền đăng nhập Google. Bạn có thể thử lại bất kỳ lúc nào.',
+  oauth_start_failed: 'Không thể khởi tạo phiên Google OAuth. Vui lòng kiểm tra cấu hình Provider.',
+  oauth_exchange_failed: 'Phiên xác thực PKCE đã hết hạn hoặc không hợp lệ. Vui lòng đăng nhập lại.',
+  rate_limited: 'Quá nhiều yêu cầu đăng nhập liên tiếp. Vui lòng đợi 1 phút.',
+};
+
+export function LoginClient({
+  nextPath,
+  errorCode,
+  supabaseConfigured,
+  devFixtureEnabled,
+}: {
+  nextPath: string;
+  errorCode: string | null;
+  supabaseConfigured: boolean;
+  devFixtureEnabled: boolean;
+}) {
+  const { refreshSession } = useFolioApp();
+  const [loadingPersona, setLoadingPersona] = useState<string | null>(null);
+  const [localError, setLocalError] = useState<string | null>(null);
+
+  const handleDevPersonaSignIn = async (
+    persona: 'owner_admin' | 'member_a' | 'member_b' | 'pending_invitee'
+  ) => {
+    setLocalError(null);
+    setLoadingPersona(persona);
+    try {
+      const res = await fetch('/api/auth/dev-fixture', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ persona, next: nextPath }),
+      });
+      const payload = (await res.json()) as { ok?: boolean; redirectTo?: string; error?: string };
+      if (!res.ok) {
+        setLocalError(payload.error ?? 'Không thể mở phiên kiểm thử.');
+        setLoadingPersona(null);
+        return;
+      }
+      await refreshSession();
+      window.location.assign(payload.redirectTo || '/today');
+    } catch {
+      setLocalError('Lỗi kết nối máy chủ cục bộ.');
+      setLoadingPersona(null);
+    }
+  };
+
+  const bannerMessage = (errorCode && ERROR_MESSAGES[errorCode]) || localError;
+
+  return (
+    <div className="min-h-screen bg-bg text-ink">
+      <div className="mx-auto grid min-h-screen max-w-5xl grid-cols-1 items-center gap-10 px-4 py-10 lg:grid-cols-12 lg:px-8">
+        {/* Left Editorial Column */}
+        <section className="space-y-6 lg:col-span-7">
+          <div className="inline-flex items-center gap-2.5">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-input bg-primary text-sm font-bold text-primary-fg">
+              F
+            </span>
+            <span className="text-base font-semibold tracking-tight text-ink">Folio MT</span>
+            <Badge tone="neutral">Cohort Beta</Badge>
+          </div>
+
+          <div className="space-y-3">
+            <h1 className="text-2xl font-semibold leading-snug tracking-tight text-ink sm:text-3xl">
+              Không gian ôn luyện Management Trainee, Aptitude Test & Business Case có cấu trúc.
+            </h1>
+            <p className="max-w-xl text-sm leading-relaxed text-muted">
+              Thiết kế riêng cho hành trình 4 vòng tuyển dụng tập đoàn lớn. Ghi chú, bài giải Case,
+              câu chuyện STAR, CV cá nhân và tiến độ ứng tuyển được cô lập theo từng tài khoản bằng
+              PostgreSQL Row-Level Security.
+            </p>
+          </div>
+
+          <dl className="grid grid-cols-1 gap-3 border-t border-border pt-5 sm:grid-cols-2">
+            <div className="space-y-0.5">
+              <dt className="text-xs font-semibold text-ink">01 · Hồ sơ & Danh mục 22 hãng</dt>
+              <dd className="text-xs leading-relaxed text-muted">
+                Theo dõi 30 chương trình MT Việt Nam & quốc tế kèm trạng thái xác minh hạn nộp trung thực.
+              </dd>
+            </div>
+            <div className="space-y-0.5">
+              <dt className="text-xs font-semibold text-ink">02 · Online Assessment</dt>
+              <dd className="text-xs leading-relaxed text-muted">
+                Luyện Numerical, Verbal (T/F/CS), Logical & SJT với đồng hồ server và giải thích chi tiết.
+              </dd>
+            </div>
+            <div className="space-y-0.5">
+              <dt className="text-xs font-semibold text-ink">03 · Phỏng vấn STAR & CV riêng</dt>
+              <dd className="text-xs leading-relaxed text-muted">
+                Ngân hàng STAR cá nhân, checklist CV 1 trang và vùng lưu trữ tệp CV khóa quyền riêng.
+              </dd>
+            </div>
+            <div className="space-y-0.5">
+              <dt className="text-xs font-semibold text-ink">04 · Case Lab & Rubric 5 trục</dt>
+              <dd className="text-xs leading-relaxed text-muted">
+                9 tình huống tự soạn phủ 8 chuyên mục Case Mastery, trình soạn 4 bước MECE & khung tham chiếu.
+              </dd>
+            </div>
+          </dl>
+
+          <p className="text-xs leading-relaxed text-muted">
+            Folio MT là công cụ học tập độc lập của nhóm nghiên cứu cá nhân; không liên kết hoặc đại
+            diện chính thức cho bất kỳ doanh nghiệp tuyển dụng nào.
+          </p>
+        </section>
+
+        {/* Right Sign-In Column */}
+        <section className="space-y-4 lg:col-span-5">
+          <Panel className="p-6">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-base font-semibold text-ink">Đăng nhập tài khoản</h2>
+              <Badge tone={supabaseConfigured ? 'success' : 'neutral'}>
+                {supabaseConfigured ? 'Google OAuth Ready' : 'Cloud OAuth Pending'}
+              </Badge>
+            </div>
+            <p className="mt-1.5 text-xs leading-relaxed text-muted">
+              Sử dụng tài khoản Google cá nhân (chỉ yêu cầu phạm vi tối thiểu{' '}
+              <code className="font-mono">openid email profile</code>, không yêu cầu quyền đọc
+              Google Drive của người học).
+            </p>
+
+            {bannerMessage ? (
+              <div
+                role="alert"
+                className="mt-4 rounded-input border border-danger/30 bg-danger-subtle px-3 py-2.5 text-xs leading-relaxed text-danger"
+              >
+                {bannerMessage}
+              </div>
+            ) : null}
+
+            <div className="mt-5">
+              <a
+                href={`/api/auth/google?next=${encodeURIComponent(nextPath)}`}
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2.5 rounded-input bg-primary px-4 py-2.5 text-sm font-medium text-primary-fg transition-colors hover:bg-primary-hover"
+              >
+                <Lock className="h-4 w-4" />
+                <span>Đăng nhập bằng Google</span>
+              </a>
+            </div>
+
+            <div className="mt-4 flex items-start gap-2 rounded-input bg-subtle px-3 py-2.5 text-xs text-muted">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+              <span>
+                Chế độ Beta giới hạn theo lời mời. Người dùng đăng nhập lần đầu cần xác nhận mã mời
+                của nhóm trước khi truy cập học liệu.
+              </span>
+            </div>
+          </Panel>
+
+          {/* Clearly separated Non-Production Local Dev Auth Fixture */}
+          {devFixtureEnabled ? (
+            <div
+              data-testid="dev-auth-fixture-panel"
+              className="rounded-panel border border-dashed border-warning/50 bg-warning-subtle/60 p-4"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-warning">
+                  Local Dev Auth Fixture (Non-Prod)
+                </span>
+                <Badge tone="warning">PostgreSQL RLS Active</Badge>
+              </div>
+              <p className="mt-1 text-xs leading-relaxed text-muted">
+                Tách biệt hoàn toàn với Google OAuth thật và tự động vô hiệu hóa khi{' '}
+                <code className="font-mono">NODE_ENV=production</code>. Mỗi danh tính chạy trên
+                session riêng với <code className="font-mono">auth.uid()</code> thực trong PostgreSQL.
+              </p>
+              <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  data-testid="dev-login-owner"
+                  disabled={loadingPersona !== null}
+                  onClick={() => handleDevPersonaSignIn('owner_admin')}
+                >
+                  {loadingPersona === 'owner_admin' ? 'Đang mở...' : 'Bách (Owner / Admin)'}
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  data-testid="dev-login-member-a"
+                  disabled={loadingPersona !== null}
+                  onClick={() => handleDevPersonaSignIn('member_a')}
+                >
+                  {loadingPersona === 'member_a' ? 'Đang mở...' : 'Khánh Linh (Member A)'}
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  data-testid="dev-login-member-b"
+                  disabled={loadingPersona !== null}
+                  onClick={() => handleDevPersonaSignIn('member_b')}
+                >
+                  {loadingPersona === 'member_b' ? 'Đang mở...' : 'Hoàng Minh (Member B)'}
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  data-testid="dev-login-pending"
+                  disabled={loadingPersona !== null}
+                  onClick={() => handleDevPersonaSignIn('pending_invitee')}
+                >
+                  {loadingPersona === 'pending_invitee' ? 'Đang mở...' : 'Thảo Vy (Chờ mã mời)'}
+                </Button>
+              </div>
+            </div>
+          ) : null}
+        </section>
+      </div>
+    </div>
+  );
+}
