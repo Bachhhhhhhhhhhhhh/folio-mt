@@ -8,7 +8,7 @@ Nền tảng ôn thi **Management Trainee (MT)**, **Aptitude Test** và **Busine
 
 ```text
 apps/web              Next.js 16 App Router, TypeScript, Tailwind CSS, PWA Service Worker
-apps/mobile           Expo 58 / React Native 0.89, Expo Router, SecureStore PKCE Auth
+apps/mobile           Expo 58 / React Native 0.88, Expo Router, SecureStore PKCE Auth
 packages/domain       Zod schemas, tìm kiếm tiếng Việt không dấu, khử XSS, SRS, 4-Round engine
 packages/design       Semantic color tokens (WCAG 2.2 AA Light/Dark), i18n VI/EN
 packages/data         Per-user TanStack Query keys, PostgreSQL RLS engine (Supabase + PGlite), Private Storage
@@ -21,10 +21,12 @@ docs/                 PRODUCT_SPEC, DESIGN_SYSTEM, DATA_MODEL, SOURCE_IMPORT, OP
 ## Khởi chạy nhanh
 
 ```powershell
-pnpm install
-Copy-Item .env.example .env.local
+pnpm install --frozen-lockfile
+Copy-Item .env.example apps/web/.env.local
 pnpm test
 pnpm dev
 ```
 
 Mở `http://localhost:3000`. Xem chi tiết cấu hình Google OAuth / Supabase / Vercel / Expo EAS trong [`docs/OPERATIONS.md`](./docs/OPERATIONS.md) và báo cáo trạng thái kiểm chứng tại [`docs/STATUS.md`](./docs/STATUS.md).
+
+Xem [cổng nghiệm thu](./docs/QUALITY_GATE.md) và [runbook phát hành](./docs/RELEASE_RUNBOOK.md) trước khi cấu hình staging hoặc production.

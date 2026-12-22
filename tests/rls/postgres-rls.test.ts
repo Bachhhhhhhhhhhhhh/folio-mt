@@ -65,6 +65,34 @@ describe('PostgreSQL Row-Level Security (RLS), Grading Isolation, Invites & Priv
     if (tempStorageDir) fs.rmSync(tempStorageDir, { recursive: true, force: true });
   });
 
+  it('limits hosted provisioning to verified identities and preserves existing membership', async () => {
+    const unknown = '00000000-0000-4000-a000-00000000000d';
+    const provision = 'SELECT folio_internal.provision_verified_user($1, $2, $3, $4)';
+    await expect(
+      engine.asUser(USER_A, (tx) => tx.query(provision, [USER_A.userId, USER_A.email, null, true]))
+    ).rejects.toThrow();
+    await expect(
+      engine.asServiceRole(async (tx) => {
+        await tx.query('SET LOCAL ROLE folio_runtime');
+        await tx.query(provision, [unknown, 'unknown@folio.test', null, false]);
+      })
+    ).rejects.toThrow('VERIFIED_AUTH_USER_REQUIRED');
+
+    await engine.asServiceRole(async (tx) => {
+      await tx.query(
+        'INSERT INTO auth.users (id, email, email_confirmed_at) VALUES ($1, $2, now())',
+        [unknown, 'verified@folio.test']
+      );
+      await tx.query('SET LOCAL ROLE folio_runtime');
+      await tx.query(provision, [unknown, 'verified@folio.test', 'Verified fixture', false]);
+      await tx.query(provision, [unknown, 'verified@folio.test', 'Different name', true]);
+    });
+    const membership = await engine.asUser({ userId: unknown, email: 'verified@folio.test' }, (tx) =>
+      tx.query('SELECT role, status FROM public.app_memberships WHERE user_id = auth.uid()')
+    );
+    expect(membership.rows).toEqual([{ role: 'member', status: 'pending' }]);
+  });
+
   it('denies anonymous (anon) access to private tables, catalog tables, and answer keys', async () => {
     await expect(
       engine.asAnon((tx) => tx.query('SELECT * FROM public.notes'))

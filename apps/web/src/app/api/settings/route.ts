@@ -1,8 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { ProfileSettingsSchema, sanitizeMarkdown } from '@folio/domain';
-import { deletePrivatePersonalDoc } from '@folio/data/server';
+import { getCvStorage } from '@/lib/server/cv-storage';
 import {
-  getPrivateStorageRootDir,
   isSupabaseCloudConfigured,
   resolveCurrentSession,
 } from '@/lib/server/auth';
@@ -83,22 +82,14 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const storage = await getCvStorage(session);
     await engine.asUser(session, async (tx) => {
+      await tx.query('SELECT id FROM public.profiles WHERE id = auth.uid() FOR UPDATE');
       const cvRes = await tx.query<{ private_cv_storage_key: string | null }>(
         'SELECT private_cv_storage_key FROM public.cv_profiles WHERE owner_id = auth.uid()'
       );
       const key = cvRes.rows[0]?.private_cv_storage_key;
-      if (key) {
-        try {
-          deletePrivatePersonalDoc({
-            storageRootDir: getPrivateStorageRootDir(),
-            requesterId: session.userId,
-            storageKey: key,
-          });
-        } catch {
-          // Ignore missing storage object
-        }
-      }
+      if (key) await storage.remove(key);
 
       for (const tbl of [
         'public.notes',

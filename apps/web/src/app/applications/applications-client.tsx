@@ -114,9 +114,9 @@ export function ApplicationsClient({ userId }: { userId: string }) {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Danh mục 22 tập đoàn · 30 chương trình đã đối chiếu nguồn"
+        eyebrow={data ? programs.length + " chương trình" : undefined}
         title="Theo dõi kỳ tuyển Management Trainee"
-        description="Nguồn dữ liệu được trích xuất từ bảng tổng hợp rà soát ngày 27/11/2026 (múi giờ Asia/Ho_Chi_Minh, đã loại bỏ hoàn toàn cột kế hoạch riêng của chủ tệp). Hệ thống không hiển thị 'đang mở realtime' khi chưa đối chiếu lại cổng tuyển dụng chính thức."
+        description="Đối chiếu ngày rà soát và hạn nộp của từng chương trình với cổng tuyển dụng chính thức."
       />
 
       {/* Filter Bar */}

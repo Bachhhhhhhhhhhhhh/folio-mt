@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, "feat/**"]
   pull_request:
-    branches: [main]
+    branches: [main, "feat/**"]
 
 permissions:
   contents: read
@@ -14,7 +14,6 @@ jobs:
     name: Lint, Typecheck, Unit, RLS & Web Build
     runs-on: ubuntu-latest
     env:
-      NODE_ENV: test
       NEXT_PUBLIC_APP_NAME: Folio MT
       NEXT_PUBLIC_APP_URL: http://localhost:3000
       FOLIO_ENABLE_DEV_AUTH_FIXTURE: "1"
@@ -40,3 +39,9 @@ jobs:
         run: pnpm test
       - name: Build production Next.js web app
         run: pnpm build
+      - name: Verify Expo SDK package versions
+        run: pnpm --filter @folio/mobile exec expo install --check
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Browser smoke and accessibility
+        run: pnpm test:e2e

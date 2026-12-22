@@ -26,7 +26,7 @@ export default defineConfig({
     timeout: 90_000,
     env: {
       FOLIO_ENABLE_DEV_AUTH_FIXTURE: '1',
-      FOLIO_LOCAL_DB_DIR: '.local-data/pglite-e2e',
+      FOLIO_LOCAL_DB_DIR: 'memory://',
       FOLIO_SESSION_SIGNING_SECRET: 'playwright-e2e-isolated-signing-secret-2026',
     },
   },

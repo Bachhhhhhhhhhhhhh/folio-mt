@@ -1,8 +1,15 @@
 import crypto from 'node:crypto';
 import path from 'node:path';
+import { cache } from 'react';
 import { cookies, headers } from 'next/headers';
 import { createServerClient } from '@supabase/ssr';
-import { getSharedPostgresEngine, hashInviteToken, type PostgresRlsEngine } from '@folio/data/server';
+import {
+  getHostedPostgresEngine,
+  getSharedPostgresEngine,
+  hashInviteToken,
+  type PostgresRlsEngine,
+  type WorkspaceDatabase,
+} from '@folio/data/server';
 import type { FolioUserSession } from '@folio/data';
 
 export const DEV_SESSION_COOKIE = 'folio_dev_session';
@@ -42,7 +49,8 @@ export type DevPersonaKey = keyof typeof DEV_FIXTURE_PERSONAS;
 
 export function isSupabaseCloudConfigured(): boolean {
   return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+    process.env.FOLIO_DATABASE_URL &&
+      process.env.NEXT_PUBLIC_SUPABASE_URL &&
       process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY &&
       process.env.NEXT_PUBLIC_SUPABASE_URL.startsWith('https://')
   );
@@ -51,7 +59,10 @@ export function isSupabaseCloudConfigured(): boolean {
 export function isDevAuthFixtureEnabled(): boolean {
   return (
     process.env.NODE_ENV !== 'production' &&
-    process.env.FOLIO_ENABLE_DEV_AUTH_FIXTURE !== '0'
+    process.env.FOLIO_ENABLE_DEV_AUTH_FIXTURE === '1' &&
+    !process.env.NEXT_PUBLIC_SUPABASE_URL &&
+    !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY &&
+    !process.env.FOLIO_DATABASE_URL
   );
 }
 
@@ -137,12 +148,13 @@ export function verifyDevSessionToken(token: string): { userId: string; email: s
   }
 }
 
-export async function createSupabaseServerClient() {
+export async function createSupabaseServerClient(bearer?: string) {
   const cookieStore = await cookies();
   return createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
     {
+      ...(bearer ? { global: { headers: { Authorization: `Bearer ${bearer}` } } } : {}),
       cookies: {
         getAll() {
           return cookieStore.getAll();
@@ -183,57 +195,51 @@ export async function ensureDevBootstrapInvite(engine: PostgresRlsEngine): Promi
   devInviteSeeded = true;
 }
 
-export async function resolveCurrentSession(): Promise<{
-  session: FolioUserSession | null;
-  engine: PostgresRlsEngine;
-}> {
-  const engine = getSharedPostgresEngine();
-  await engine.init();
+type ResolvedSession =
+  | { session: null; engine: null }
+  | { session: FolioUserSession; engine: WorkspaceDatabase };
+
+export const resolveCurrentSession = cache(async (): Promise<ResolvedSession> => {
+  let engine: WorkspaceDatabase;
 
   let verifiedIdentity: {
     userId: string;
     email: string;
-    displayName?: string;
     authMode: 'supabase_google_oauth' | 'dev_local_fixture';
   } | null = null;
 
-  // 1. Live Supabase OAuth Session (when configured)
   if (isSupabaseCloudConfigured()) {
-    try {
-      const supabase = await createSupabaseServerClient();
-      const { data } = await supabase.auth.getUser();
-      if (data?.user && data.user.email) {
-        const bootstrapEmails = (process.env.FOLIO_BOOTSTRAP_ADMIN_EMAILS ?? '')
-          .split(',')
-          .map((e) => e.trim().toLowerCase())
-          .filter(Boolean);
-        const isBootstrapAdmin = bootstrapEmails.includes(data.user.email.toLowerCase());
+    const supabase = await createSupabaseServerClient();
+    const authorization = (await headers()).get('authorization');
+    const bearer = authorization?.startsWith('Bearer ') ? authorization.slice(7).trim() : undefined;
+    if (authorization && !bearer) return { session: null, engine: null };
 
-        await engine.provisionVerifiedUser({
-          userId: data.user.id,
-          email: data.user.email,
-          displayName:
-            (data.user.user_metadata?.full_name as string | undefined) ??
-            data.user.email.split('@')[0],
-          grantInitialMembership: isBootstrapAdmin
-            ? { role: 'admin', status: 'active' }
-            : undefined,
-        });
-
-        verifiedIdentity = {
-          userId: data.user.id,
-          email: data.user.email.toLowerCase(),
-          authMode: 'supabase_google_oauth',
-        };
-      }
-    } catch {
-      // Fall through cleanly
+    const { data, error } = await supabase.auth.getUser(bearer);
+    const user = data?.user;
+    if (error || !user?.email || !user.email_confirmed_at || user.app_metadata.provider !== 'google') {
+      return { session: null, engine: null };
     }
-  }
 
-  // 2. Non-Production Local Dev Auth Fixture (Cookie or Authorization Bearer for Expo Mobile local test)
-  if (!verifiedIdentity && isDevAuthFixtureEnabled()) {
-    await ensureDevBootstrapInvite(engine);
+    const email = user.email.toLowerCase();
+    const bootstrapEmails = (process.env.FOLIO_BOOTSTRAP_ADMIN_EMAILS ?? '')
+      .split(',')
+      .map((value) => value.trim().toLowerCase())
+      .filter(Boolean);
+    engine = getHostedPostgresEngine(process.env.FOLIO_DATABASE_URL!);
+    const fullName = user.user_metadata?.full_name;
+    await engine.provisionVerifiedUser({
+      userId: user.id,
+      email,
+      displayName: typeof fullName === 'string' ? fullName : undefined,
+      grantInitialMembership: bootstrapEmails.includes(email)
+        ? { role: 'admin', status: 'active' }
+        : undefined,
+    });
+    verifiedIdentity = { userId: user.id, email, authMode: 'supabase_google_oauth' };
+  } else if (isDevAuthFixtureEnabled()) {
+    const localEngine = getSharedPostgresEngine();
+    engine = localEngine;
+    await ensureDevBootstrapInvite(localEngine);
     const cookieStore = await cookies();
     const headerStore = await headers();
     const cookieToken = cookieStore.get(DEV_SESSION_COOKIE)?.value;
@@ -251,10 +257,12 @@ export async function resolveCurrentSession(): Promise<{
         };
       }
     }
+  } else {
+    return { session: null, engine: null };
   }
 
   if (!verifiedIdentity) {
-    return { session: null, engine };
+    return { session: null, engine: null };
   }
 
   // Hydrate profile & membership strictly under PostgreSQL RLS as this authenticated user
@@ -286,7 +294,7 @@ export async function resolveCurrentSession(): Promise<{
   );
 
   if (!hydrated.profile) {
-    return { session: null, engine };
+    return { session: null, engine: null };
   }
 
   return {
@@ -304,7 +312,7 @@ export async function resolveCurrentSession(): Promise<{
       authMode: verifiedIdentity.authMode,
     },
   };
-}
+});
 
 export function getPrivateStorageRootDir(): string {
   let curr = process.cwd();

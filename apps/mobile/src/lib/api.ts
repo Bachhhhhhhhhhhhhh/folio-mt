@@ -402,7 +402,7 @@ async function buildMobileAuthHeaders(): Promise<Record<string, string>> {
     }
   }
 
-  const devBearer = await getStoredDevBearerToken();
+  const devBearer = __DEV__ ? await getStoredDevBearerToken() : null;
   if (devBearer) {
     headers.Authorization = `Bearer ${devBearer}`;
   }

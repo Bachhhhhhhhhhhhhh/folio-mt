@@ -149,3 +149,10 @@ node scripts/import-dry-run.mjs --reconcile
 # 7. Quét bảo mật toàn bộ repo (đảm bảo 0 Drive ID thực, 0 API key/JWT service_role, 0 tên tệp CV cá nhân)
 node scripts/secret-scan.mjs
 ```
+
+
+## Kiểm tra lại ngày 22/12/2026
+
+Kết nối Google Drive của phiên hardening trả 404 khi đọc metadata của ROOT_A, ROOT_B, mục lục và tracker. Trạng thái hiện tại là BLOCKED. Các tổng số trước đó là số liệu bàn giao. Phiên này chưa xác minh lại số tệp và số trang, chưa làm mới tracker và chưa duyệt quyền nhập mục nào.
+
+Hai chế độ dry-run và reconcile trên manifest mẫu báo 8 mục phát hiện, 7 mục duy nhất, 1 trùng, 1 loại trừ riêng tư, 2 hạn chế, 1 chờ duyệt và 0 nhập. Bước tiếp theo là sử dụng kết nối Drive có quyền Viewer cho đúng bốn nguồn, kiểm kê chỉ đọc và đối soát với catalogue staging.

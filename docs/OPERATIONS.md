@@ -9,7 +9,7 @@ Yêu cầu: **Node.js >= 20.11**, **pnpm 10+**, **Python 3.10+** (chỉ dùng th
 pnpm install
 
 # 2. Sao chép tệp cấu hình mẫu
-Copy-Item .env.example .env.local
+Copy-Item .env.example apps/web/.env.local
 
 # 3. Chạy kiểm tra rò rỉ khóa & ID riêng tư
 pnpm security:scan
@@ -28,15 +28,9 @@ pnpm dev:mobile
 
 ## 2. Kết nối Supabase Cloud & Google OAuth 2.0 Thật (Staging / Production)
 
-### Bước 2.1 — Khởi tạo Supabase Project (Free Tier)
-1. Đăng nhập Supabase Dashboard → Tạo project tại region **Singapore (`ap-southeast-1`)**.
-2. Mở SQL Editor hoặc dùng `supabase db push` để chạy lần lượt:
-   - `supabase/migrations/0001_folio_core.sql`
-   - `supabase/migrations/0002_seed_authored_learning_content.sql`
-3. Tạo 2 Private Storage Buckets (tắt cờ *Public bucket*):
-   - `personal-docs` (giới hạn 5 MB, chỉ MIME `application/pdf` và `application/vnd.openxmlformats-officedocument.wordprocessingml.document`).
-   - `group-approved`.
-4. Lấy `Project URL` và `Publishable / Anon Key` điền vào `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+### Bước 2.1 — Chuẩn bị project hiện có
+
+Dùng [runbook phát hành](./RELEASE_RUNBOOK.md) để đối chiếu Vercel, Supabase, migration, bucket và quyền truy cập môi trường. Cấu hình `FOLIO_DATABASE_URL` chỉ trên máy chủ. Đặt các biến `EXPO_PUBLIC_*` trong phạm vi app Expo, dùng project Auth và API của cùng môi trường.
 
 ### Bước 2.2 — Cấu hình Google Cloud OAuth Consent & Credentials
 1. Trong Google Cloud Console → **OAuth consent screen**:

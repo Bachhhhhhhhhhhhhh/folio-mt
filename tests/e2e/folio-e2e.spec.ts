@@ -175,6 +175,41 @@ test.describe('Folio MT End-to-End Vertical Slices, Multi-Device Sync, RLS Isola
     await contextB.close();
   });
 
+  test('Keeps CV downloads private and invalidates an old link after replacement', async ({ browser }) => {
+    const owner = await browser.newContext();
+    const other = await browser.newContext();
+    const api = '/api/interview/cv-upload';
+    try {
+      for (const [context, persona] of [[owner, 'member_a'], [other, 'member_b']] as const) {
+        const login = await context.request.post('/api/auth/dev-fixture', { data: { persona } });
+        expect(login.ok()).toBeTruthy();
+      }
+
+      const upload = (name: string, bytes: string) => owner.request.post(api, {
+        multipart: { file: { name, mimeType: 'application/pdf', buffer: Buffer.from(bytes) } },
+      });
+
+      expect((await upload('fixture.pdf', '%PDF-1.4\nfirst fixture')).ok()).toBeTruthy();
+      const first = await owner.request.get(api);
+      expect(first.ok()).toBeTruthy();
+      const { signedUrl } = await first.json();
+      expect((await other.request.get(signedUrl)).status()).toBe(403);
+      expect(await (await owner.request.get(signedUrl)).text()).toContain('first fixture');
+
+      expect((await upload('fixture.pdf', '%PDF-1.4\nreplacement fixture')).ok()).toBeTruthy();
+      expect((await owner.request.get(signedUrl)).ok()).toBeFalsy();
+      const current = await owner.request.get(api);
+      const { signedUrl: currentUrl } = await current.json();
+      expect(await (await owner.request.get(currentUrl)).text()).toContain('replacement fixture');
+      expect((await owner.request.delete(api)).ok()).toBeTruthy();
+      expect((await owner.request.get(currentUrl)).ok()).toBeFalsy();
+    } finally {
+      await owner.request.delete(api).catch(() => {});
+      await owner.close();
+      await other.close();
+    }
+  });
+
   test('3. Passes Axe WCAG 2.2 AA accessibility and has zero horizontal overflow across 6 required viewports (1440 down to 320px)', async ({
     page,
   }) => {

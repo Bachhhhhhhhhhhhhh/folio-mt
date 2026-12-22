@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-const MAX_CV_BYTES = 5 * 1024 * 1024; // 5 MB
+export const MAX_CV_BYTES = 5 * 1024 * 1024; // 5 MB
 
 export interface ValidatedUploadResult {
   storageKey: string;
@@ -12,12 +12,8 @@ export interface ValidatedUploadResult {
   sha256: string;
 }
 
-/**
- * Validates magic bytes (%PDF- or PK\x03\x04 DOCX without VBA macros), blocks HTML/SVG/EXE/macros,
- * and writes strictly inside isolated private bucket namespace `personal-docs/<ownerId>/...`.
- */
-export function storePrivatePersonalDoc(params: {
-  storageRootDir: string;
+/** Checks the file header and filename before generating a private object key. */
+export function preparePrivatePersonalDoc(params: {
   ownerId: string;
   originalFilename: string;
   bytes: Buffer;
@@ -74,12 +70,8 @@ export function storePrivatePersonalDoc(params: {
 
   const safeFilename = `${baseClean}${ext}`;
   const sha256 = crypto.createHash('sha256').update(params.bytes).digest('hex');
-  const objectName = `${Date.now()}-${sha256.slice(0, 12)}-${safeFilename}`;
+  const objectName = `${Date.now()}-${sha256.slice(0, 12)}-${crypto.randomUUID()}-${safeFilename}`;
   const storageKey = `personal-docs/${params.ownerId}/${objectName}`;
-
-  const ownerDir = path.join(params.storageRootDir, 'personal-docs', params.ownerId);
-  fs.mkdirSync(ownerDir, { recursive: true });
-  fs.writeFileSync(path.join(ownerDir, objectName), params.bytes, { mode: 0o600 });
 
   return {
     storageKey,
@@ -88,6 +80,19 @@ export function storePrivatePersonalDoc(params: {
     byteSize: params.bytes.byteLength,
     sha256,
   };
+}
+
+export function storePrivatePersonalDoc(params: {
+  storageRootDir: string;
+  ownerId: string;
+  originalFilename: string;
+  bytes: Buffer;
+}): ValidatedUploadResult {
+  const doc = preparePrivatePersonalDoc(params);
+  const filePath = path.join(params.storageRootDir, doc.storageKey);
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  fs.writeFileSync(filePath, params.bytes, { mode: 0o600, flag: 'wx' });
+  return doc;
 }
 
 export function createSignedStorageToken(params: {

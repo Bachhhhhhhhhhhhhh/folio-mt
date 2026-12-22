@@ -34,3 +34,22 @@
 
 1. **Google OAuth thật trên môi trường Cloud:** Mã nguồn PKCE SSR (`apps/web`) và System Browser Deep-link (`apps/mobile`) đã hoàn thiện, nhưng chưa bấm consent Google thực tế vì chưa được cấp khóa Supabase Cloud & Google OAuth Client của chủ dự án.
 2. **File cài đặt nhị phân đã ký (`.apk` / TestFlight `.ipa`):** Mã nguồn gốc React Native/Expo (`apps/mobile`) đã vượt qua kiểm tra kiểu tĩnh và cấu hình SDK 58, nhưng máy trạm Windows cục bộ không có macOS/Xcode cho iOS và chưa đăng nhập tài khoản EAS của chủ dự án để ký cloud binary.
+
+## Kiểm thử nhánh production hardening — 22/12/2026
+
+Windows, Node.js 24.12.0, pnpm 10.34.10 và Chromium Playwright. Mọi tài khoản, hoạt động đọc và CV trong suite là fixture. Chạy PostgreSQL/PGlite cục bộ.
+
+| Lệnh hoặc phép thử | Kết quả |
+| --- | --- |
+| `pnpm install --frozen-lockfile` | Baseline cài được từ lockfile, exit 0. CI xác nhận lại với lockfile mới. |
+| `pnpm typecheck`, `pnpm lint`, `pnpm build` | Xem lần chạy của PR. |
+| `pnpm test` | 14/14, exit 0. Thêm ca kiểm tra cấp profile trên role riêng và giữ nguyên membership hiện có. |
+| `pnpm test:e2e` | 5/5, exit 0 ở lần kiểm tra hardening. Gồm CV riêng tư, thay file, thu hồi link cũ, Chrome responsive 1440–320 px và Axe trong các tuyến có mặt trong suite. |
+| `next start` + Chromium, cổng 3101 | Exit 0. Fixture HTTP 403, chuyển hướng khi chưa đăng nhập, 3 PNG manifest, service worker active, mất mạng hiện trang công khai và cache không chứa URL riêng. |
+| `pnpm inventory:dry-run`, `pnpm inventory:reconcile` | Exit 0 trên manifest mẫu, 0 nhập. |
+| `pnpm audit --prod`, `pnpm security:scan` | Chạy trên lockfile và mã đã stage trước PR. |
+| Expo `config --type public` | SDK 58.0.0, scheme `foliomt`. |
+| Expo Doctor | Exit 0, 20/20 sau khi sửa schema và đưa phụ thuộc về phiên bản SDK hỗ trợ. |
+| `expo export --platform android --platform ios` | Exit 0, xuất được hai Hermes bundle. Kiểm thử cài đặt và signing chờ thiết bị/EAS. |
+
+Playwright lưu 17 ảnh trong `.local-data/qa-screenshots/`. Đã xem desktop Today, Tracker mobile dark và Today tại 320 px. Các ảnh là màn hình fixture Chromium. Hiệu năng, WebKit/thiết bị thật, cloud OAuth, backup/restore và PostgreSQL/Storage trực tuyến vẫn chờ kiểm thử trong môi trường tương ứng.

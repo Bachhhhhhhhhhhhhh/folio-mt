@@ -28,7 +28,6 @@ export async function GET(request: NextRequest) {
       redirectTo: `${appUrl}/auth/callback?next=${encodeURIComponent(next)}`,
       scopes: 'openid email profile',
       queryParams: {
-        access_type: 'offline',
         prompt: 'select_account',
       },
     },

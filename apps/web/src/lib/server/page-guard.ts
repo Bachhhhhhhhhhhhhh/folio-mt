@@ -1,11 +1,11 @@
 import { redirect } from 'next/navigation';
 import { isDevAuthFixtureEnabled, resolveCurrentSession } from '@/lib/server/auth';
 import type { FolioUserSession } from '@folio/data';
-import type { PostgresRlsEngine } from '@folio/data/server';
+import type { WorkspaceDatabase } from '@folio/data/server';
 
 export async function requireProtectedPageSession(nextPath: string): Promise<{
   session: FolioUserSession;
-  engine: PostgresRlsEngine;
+  engine: WorkspaceDatabase;
   isPendingInvite: boolean;
   isDevFixture: boolean;
 }> {

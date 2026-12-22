@@ -16,6 +16,35 @@ export interface QueryExecutor {
   ): Promise<{ rows: T[]; affectedRows?: number }>;
 }
 
+export interface VerifiedUser {
+  userId: string;
+  email: string;
+  displayName?: string;
+  grantInitialMembership?: { role: 'member' | 'admin'; status: 'pending' | 'active' | 'revoked' };
+}
+
+export interface WorkspaceDatabase {
+  provisionVerifiedUser(user: VerifiedUser): Promise<void>;
+  asUser<T>(user: DbAuthContext, run: (tx: QueryExecutor) => Promise<T>): Promise<T>;
+}
+
+export async function setAuthenticatedContext(tx: QueryExecutor, ctx: DbAuthContext): Promise<void> {
+  const claimsJson = JSON.stringify({
+    sub: ctx.userId,
+    email: ctx.email.toLowerCase(),
+    role: 'authenticated',
+  });
+  await tx.query(
+    `SELECT
+       set_config('request.jwt.claim.sub', $1, true),
+       set_config('request.jwt.claim.email', $2, true),
+       set_config('request.jwt.claim.role', 'authenticated', true),
+       set_config('request.jwt.claims', $3, true)`,
+    [ctx.userId, ctx.email.toLowerCase(), claimsJson]
+  );
+  await tx.query('SET LOCAL ROLE authenticated;');
+}
+
 export interface TrackerProgramSeedItem {
   program_key: string;
   company_slug: string;
@@ -150,6 +179,7 @@ export class PostgresRlsEngine {
         );
       }
 
+      await this.db.exec("GRANT SELECT, INSERT, UPDATE ON auth.users TO service_role");
       await this.seedPublicTrackerIfPresent();
       await this.seedSanitizedImportSummaryIfPresent();
       this.initialized = true;
@@ -435,12 +465,7 @@ export class PostgresRlsEngine {
    * Provisions or refreshes a verified user identity upon OAuth callback or test fixture login.
    * Does NOT grant role elevation from user metadata; membership must come from explicit param or invite.
    */
-  async provisionVerifiedUser(params: {
-    userId: string;
-    email: string;
-    displayName?: string;
-    grantInitialMembership?: { role: 'member' | 'admin'; status: 'pending' | 'active' | 'revoked' };
-  }): Promise<void> {
+  async provisionVerifiedUser(params: VerifiedUser): Promise<void> {
     await this.init();
     await this.withLock(async () => {
       await this.db.transaction(async (tx: Transaction) => {
@@ -514,20 +539,7 @@ export class PostgresRlsEngine {
     await this.init();
     return this.withLock(async () =>
       this.db.transaction(async (tx: Transaction) => {
-        const claimsJson = JSON.stringify({
-          sub: ctx.userId,
-          email: ctx.email.toLowerCase(),
-          role: 'authenticated',
-        });
-        await tx.query(
-          `SELECT
-             set_config('request.jwt.claim.sub', $1, true),
-             set_config('request.jwt.claim.email', $2, true),
-             set_config('request.jwt.claim.role', 'authenticated', true),
-             set_config('request.jwt.claims', $3, true)`,
-          [ctx.userId, ctx.email.toLowerCase(), claimsJson]
-        );
-        await tx.exec('SET LOCAL ROLE authenticated;');
+        await setAuthenticatedContext(tx, ctx);
         return fn(tx as unknown as QueryExecutor);
       })
     );

@@ -24,7 +24,6 @@ import {
   getDefaultMobileApiBaseUrl,
   getMobileSupabaseClient,
   getStoredDevApiBaseUrl,
-  getStoredDevBearerToken,
   getStoredThemePreference,
   isMobileSupabaseConfigured,
   launchSystemBrowserGooglePkce,
@@ -102,72 +101,12 @@ export function MobileAuthProvider({ children }: { children: React.ReactNode }) 
     async (overrideBaseUrl?: string): Promise<FolioUserSession | null> => {
       const clientApi = overrideBaseUrl ? createMobileApi(overrideBaseUrl) : api;
 
-      // 1. Check Supabase PKCE session in SecureStore when cloud credentials are configured
-      const supabase = getMobileSupabaseClient();
-      if (supabase) {
-        const { data } = await supabase.auth.getUser();
-        if (data?.user?.email) {
-          try {
-            const backendSessionRes = await clientApi.getSession();
-            if (backendSessionRes.session) {
-              applyAuthenticatedSession(backendSessionRes.session);
-              return backendSessionRes.session;
-            }
-          } catch {
-            // Hydrate directly from Supabase RLS profile + membership tables when backend is separate
-          }
-
-          const [profRes, memRes] = await Promise.all([
-            supabase
-              .from('profiles')
-              .select('display_name, locale, timezone, theme_preference, onboarding_completed')
-              .eq('id', data.user.id)
-              .maybeSingle(),
-            supabase
-              .from('app_memberships')
-              .select('role, status')
-              .eq('user_id', data.user.id)
-              .maybeSingle(),
-          ]);
-
-          const sbSession: FolioUserSession = {
-            userId: data.user.id,
-            email: data.user.email.toLowerCase(),
-            displayName:
-              (profRes.data?.display_name as string | undefined) ??
-              (data.user.user_metadata?.full_name as string | undefined) ??
-              data.user.email.split('@')[0] ??
-              'Ứng viên MT',
-            role: (memRes.data?.role as 'member' | 'admin' | undefined) ?? 'member',
-            membershipStatus:
-              (memRes.data?.status as 'pending' | 'active' | 'revoked' | undefined) ?? 'pending',
-            locale: (profRes.data?.locale as 'vi' | 'en' | undefined) ?? 'vi',
-            timezone: (profRes.data?.timezone as string | undefined) ?? 'Asia/Ho_Chi_Minh',
-            themePreference:
-              (profRes.data?.theme_preference as ThemePreference | undefined) ?? 'system',
-            onboardingCompleted: Boolean(profRes.data?.onboarding_completed),
-            authMode: 'supabase_google_oauth',
-          };
-
-          applyAuthenticatedSession(sbSession);
-          return sbSession;
-        }
-      }
-
-      // 2. In __DEV__, check stored local Next.js PostgreSQL RLS Bearer token
-      if (__DEV__) {
-        const storedBearer = await getStoredDevBearerToken();
-        if (storedBearer) {
-          try {
-            const res = await clientApi.getSession();
-            if (res.session) {
-              applyAuthenticatedSession(res.session);
-              return res.session;
-            }
-          } catch {
-            // Local dev server offline or token expired
-          }
-        }
+      try {
+        const { session: nextSession } = await clientApi.getSession();
+        applyAuthenticatedSession(nextSession);
+        return nextSession;
+      } catch {
+        // The workspace API is the authority for profile and membership.
       }
 
       applyAuthenticatedSession(null);

@@ -84,7 +84,7 @@ export function LoginClient({
             <div className="space-y-0.5">
               <dt className="text-xs font-semibold text-ink">01 · Hồ sơ & Danh mục 22 hãng</dt>
               <dd className="text-xs leading-relaxed text-muted">
-                Theo dõi 30 chương trình MT Việt Nam & quốc tế kèm trạng thái xác minh hạn nộp trung thực.
+                Theo dõi chương trình MT Việt Nam và quốc tế với hạn nộp và nguồn tham chiếu.
               </dd>
             </div>
             <div className="space-y-0.5">

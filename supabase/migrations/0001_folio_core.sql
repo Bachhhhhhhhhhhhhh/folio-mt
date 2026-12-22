@@ -34,39 +34,55 @@ CREATE TABLE IF NOT EXISTS auth.users (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE OR REPLACE FUNCTION auth.uid()
-RETURNS UUID
-LANGUAGE sql
-STABLE
-AS $$
-  SELECT COALESCE(
-    NULLIF(current_setting('request.jwt.claim.sub', true), ''),
-    (NULLIF(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub')
-  )::uuid;
-$$;
+DO $compatibility$
+BEGIN
+  IF to_regprocedure('auth.uid()') IS NULL THEN
+    EXECUTE $definition$
+    CREATE FUNCTION auth.uid()
+    RETURNS UUID
+    LANGUAGE sql
+    STABLE
+    AS $$
+      SELECT COALESCE(
+        NULLIF(current_setting('request.jwt.claim.sub', true), ''),
+        (NULLIF(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub')
+      )::uuid;
+    $$;
+    $definition$;
+  END IF;
 
-CREATE OR REPLACE FUNCTION auth.email()
-RETURNS TEXT
-LANGUAGE sql
-STABLE
-AS $$
-  SELECT COALESCE(
-    NULLIF(current_setting('request.jwt.claim.email', true), ''),
-    (NULLIF(current_setting('request.jwt.claims', true), '')::jsonb ->> 'email')
-  );
-$$;
+  IF to_regprocedure('auth.email()') IS NULL THEN
+    EXECUTE $definition$
+    CREATE FUNCTION auth.email()
+    RETURNS TEXT
+    LANGUAGE sql
+    STABLE
+    AS $$
+      SELECT COALESCE(
+        NULLIF(current_setting('request.jwt.claim.email', true), ''),
+        (NULLIF(current_setting('request.jwt.claims', true), '')::jsonb ->> 'email')
+      );
+    $$;
+    $definition$;
+  END IF;
 
-CREATE OR REPLACE FUNCTION auth.role()
-RETURNS TEXT
-LANGUAGE sql
-STABLE
-AS $$
-  SELECT COALESCE(
-    NULLIF(current_setting('request.jwt.claim.role', true), ''),
-    (NULLIF(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role'),
-    current_user
-  );
-$$;
+  IF to_regprocedure('auth.role()') IS NULL THEN
+    EXECUTE $definition$
+    CREATE FUNCTION auth.role()
+    RETURNS TEXT
+    LANGUAGE sql
+    STABLE
+    AS $$
+      SELECT COALESCE(
+        NULLIF(current_setting('request.jwt.claim.role', true), ''),
+        (NULLIF(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role'),
+        current_user
+      );
+    $$;
+    $definition$;
+  END IF;
+END
+$compatibility$;
 
 GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
 GRANT USAGE ON SCHEMA auth TO anon, authenticated, service_role;
@@ -975,7 +991,6 @@ GRANT SELECT ON
 TO authenticated;
 
 -- Service role full access for migrations/seeds/auth provisioning
-GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA auth TO service_role;
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO service_role;
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA private_grading TO service_role;
 

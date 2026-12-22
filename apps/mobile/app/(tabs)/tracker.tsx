@@ -33,7 +33,7 @@ export default function MobileTrackerScreen() {
   const [query, setQuery] = useState('');
   const [market, setMarket] = useState<'all' | 'Việt Nam' | 'Quốc tế'>('all');
 
-  const { data } = useQuery({
+  const { data, isLoading, isError } = useQuery({
     queryKey: folioQueryKeys.applications(userId),
     enabled: Boolean(session),
     queryFn: () => api.getApplications(),
@@ -61,9 +61,9 @@ export default function MobileTrackerScreen() {
 
   return (
     <ScreenShell
-      eyebrow="22 tập đoàn · 30 chương trình"
+      eyebrow={data ? filtered.length + " chương trình" : undefined}
       title="Theo dõi kỳ tuyển MT"
-      subtitle="Nguồn rà soát ngày 27/11/2026 (Asia/Ho_Chi_Minh). Luôn đối chiếu lại trên cổng tuyển dụng chính thức."
+      subtitle="Đối chiếu hạn nộp với cổng tuyển dụng chính thức."
     >
       <EditorialTextInput
         placeholder="Tìm tập đoàn, chương trình, ngành..."
@@ -81,6 +81,14 @@ export default function MobileTrackerScreen() {
           />
         ))}
       </View>
+
+      {isLoading ? <Text style={{ color: colors.textSecondary }}>Đang tải chương trình…</Text> : null}
+      {isError ? <Text style={{ color: colors.textSecondary }}>Không tải được danh mục.</Text> : null}
+      {data && !isError && filtered.length === 0 ? (
+        <Text style={{ color: colors.textSecondary }}>
+          {data.programs.length ? 'Không có chương trình phù hợp.' : 'Danh mục chưa có chương trình.'}
+        </Text>
+      ) : null}
 
       {filtered.map((prog) => {
         const currentApp = appMap.get(prog.id);
@@ -103,12 +111,18 @@ export default function MobileTrackerScreen() {
               Ngành: {prog.industry} · Hạn nguồn ghi: {prog.original_deadline_text || 'Chưa xác minh'}
             </Text>
 
+            {prog.source_reviewed_at ? (
+              <Text style={[styles.metaText, { color: colors.textSecondary }]}>
+                Nguồn rà soát {prog.source_reviewed_at.split('-').reverse().join('/')}
+              </Text>
+            ) : null}
+
             <StatusBadge
               label={
                 prog.verification_status === 'needs_reverification'
-                  ? 'Cần đối chiếu cổng chính thức (rà soát 27/11/2026)'
+                  ? 'Cần đối chiếu cổng chính thức'
                   : prog.verification_status === 'closed_by_deadline'
-                    ? 'Đã qua hạn ghi nhận (rà soát 27/11/2026)'
+                    ? 'Đã qua hạn ghi nhận'
                     : 'Chưa xác minh lịch mới'
               }
               tone={prog.verification_status === 'needs_reverification' ? 'warning' : 'neutral'}

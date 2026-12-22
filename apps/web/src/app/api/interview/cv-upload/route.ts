@@ -1,16 +1,14 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import {
   createSignedStorageToken,
-  deletePrivatePersonalDoc,
-  readPrivatePersonalDoc,
-  storePrivatePersonalDoc,
+  MAX_CV_BYTES,
   verifySignedStorageToken,
 } from '@folio/data/server';
 import {
-  getPrivateStorageRootDir,
   getStorageSigningSecret,
   resolveCurrentSession,
 } from '@/lib/server/auth';
+import { getCvStorage } from '@/lib/server/cv-storage';
 
 export async function POST(request: NextRequest) {
   const { session, engine } = await resolveCurrentSession();
@@ -24,64 +22,61 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Vui lòng chọn tệp PDF hoặc DOCX hợp lệ.' }, { status: 400 });
   }
 
+  if (file.size > MAX_CV_BYTES) {
+    return NextResponse.json({ error: 'Tệp vượt quá giới hạn 5 MB.' }, { status: 413 });
+  }
+  const storage = await getCvStorage(session);
+  let newKey: string | undefined;
   try {
     const bytes = Buffer.from(await file.arrayBuffer());
-    const storageRootDir = getPrivateStorageRootDir();
-    const uploaded = storePrivatePersonalDoc({
-      storageRootDir,
-      ownerId: session.userId,
-      originalFilename: file.name,
-      bytes,
-    });
-
-    await engine.asUser(session, async (tx) => {
-      // Remove previous private file if replaced
+    const uploaded = await storage.put(file.name, bytes);
+    newKey = uploaded.storageKey;
+    const previousKey = await engine.asUser(session, async (tx) => {
+      await tx.query('SELECT id FROM public.profiles WHERE id = $1 FOR UPDATE', [session.userId]);
       const prev = await tx.query<{ private_cv_storage_key: string | null }>(
         'SELECT private_cv_storage_key FROM public.cv_profiles WHERE owner_id = $1',
         [session.userId]
       );
-      const oldKey = prev.rows[0]?.private_cv_storage_key;
-      if (oldKey) {
-        try {
-          deletePrivatePersonalDoc({
-            storageRootDir,
-            requesterId: session.userId,
-            storageKey: oldKey,
-          });
-        } catch {
-          // Ignore missing previous file
-        }
-      }
 
-      await tx.query(
-        `INSERT INTO public.cv_profiles (
-          owner_id, private_cv_filename, private_cv_storage_key, private_cv_mime, private_cv_bytes, private_cv_sha256, updated_at
-        ) VALUES ($1, $2, $3, $4, $5, $6, now())
-        ON CONFLICT (owner_id) DO UPDATE SET
-          private_cv_filename = EXCLUDED.private_cv_filename,
-          private_cv_storage_key = EXCLUDED.private_cv_storage_key,
-          private_cv_mime = EXCLUDED.private_cv_mime,
-          private_cv_bytes = EXCLUDED.private_cv_bytes,
-          private_cv_sha256 = EXCLUDED.private_cv_sha256,
-          updated_at = now()`,
-        [
-          session.userId,
-          uploaded.safeFilename,
-          uploaded.storageKey,
-          uploaded.mimeType,
-          uploaded.byteSize,
-          uploaded.sha256,
-        ]
-      );
+        await tx.query(
+          `INSERT INTO public.cv_profiles (
+            owner_id, private_cv_filename, private_cv_storage_key, private_cv_mime, private_cv_bytes, private_cv_sha256, updated_at
+          ) VALUES ($1, $2, $3, $4, $5, $6, now())
+          ON CONFLICT (owner_id) DO UPDATE SET
+            private_cv_filename = EXCLUDED.private_cv_filename,
+            private_cv_storage_key = EXCLUDED.private_cv_storage_key,
+            private_cv_mime = EXCLUDED.private_cv_mime,
+            private_cv_bytes = EXCLUDED.private_cv_bytes,
+            private_cv_sha256 = EXCLUDED.private_cv_sha256,
+            updated_at = now()`,
+          [
+            session.userId,
+            uploaded.safeFilename,
+            uploaded.storageKey,
+            uploaded.mimeType,
+            uploaded.byteSize,
+            uploaded.sha256,
+          ]
+        );
+        return prev.rows[0]?.private_cv_storage_key;
     });
 
+    if (previousKey) {
+      await storage.remove(previousKey).catch(() => console.error('FOLIO_CV_PREVIOUS_OBJECT_CLEANUP_FAILED'));
+    }
     return NextResponse.json({
       ok: true,
       filename: uploaded.safeFilename,
       byteSize: uploaded.byteSize,
     });
   } catch (err) {
+    if (newKey) {
+      await storage.remove(newKey).catch(() => console.error('FOLIO_CV_OBJECT_CLEANUP_FAILED'));
+    }
     const code = err instanceof Error ? err.message : 'UPLOAD_FAILED';
+    if (newKey || code === 'CV_STORAGE_UPLOAD_FAILED') {
+      return NextResponse.json({ error: 'Không thể lưu CV. Vui lòng thử lại.' }, { status: 503 });
+    }
     const message = code.includes('TOO_LARGE')
       ? 'Tệp vượt quá giới hạn 5 MB.'
       : code.includes('MACRO')
@@ -137,13 +132,18 @@ export async function GET(request: NextRequest) {
       requesterId: session.userId,
       secret,
     });
-    const bytes = readPrivatePersonalDoc({
-      storageRootDir: getPrivateStorageRootDir(),
-      requesterId: session.userId,
-      storageKey,
+    const current = await engine.asUser(session, async (tx) => {
+      const { rows } = await tx.query(
+        'SELECT 1 FROM public.cv_profiles WHERE owner_id = $1 AND private_cv_storage_key = $2',
+        [session.userId, storageKey]
+      );
+      return rows.length === 1;
     });
+    if (!current) return NextResponse.json({ error: 'NO_PRIVATE_CV' }, { status: 404 });
+    const storage = await getCvStorage(session);
+    const bytes = await storage.read(storageKey);
     const isPdf = storageKey.endsWith('.pdf');
-    return new NextResponse(new Uint8Array(bytes), {
+    return new NextResponse(bytes, {
       headers: {
         'Content-Type': isPdf
           ? 'application/pdf'
@@ -164,18 +164,16 @@ export async function DELETE() {
     return NextResponse.json({ error: 'FORBIDDEN' }, { status: 403 });
   }
 
+  const storage = await getCvStorage(session);
   await engine.asUser(session, async (tx) => {
+    await tx.query('SELECT id FROM public.profiles WHERE id = $1 FOR UPDATE', [session.userId]);
     const res = await tx.query<{ private_cv_storage_key: string | null }>(
       'SELECT private_cv_storage_key FROM public.cv_profiles WHERE owner_id = $1',
       [session.userId]
     );
     const key = res.rows[0]?.private_cv_storage_key;
     if (key) {
-      deletePrivatePersonalDoc({
-        storageRootDir: getPrivateStorageRootDir(),
-        requesterId: session.userId,
-        storageKey: key,
-      });
+      await storage.remove(key);
     }
     await tx.query(
       `UPDATE public.cv_profiles

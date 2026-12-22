@@ -335,7 +335,7 @@ export function TodayClient({
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-sm font-semibold text-ink">Chương trình MT đang theo dõi</h2>
               <Link href="/applications" className="shrink-0 whitespace-nowrap text-xs font-medium text-muted hover:text-ink">
-                30 chương trình →
+                Xem chương trình →
               </Link>
             </div>
 
@@ -345,7 +345,7 @@ export function TodayClient({
                 <Link href="/applications" className="font-medium text-primary underline">
                   Theo dõi MT
                 </Link>{' '}
-                để chọn từ danh mục 22 tập đoàn đã đối chiếu nguồn.
+                để xem các chương trình trong danh mục.
               </p>
             ) : (
               <ul className="mt-3 divide-y divide-border">
