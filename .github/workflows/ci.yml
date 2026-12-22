@@ -1,0 +1,42 @@
+name: Folio MT CI
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lint, Typecheck, Unit, RLS & Web Build
+    runs-on: ubuntu-latest
+    env:
+      NODE_ENV: test
+      NEXT_PUBLIC_APP_NAME: Folio MT
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      FOLIO_ENABLE_DEV_AUTH_FIXTURE: "1"
+      FOLIO_SESSION_SIGNING_SECRET: ci-ephemeral-signing-secret-not-for-prod-32b
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Secret & private-ID leak scan
+        run: pnpm security:scan
+      - name: Typecheck all packages & apps
+        run: pnpm typecheck
+      - name: Lint all packages & apps
+        run: pnpm lint
+      - name: Unit & PostgreSQL RLS integration tests
+        run: pnpm test
+      - name: Build production Next.js web app
+        run: pnpm build

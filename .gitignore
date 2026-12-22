@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+.next/
+out/
+dist/
+build/
+.expo/
+web-build/
+*.tsbuildinfo
+
+# Environment & Secrets (NEVER commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Private local database, Drive manifests & user uploads (NEVER commit private Drive IDs or PII)
+.local-data/
+*.private.json
+*.private.csv
+*.private.md
+
+# Test & QA artifacts
+playwright-report/
+test-results/
+coverage/
+
+# Mobile / Native artifacts
+*.apk
+*.aab
+*.ipa
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# OS
+.DS_Store
+Thumbs.db

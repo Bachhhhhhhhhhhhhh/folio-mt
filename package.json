@@ -1,0 +1,38 @@
+{
+  "name": "folio-mt",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Folio MT — Management Trainee, Business Case & Corporate Assessment Workspace",
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @folio/web dev",
+    "dev:mobile": "pnpm --filter @folio/mobile start",
+    "build": "pnpm --filter @folio/domain build && pnpm --filter @folio/design build && pnpm --filter @folio/data build && pnpm --filter @folio/web build",
+    "lint": "pnpm -r run lint",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:rls": "vitest run tests/rls",
+    "test:e2e": "playwright test",
+    "inventory:dry-run": "node scripts/import-dry-run.mjs --dry-run",
+    "inventory:reconcile": "node scripts/import-dry-run.mjs --reconcile",
+    "security:scan": "node scripts/secret-scan.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@electric-sql/pglite": "^0.6.4",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.13.10",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4",
+    "zod": "^4.6.7"
+  },
+  "pnpm": {
+    "overrides": {
+      "minimatch": ">=11.0.8",
+      "plist": ">=5.0.1"
+    }
+  }
+}
