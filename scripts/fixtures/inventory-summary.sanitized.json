@@ -1,0 +1,404 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-22T04:10:06.637Z",
+  "cli_mode": "dry-run",
+  "manifest_source": "authorized_private_manifest",
+  "privacy_and_security_attestation": {
+    "gdrive_readonly_only": true,
+    "mutations_performed": 0,
+    "contains_private_drive_ids": false,
+    "contains_personal_filenames": false,
+    "folder_03_hard_excluded_without_ls": true,
+    "shortcut_09_out_of_scope_blocked": true,
+    "tracker_personal_columns_n_to_p_excluded": true,
+    "root_a_anyone_with_link_role_detected": "writer",
+    "root_a_security_advisory": "ROOT_A currently has anyoneWithLink=writer on Google Drive. Folio MT executed strictly in readonly mode (0 mutations). Owner should restrict Drive sharing to reader or specific group emails."
+  },
+  "counts": {
+    "discovered": 725,
+    "unique_canonical_entries": 724,
+    "folder_containers_enumerated": 137,
+    "files_discovered": 583,
+    "excluded_private": 1,
+    "restricted": 102,
+    "pending_review": 481,
+    "imported": 0,
+    "duplicate": 1,
+    "inaccessible": 0,
+    "out_of_scope_shortcut": 3,
+    "failed": 0
+  },
+  "reconciliation": {
+    "idempotency_key": "source_id + sha256(md5_checksum|modified_time|bytes|mime_type)",
+    "root_b_nested_in_root_a_deduplicated": true,
+    "newly_imported": 0,
+    "unchanged_idempotent": 0,
+    "updated_revisions": 0,
+    "user_reading_progress_preserved": true,
+    "ledger_imported_total": 481
+  },
+  "pdf_and_archive_safety": {
+    "verified_pdf_page_count_samples": 2,
+    "lazy_metadata_only_pdfs": 186,
+    "zip_archives_metadata_only": 2,
+    "zip_safety_audits": [
+      {
+        "branch_code": "07",
+        "bytes": 1764173,
+        "entry_count": 4,
+        "has_path_traversal": false,
+        "has_zip_bomb_ratio": false,
+        "max_compression_ratio": 1.18,
+        "disallowed_extensions_found": [],
+        "extracted_to_repo": false
+      },
+      {
+        "branch_code": "06",
+        "bytes": 14518787,
+        "entry_count": 4,
+        "has_path_traversal": false,
+        "has_zip_bomb_ratio": false,
+        "max_compression_ratio": 1.2,
+        "disallowed_extensions_found": [],
+        "extracted_to_repo": false
+      }
+    ]
+  },
+  "mime_breakdown": {
+    "application/vnd.google-apps.folder": 138,
+    "application/vnd.google-apps.document": 2,
+    "application/pdf": 188,
+    "application/vnd.google-apps.spreadsheet": 1,
+    "application/zip": 2,
+    "application/octet-stream": 298,
+    "video/mp4": 18,
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": 59,
+    "video/quicktime": 2,
+    "text/plain": 1,
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation": 3,
+    "video/mp2t": 2,
+    "application/msword": 1,
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": 3,
+    "image/png": 1,
+    "image/jpeg": 2,
+    "application/vnd.google-apps.shortcut": 3
+  },
+  "rights_breakdown": {
+    "folder_container_drive_acl": 137,
+    "owner_authored_curated": 1,
+    "private_excluded": 1,
+    "link_only_drive_acl": 22,
+    "pending_owner_review": 457,
+    "restricted_third_party": 102,
+    "owner_curated_public_facts_with_private_cols_stripped": 1,
+    "restricted_external_shortcut": 3
+  },
+  "extraction_breakdown": {
+    "enumerated_root_folder": 1,
+    "exported_markdown_toc": 1,
+    "enumerated_folder": 136,
+    "excluded_no_descend": 1,
+    "metadata_indexed_lazy_pdf": 186,
+    "metadata_and_verified_pdf_header": 2,
+    "workspace_doc_metadata_only": 1,
+    "parsed_25_tabs_cols_a_to_m_only": 1,
+    "archive_metadata_only": 2,
+    "metadata_only_link_acl": 360,
+    "metadata_only_no_copy": 30,
+    "skipped_out_of_scope": 3
+  },
+  "branch_breakdown": {
+    "ROOT": {
+      "branch_code": "ROOT",
+      "label_vi": "Thư mục gốc kho tài liệu MT",
+      "total_entries": 1,
+      "folders": 1,
+      "files": 0,
+      "shortcuts": 0,
+      "pdfs": 0,
+      "zips": 0,
+      "workspace_docs": 0,
+      "other_files": 0,
+      "total_bytes": 0,
+      "status_counts": {
+        "excluded_private": 0,
+        "out_of_scope_shortcut": 0,
+        "restricted": 0,
+        "pending_review": 0,
+        "imported": 0,
+        "folder_container": 1
+      }
+    },
+    "00_TOC": {
+      "branch_code": "00_TOC",
+      "label_vi": "00. Mục lục tổng hợp & Lộ trình ôn MT (Google Doc)",
+      "total_entries": 1,
+      "folders": 0,
+      "files": 1,
+      "shortcuts": 0,
+      "pdfs": 0,
+      "zips": 0,
+      "workspace_docs": 1,
+      "other_files": 0,
+      "total_bytes": 5160,
+      "status_counts": {
+        "excluded_private": 0,
+        "out_of_scope_shortcut": 0,
+        "restricted": 0,
+        "pending_review": 1,
+        "imported": 0,
+        "folder_container": 0
+      }
+    },
+    "00": {
+      "branch_code": "00",
+      "label_vi": "00. Tài liệu Sưu tầm từ Internet (Case Books, Aptitude & MT Guides)",
+      "total_entries": 21,
+      "folders": 1,
+      "files": 20,
+      "shortcuts": 0,
+      "pdfs": 20,
+      "zips": 0,
+      "workspace_docs": 0,
+      "other_files": 0,
+      "total_bytes": 43185978,
+      "status_counts": {
+        "excluded_private": 0,
+        "out_of_scope_shortcut": 0,
+        "restricted": 0,
+        "pending_review": 20,
+        "imported": 0,
+        "folder_container": 1
+      }
+    },
+    "00B": {
+      "branch_code": "00B",
+      "label_vi": "00B. Bộ Đại Toàn Thư Ôn Thi MT Big Corps (Tổng hợp nghìn trang — ROOT_B lồng trong ROOT_A)",
+      "total_entries": 14,
+      "folders": 1,
+      "files": 13,
+      "shortcuts": 0,
+      "pdfs": 13,
+      "zips": 0,
+      "workspace_docs": 0,
+      "other_files": 0,
+      "total_bytes": 49768156,
+      "status_counts": {
+        "excluded_private": 0,
+        "out_of_scope_shortcut": 0,
+        "restricted": 13,
+        "pending_review": 0,
+        "imported": 0,
+        "folder_container": 1
+      }
+    },
+    "01": {
+      "branch_code": "01",
+      "label_vi": "01. Tài liệu MT 2026–2027 (UFLP, SPVB, FLP, Sapo & Tracker 25 tabs)",
+      "total_entries": 10,
+      "folders": 1,
+      "files": 9,
+      "shortcuts": 0,
+      "pdfs": 7,
+      "zips": 0,
+      "workspace_docs": 2,
+      "other_files": 0,
+      "total_bytes": 7391415,
+      "status_counts": {
+        "excluded_private": 0,
+        "out_of_scope_shortcut": 0,
+        "restricted": 0,
+        "pending_review": 9,
+        "imported": 0,
+        "folder_container": 1
+      }
+    },
+    "02": {
+      "branch_code": "02",
+      "label_vi": "02. Ứng Viên Tài Năng (UVTN 2022–2026) & Case Books",
+      "total_entries": 13,
+      "folders": 1,
+      "files": 12,
+      "shortcuts": 0,
+      "pdfs": 12,
+      "zips": 0,
+      "workspace_docs": 0,
+      "other_files": 0,
+      "total_bytes": 37298657,
+      "status_counts": {
+        "excluded_private": 0,
+        "out_of_scope_shortcut": 0,
+        "restricted": 12,
+        "pending_review": 0,
+        "imported": 0,
+        "folder_container": 1
+      }
+    },
+    "03": {
+      "branch_code": "03",
+      "label_vi": "03. Thư mục hồ sơ cá nhân (LOẠI TRỪ CỨNG — Không quét tệp con)",
+      "total_entries": 1,
+      "folders": 1,
+      "files": 0,
+      "shortcuts": 0,
+      "pdfs": 0,
+      "zips": 0,
+      "workspace_docs": 0,
+      "other_files": 0,
+      "total_bytes": 0,
+      "status_counts": {
+        "excluded_private": 1,
+        "out_of_scope_shortcut": 0,
+        "restricted": 0,
+        "pending_review": 0,
+        "imported": 0,
+        "folder_container": 0
+      }
+    },
+    "04": {
+      "branch_code": "04",
+      "label_vi": "04. CASE MASTERY — Kho Case & Thi thử MT (8 chuyên mục)",
+      "total_entries": 374,
+      "folders": 61,
+      "files": 312,
+      "shortcuts": 1,
+      "pdfs": 56,
+      "zips": 0,
+      "workspace_docs": 0,
+      "other_files": 256,
+      "total_bytes": 235890591,
+      "status_counts": {
+        "excluded_private": 0,
+        "out_of_scope_shortcut": 1,
+        "restricted": 0,
+        "pending_review": 312,
+        "imported": 0,
+        "folder_container": 61
+      }
+    },
+    "05": {
+      "branch_code": "05",
+      "label_vi": "05. CASE MASTERY — Khóa học Tomorrow Marketers (Buổi 1–13)",
+      "total_entries": 84,
+      "folders": 16,
+      "files": 68,
+      "shortcuts": 0,
+      "pdfs": 38,
+      "zips": 0,
+      "workspace_docs": 0,
+      "other_files": 30,
+      "total_bytes": 25333375998,
+      "status_counts": {
+        "excluded_private": 0,
+        "out_of_scope_shortcut": 0,
+        "restricted": 68,
+        "pending_review": 0,
+        "imported": 0,
+        "folder_container": 16
+      }
+    },
+    "06": {
+      "branch_code": "06",
+      "label_vi": "06. CASE MASTERY 2 — 80 Đề thi, Bài đạt giải & Assessment Centre",
+      "total_entries": 194,
+      "folders": 53,
+      "files": 140,
+      "shortcuts": 1,
+      "pdfs": 35,
+      "zips": 1,
+      "workspace_docs": 0,
+      "other_files": 104,
+      "total_bytes": 305693832,
+      "status_counts": {
+        "excluded_private": 0,
+        "out_of_scope_shortcut": 1,
+        "restricted": 1,
+        "pending_review": 139,
+        "imported": 0,
+        "folder_container": 53
+      }
+    },
+    "07": {
+      "branch_code": "07",
+      "label_vi": "07. APTITUDE TEST",
+      "total_entries": 3,
+      "folders": 1,
+      "files": 2,
+      "shortcuts": 0,
+      "pdfs": 1,
+      "zips": 1,
+      "workspace_docs": 0,
+      "other_files": 0,
+      "total_bytes": 3011772,
+      "status_counts": {
+        "excluded_private": 0,
+        "out_of_scope_shortcut": 0,
+        "restricted": 2,
+        "pending_review": 0,
+        "imported": 0,
+        "folder_container": 1
+      }
+    },
+    "08": {
+      "branch_code": "08",
+      "label_vi": "08. IQ-EQ & Verbal Reasoning Test",
+      "total_entries": 7,
+      "folders": 1,
+      "files": 6,
+      "shortcuts": 0,
+      "pdfs": 6,
+      "zips": 0,
+      "workspace_docs": 0,
+      "other_files": 0,
+      "total_bytes": 18785518,
+      "status_counts": {
+        "excluded_private": 0,
+        "out_of_scope_shortcut": 0,
+        "restricted": 6,
+        "pending_review": 0,
+        "imported": 0,
+        "folder_container": 1
+      }
+    },
+    "09": {
+      "branch_code": "09",
+      "label_vi": "09. GIẢI CASE STUDY (Shortcut ngoài phạm vi — Chặn duyệt đích)",
+      "total_entries": 1,
+      "folders": 0,
+      "files": 0,
+      "shortcuts": 1,
+      "pdfs": 0,
+      "zips": 0,
+      "workspace_docs": 0,
+      "other_files": 0,
+      "total_bytes": 0,
+      "status_counts": {
+        "excluded_private": 0,
+        "out_of_scope_shortcut": 1,
+        "restricted": 0,
+        "pending_review": 0,
+        "imported": 0,
+        "folder_container": 0
+      }
+    }
+  },
+  "tracker_catalog_summary": {
+    "source_sheet_id": "authorized_tracker_sheet_2026_11_27",
+    "total_tabs": 25,
+    "company_tab_count": 22,
+    "total_programs": 30,
+    "total_sources": 45,
+    "personal_columns_excluded": [
+      "N",
+      "O",
+      "P"
+    ],
+    "source_reviewed_at": "2026-11-27",
+    "reference_evaluated_date": "2026-12-22",
+    "verification_status_breakdown": {
+      "closed_by_deadline": 20,
+      "needs_reverification": 5,
+      "unverified": 5
+    }
+  }
+}

@@ -1,0 +1,3188 @@
+{
+  "schema_version": "1.0.0",
+  "source_sheet_id": "authorized_tracker_sheet_2026_11_27",
+  "workbook_title": "MT & Tài năng trẻ | Việt Nam và quốc tế 2026–2027",
+  "source_reviewed_at": "2026-11-27",
+  "reference_evaluated_date": "2026-12-22",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "fetched_at": "2026-12-22T03:56:00Z",
+  "privacy_attestation": {
+    "personal_columns_excluded": [
+      "N",
+      "O",
+      "P"
+    ],
+    "excluded_column_policy": "Skipped at XML cell parser level in Danh mục (col_index >= 13); zero personal planning values read or stored.",
+    "contains_private_drive_ids": false
+  },
+  "tab_summary": {
+    "total_tabs": 25,
+    "sheet_names": [
+      "Tổng quan",
+      "Danh mục",
+      "Unilever",
+      "Nestlé",
+      "Suntory PepsiCo",
+      "HEINEKEN",
+      "Vinamilk",
+      "Masan Consumer",
+      "Techcombank",
+      "Viettel",
+      "FPT Telecom",
+      "VNG",
+      "L’Oréal",
+      "P&G",
+      "Sea - Shopee",
+      "FrieslandCampina",
+      "DBS",
+      "SGX Group",
+      "AB InBev",
+      "Standard Chartered",
+      "Swire",
+      "Mastercard",
+      "HSBC",
+      "Hang Seng",
+      "Nguồn"
+    ],
+    "company_tab_count": 22,
+    "company_tab_program_counts": {
+      "Unilever": 2,
+      "Nestlé": 2,
+      "Suntory PepsiCo": 3,
+      "HEINEKEN": 2,
+      "Vinamilk": 1,
+      "Masan Consumer": 1,
+      "Techcombank": 1,
+      "Viettel": 1,
+      "FPT Telecom": 1,
+      "VNG": 1,
+      "L’Oréal": 1,
+      "P&G": 1,
+      "Sea - Shopee": 1,
+      "FrieslandCampina": 1,
+      "DBS": 2,
+      "SGX Group": 2,
+      "AB InBev": 1,
+      "Standard Chartered": 2,
+      "Swire": 1,
+      "Mastercard": 1,
+      "HSBC": 1,
+      "Hang Seng": 1
+    },
+    "total_programs": 30,
+    "total_sources": 45,
+    "market_breakdown": {
+      "Việt Nam": 16,
+      "Quốc tế": 14
+    },
+    "original_status_breakdown_2026_11_27": {
+      "Đang mở": 8,
+      "Theo lịch mở": 1,
+      "Lịch cần đối chiếu": 1,
+      "Cần kiểm tra cổng": 2,
+      "Theo dõi": 2,
+      "Kỳ tham chiếu": 1,
+      "Đã đóng": 15
+    },
+    "verification_status_breakdown_2026_12_22": {
+      "closed_by_deadline": 20,
+      "needs_reverification": 5,
+      "unverified": 5
+    }
+  },
+  "overview_tab": {
+    "title": "Chương trình MT & Tài năng trẻ",
+    "subtitle": "Việt Nam và quốc tế   /   Kỳ tuyển 2026–2027   /   Rà soát 27.11.2026",
+    "kpis_as_of_review_date": {
+      "total_programs": 30,
+      "vietnam_programs": 16,
+      "international_programs": 14,
+      "reported_open_on_2026_11_27": 8,
+      "reviewed_at": "2026-11-27"
+    },
+    "usage_notes": [
+      "1. Lọc tab Danh mục theo thị trường, loại chương trình và trạng thái. Mở tab công ty để đọc yêu cầu theo đúng kỳ tuyển.",
+      "2. Dùng cột Tiến độ cá nhân, Ngày nhắc và Ghi chú cá nhân để theo dõi hồ sơ. Ngày nhắc là ô nhập thủ công.",
+      "3. “Đang mở” dựa trên lịch công bố tại ngày rà soát. Một số cổng tuyển cuốn chiếu có thể đóng sớm. “—” hoặc ô ngày trống là chưa xác minh.",
+      "4. MT = Management Trainee. MA = Management Associate. Graduate, Fresher và thực tập tài năng được ghi theo tên và cấp độ thực tế."
+    ],
+    "company_directory": [
+      {
+        "tab_name": "Unilever",
+        "company_name": "Unilever",
+        "program_count": 2
+      },
+      {
+        "tab_name": "Nestlé",
+        "company_name": "Nestlé Việt Nam",
+        "program_count": 2
+      },
+      {
+        "tab_name": "Suntory PepsiCo",
+        "company_name": "Suntory PepsiCo Việt Nam",
+        "program_count": 3
+      },
+      {
+        "tab_name": "HEINEKEN",
+        "company_name": "HEINEKEN Việt Nam",
+        "program_count": 2
+      },
+      {
+        "tab_name": "Vinamilk",
+        "company_name": "Vinamilk",
+        "program_count": 1
+      },
+      {
+        "tab_name": "Masan Consumer",
+        "company_name": "Masan Consumer",
+        "program_count": 1
+      },
+      {
+        "tab_name": "Techcombank",
+        "company_name": "Techcombank",
+        "program_count": 1
+      },
+      {
+        "tab_name": "Viettel",
+        "company_name": "Viettel Group",
+        "program_count": 1
+      },
+      {
+        "tab_name": "FPT Telecom",
+        "company_name": "FPT Telecom",
+        "program_count": 1
+      },
+      {
+        "tab_name": "VNG",
+        "company_name": "VNG",
+        "program_count": 1
+      },
+      {
+        "tab_name": "L’Oréal",
+        "company_name": "L’Oréal Việt Nam",
+        "program_count": 1
+      },
+      {
+        "tab_name": "P&G",
+        "company_name": "Procter & Gamble Việt Nam",
+        "program_count": 1
+      },
+      {
+        "tab_name": "Sea - Shopee",
+        "company_name": "Sea / Shopee",
+        "program_count": 1
+      },
+      {
+        "tab_name": "FrieslandCampina",
+        "company_name": "FrieslandCampina",
+        "program_count": 1
+      },
+      {
+        "tab_name": "DBS",
+        "company_name": "DBS",
+        "program_count": 2
+      },
+      {
+        "tab_name": "SGX Group",
+        "company_name": "SGX Group",
+        "program_count": 2
+      },
+      {
+        "tab_name": "AB InBev",
+        "company_name": "AB InBev",
+        "program_count": 1
+      },
+      {
+        "tab_name": "Standard Chartered",
+        "company_name": "Standard Chartered",
+        "program_count": 2
+      },
+      {
+        "tab_name": "Swire",
+        "company_name": "John Swire & Sons",
+        "program_count": 1
+      },
+      {
+        "tab_name": "Mastercard",
+        "company_name": "Mastercard",
+        "program_count": 1
+      },
+      {
+        "tab_name": "HSBC",
+        "company_name": "HSBC",
+        "program_count": 1
+      },
+      {
+        "tab_name": "Hang Seng",
+        "company_name": "Hang Seng Bank",
+        "program_count": 1
+      }
+    ]
+  },
+  "programs": [
+    {
+      "order_index": 1,
+      "program_key": "unilever__unilever-future-leaders-programme-uflp__2027__viet-nam",
+      "company_slug": "unilever",
+      "program_slug": "unilever-future-leaders-programme-uflp",
+      "company_name": "Unilever",
+      "detail_tab": "Unilever",
+      "program_name": "Unilever Future Leaders’ Programme (UFLP)",
+      "market": "Việt Nam",
+      "market_code": "VN",
+      "industry": "FMCG",
+      "cohort": "2027",
+      "program_type": "MT",
+      "original_open_text": "—",
+      "original_deadline_text": "30/11/2026",
+      "open_date_iso": null,
+      "deadline_date_iso": "2026-11-30",
+      "date_precision": "exact_deadline_day",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đang mở",
+      "verification_status": "closed_by_deadline",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đang mở (hạn 30/11/2026 đã qua tính đến 22/12/2026) — Đã quá hạn theo lịch ghi nhận; cần xác minh lại trên cổng chính thức",
+      "start_text": "04/2027",
+      "gpa_criteria": "—",
+      "source_url": "https://forms.gle/LD72g4BNkZjp1DAm8",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "30 tháng",
+        "location": "Việt Nam, theo bộ phận",
+        "eligibility": {
+          "education_and_major": "Sinh viên sắp tốt nghiệp, cử nhân hoặc thạc sĩ. Mở cho mọi chuyên ngành.",
+          "experience": "Tối đa 2 năm làm việc chính thức.",
+          "gpa_and_classification": "—",
+          "language": "—",
+          "nationality_and_work_auth": "Quốc tịch Việt Nam."
+        },
+        "tracks_text": "Marketing, Consumer Market Insights, Customer Strategy & Planning, Customer Business Development, Finance, HR, Supply Chain Non-Manufacturing, Supply Chain Manufacturing.",
+        "tracks": [
+          "Marketing",
+          "Consumer Market Insights",
+          "Customer Strategy & Planning",
+          "Customer Business Development",
+          "Finance",
+          "HR",
+          "Supply Chain Non-Manufacturing",
+          "Supply Chain Manufacturing"
+        ],
+        "selection_process_text": "1. Nộp CV. 2. Psychometric Assessments. 3. Phỏng vấn giải case nhóm. 4. Discovery Center.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Nộp CV"
+          },
+          {
+            "order": 2,
+            "label": "Psychometric Assessments"
+          },
+          {
+            "order": 3,
+            "label": "Phỏng vấn giải case nhóm"
+          },
+          {
+            "order": 4,
+            "label": "Discovery Center"
+          }
+        ],
+        "application_documents": "CV và form trực tuyến.",
+        "roadmap_and_benefits": "Lộ trình phát triển 2,5 năm, dự án chiến lược, cố vấn từ lãnh đạo cấp cao, cơ hội trải nghiệm nhiều bộ phận và thị trường.",
+        "cohort_notes": "Hạn 23:59 giờ Việt Nam. Nguồn đợt 2027 chưa nêu GPA. Mốc 2.8/4.0 của năm 2026 chỉ dùng để tham khảo kỳ cũ.",
+        "primary_source_summary": "Nguồn chính  •  Unilever Việt Nam trên UEH"
+      },
+      "source_codes": [
+        "UL27",
+        "ULH",
+        "UL26"
+      ],
+      "sources": [
+        {
+          "source_code": "UL27",
+          "publisher": "Unilever Việt Nam trên UEH",
+          "source_type": "Tin nhà tuyển dụng",
+          "verified_scope": "Hạn, đối tượng, quốc tịch, 8 phòng ban, 4 vòng tuyển UFLP Việt Nam.",
+          "url": "https://vieclam.ueh.edu.vn/cong-viec/unilever-s-future-leader-program-uflp-2027_187667",
+          "reviewed_at": "2026-11-27"
+        },
+        {
+          "source_code": "ULH",
+          "publisher": "Đại học Bách khoa Hà Nội",
+          "source_type": "Đăng lại bởi trường",
+          "verified_scope": "Form đăng ký, thời điểm gia nhập và lịch UFLP 2027.",
+          "url": "https://fami.hust.edu.vn/thong-bao-sinh-vien/chuong-trinh-unilever-future-leaders-programme-uflp-2027/",
+          "reviewed_at": "2026-11-27"
+        },
+        {
+          "source_code": "UL26",
+          "publisher": "Đại học Bách khoa Hà Nội",
+          "source_type": "Đăng lại bởi trường",
+          "verified_scope": "Ngưỡng GPA của riêng UFLP 2026, dùng đối chiếu khác biệt giữa các kỳ.",
+          "url": "https://fami.hust.edu.vn/thong-bao-sinh-vien/unilever-future-leaders-programme-uflp-2026/",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 2,
+      "program_key": "sgx-group__management-associate-programme-technology__2027__quoc-te",
+      "company_slug": "sgx-group",
+      "program_slug": "management-associate-programme-technology",
+      "company_name": "SGX Group",
+      "detail_tab": "SGX Group",
+      "program_name": "Management Associate Programme – Technology",
+      "market": "Quốc tế",
+      "market_code": "INTL",
+      "industry": "Dịch vụ tài chính",
+      "cohort": "2027",
+      "program_type": "MA",
+      "original_open_text": "01/11/2026",
+      "original_deadline_text": "30/11/2026",
+      "open_date_iso": "2026-11-01",
+      "deadline_date_iso": "2026-11-30",
+      "date_precision": "exact_day",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đang mở",
+      "verification_status": "closed_by_deadline",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đang mở (hạn 30/11/2026 đã qua tính đến 22/12/2026) — Đã quá hạn theo lịch ghi nhận; cần xác minh lại trên cổng chính thức",
+      "start_text": "Theo thư mời",
+      "gpa_criteria": "Đánh giá thành tích học tập; trang chương trình không nêu ngưỡng GPA số.",
+      "source_url": "https://careers.sgx.com/content/Students-Graduates-MA/?locale=en_GB",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "Theo chương trình",
+        "location": "Singapore",
+        "eligibility": {
+          "education_and_major": "Mới tốt nghiệp từ ĐH được công nhận hoặc ứng viên đầu sự nghiệp. Đối chiếu kỹ năng từng JD công nghệ.",
+          "experience": "Tối đa 2 năm làm việc.",
+          "gpa_and_classification": "Đánh giá thành tích học tập; trang chương trình không nêu ngưỡng GPA số.",
+          "language": "—",
+          "nationality_and_work_auth": "Xác nhận theo JD Singapore."
+        },
+        "tracks_text": "Technology. Trang SGX giới thiệu các nhóm công nghệ và cơ hội làm dự án liên phòng ban.",
+        "tracks": [
+          "Technology. Trang SGX giới thiệu các nhóm công nghệ và cơ hội làm dự án liên phòng ban."
+        ],
+        "selection_process_text": "Nộp online. Trang trình bày các giai đoạn tuyển chọn bằng hình, cần kiểm tra chi tiết trên JD/link tuyển.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Nộp online. Trang trình bày các giai đoạn tuyển chọn bằng hình, cần kiểm tra chi tiết trên JD/link tuyển."
+          }
+        ],
+        "application_documents": "CV và cover letter. Tên tệp phải có họ tên đầy đủ.",
+        "roadmap_and_benefits": "Đào tạo chính thức kết hợp học qua công việc và dự án đa chức năng.",
+        "cohort_notes": "SGX coi trọng năng lực lãnh đạo, phối hợp nhóm, tư duy đổi mới và kết quả có tác động.",
+        "primary_source_summary": "Nguồn chính  •  SGX Group"
+      },
+      "source_codes": [
+        "SGX"
+      ],
+      "sources": [
+        {
+          "source_code": "SGX",
+          "publisher": "SGX Group",
+          "source_type": "Website chính thức",
+          "verified_scope": "Các hướng tuyển, điều kiện và lịch. Kiểm tra khác biệt giữa bản lập chỉ mục và trang hiện hành.",
+          "url": "https://careers.sgx.com/content/Students-Graduates-MA/?locale=en_GB",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 3,
+      "program_key": "hang-seng__management-trainee-retail-banking-and-wealth__2027__quoc-te",
+      "company_slug": "hang-seng",
+      "program_slug": "management-trainee-retail-banking-and-wealth",
+      "company_name": "Hang Seng Bank",
+      "detail_tab": "Hang Seng",
+      "program_name": "Management Trainee – Retail Banking and Wealth",
+      "market": "Quốc tế",
+      "market_code": "INTL",
+      "industry": "Ngân hàng",
+      "cohort": "2027",
+      "program_type": "MT",
+      "original_open_text": "08/09/2026",
+      "original_deadline_text": "30/11/2026",
+      "open_date_iso": "2026-09-08",
+      "deadline_date_iso": "2026-11-30",
+      "date_precision": "exact_day",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đang mở",
+      "verification_status": "closed_by_deadline",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đang mở (hạn 30/11/2026 đã qua tính đến 22/12/2026) — Đã quá hạn theo lịch ghi nhận; cần xác minh lại trên cổng chính thức",
+      "start_text": "19/07/2027",
+      "gpa_criteria": "Xếp loại bằng từ 2:1 (Upper Second-Class Honours) hoặc tương đương quốc tế. JD không công bố một mức GPA quy đổi chung.",
+      "source_url": "https://apply.careers.hsbc.com/emergingtalent/job/Central-Hang-Seng-Management-Trainee-(MT)-Programme-Retail-Banking-and-Wealth-Hong/1371337257/",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "24 tháng",
+        "location": "Central, Hong Kong",
+        "eligibility": {
+          "education_and_major": "Mới tốt nghiệp hoặc hoàn tất chương trình học chậm nhất 07/2027; sẵn sàng làm toàn thời gian từ tháng 7.",
+          "experience": "Dưới 3 năm làm việc toàn thời gian với ứng viên mới tốt nghiệp.",
+          "gpa_and_classification": "Xếp loại bằng từ 2:1 (Upper Second-Class Honours) hoặc tương đương quốc tế. JD không công bố một mức GPA quy đổi chung.",
+          "language": "Tiếng Anh lưu loát. Quan thoại hoặc Quảng Đông là lợi thế.",
+          "nationality_and_work_auth": "Có quyền làm việc hợp pháp tại Hong Kong. Xác nhận nhu cầu tài trợ với nhà tuyển dụng."
+        },
+        "tracks_text": "JD này thuộc Retail Banking and Wealth. Chương trình cũng có Commercial Banking và Global Markets qua các vị trí riêng.",
+        "tracks": [
+          "JD này thuộc Retail Banking and Wealth. Chương trình cũng có Commercial Banking và Global Markets qua các vị trí riêng."
+        ],
+        "selection_process_text": "Xét cuốn chiếu; có thể đóng sớm. Một hồ sơ vai trò graduate mỗi chu kỳ trên hệ thống chung Hang Seng/HSBC.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Xét cuốn chiếu; có thể đóng sớm. Một hồ sơ vai trò graduate mỗi chu kỳ trên hệ thống chung Hang Seng/HSBC."
+          }
+        ],
+        "application_documents": "Hồ sơ nộp qua cổng HSBC Emerging Talent, chọn đúng vị trí Hang Seng.",
+        "roadmap_and_benefits": "Dự án ngân hàng, trải nghiệm đa chức năng, phát triển năng lực thương mại và lãnh đạo.",
+        "cohort_notes": "Chọn vị trí cẩn thận nếu đồng thời cân nhắc HSBC. Ngân hàng có thể xem xét cho cơ hội phù hợp khác.",
+        "primary_source_summary": "Nguồn chính  •  Hang Seng trên HSBC Emerging Talent"
+      },
+      "source_codes": [
+        "HSEN"
+      ],
+      "sources": [
+        {
+          "source_code": "HSEN",
+          "publisher": "Hang Seng trên HSBC Emerging Talent",
+          "source_type": "JD chính thức",
+          "verified_scope": "Hạn, yêu cầu học vấn, kinh nghiệm, ngôn ngữ và quyền làm việc.",
+          "url": "https://apply.careers.hsbc.com/emergingtalent/job/Central-Hang-Seng-Management-Trainee-(MT)-Programme-Retail-Banking-and-Wealth-Hong/1371337257/",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 4,
+      "program_key": "hsbc__transaction-banking-issuer-services-graduate__2027__quoc-te",
+      "company_slug": "hsbc",
+      "program_slug": "transaction-banking-issuer-services-graduate",
+      "company_name": "HSBC",
+      "detail_tab": "HSBC",
+      "program_name": "Transaction Banking – Issuer Services Graduate",
+      "market": "Quốc tế",
+      "market_code": "INTL",
+      "industry": "Ngân hàng",
+      "cohort": "2027",
+      "program_type": "Graduate",
+      "original_open_text": "29/09/2026",
+      "original_deadline_text": "04/12/2026",
+      "open_date_iso": "2026-09-29",
+      "deadline_date_iso": "2026-12-04",
+      "date_precision": "exact_day",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đang mở",
+      "verification_status": "closed_by_deadline",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đang mở (hạn 04/12/2026 đã qua tính đến 22/12/2026) — Đã quá hạn theo lịch ghi nhận; cần xác minh lại trên cổng chính thức",
+      "start_text": "19/07/2027",
+      "gpa_criteria": "Từ 4.0/5.0 hoặc 3.2/4.0 hoặc tương đương; thể hiện trên bảng điểm/bằng chính thức.",
+      "source_url": "https://apply.careers.hsbc.com/emergingtalent/job/Central-Transaction-Banking-Issuer-Services-Graduate-Hong/1373477157/",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "24 tháng",
+        "location": "Central, Hong Kong",
+        "eligibility": {
+          "education_and_major": "Tốt nghiệp gần đây hoặc hoàn thành muộn nhất 07/2027; sẵn sàng làm toàn thời gian từ tháng 7.",
+          "experience": "Dưới 2 năm làm việc toàn thời gian với ứng viên đã tốt nghiệp.",
+          "gpa_and_classification": "Từ 4.0/5.0 hoặc 3.2/4.0 hoặc tương đương; thể hiện trên bảng điểm/bằng chính thức.",
+          "language": "Tiếng Anh lưu loát. Quan thoại hoặc Quảng Đông là lợi thế.",
+          "nationality_and_work_auth": "Đủ quyền làm việc ở Hong Kong trong và sau chương trình, không cần HSBC tài trợ visa."
+        },
+        "tracks_text": "Issuer Services thuộc Corporate and Institutional Banking. Tiếp xúc corporate trust, đại lý khoản vay, giao dịch và lending/investing.",
+        "tracks": [
+          "Issuer Services thuộc Corporate and Institutional Banking. Tiếp xúc corporate trust, đại lý khoản vay, giao dịch và lending/investing."
+        ],
+        "selection_process_text": "Xét cuốn chiếu; portal thông báo các vòng theo hồ sơ. Có thể đóng sớm nếu lượng hồ sơ cao.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Xét cuốn chiếu; portal thông báo các vòng theo hồ sơ. Có thể đóng sớm nếu lượng hồ sơ cao."
+          }
+        ],
+        "application_documents": "Bảng điểm hoặc bằng để chứng minh GPA; chỉ một hồ sơ cho mỗi chu kỳ.",
+        "roadmap_and_benefits": "24 tháng, có cơ hội học nghiệp vụ tài chính, thực hiện nhiệm vụ và hợp tác với các nhóm trong ngân hàng.",
+        "cohort_notes": "Điều kiện visa là điểm sàng lọc bắt buộc cho JD Hong Kong này.",
+        "primary_source_summary": "Nguồn chính  •  HSBC Emerging Talent"
+      },
+      "source_codes": [
+        "HSBC"
+      ],
+      "sources": [
+        {
+          "source_code": "HSBC",
+          "publisher": "HSBC Emerging Talent",
+          "source_type": "JD chính thức",
+          "verified_scope": "Hạn, yêu cầu GPA, kinh nghiệm và quyền làm việc tại Hong Kong.",
+          "url": "https://apply.careers.hsbc.com/emergingtalent/job/Central-Transaction-Banking-Issuer-Services-Graduate-Hong/1373477157/",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 5,
+      "program_key": "nestle__sparkthenext-leaders-program-nslp__2027__viet-nam",
+      "company_slug": "nestle",
+      "program_slug": "sparkthenext-leaders-program-nslp",
+      "company_name": "Nestlé Việt Nam",
+      "detail_tab": "Nestlé",
+      "program_name": "#SparkTheNext Leaders Program (NSLP)",
+      "market": "Việt Nam",
+      "market_code": "VN",
+      "industry": "FMCG",
+      "cohort": "2027",
+      "program_type": "MT",
+      "original_open_text": "12/11/2026",
+      "original_deadline_text": "19/12/2026",
+      "open_date_iso": "2026-11-12",
+      "deadline_date_iso": "2026-12-19",
+      "date_precision": "exact_day",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đang mở",
+      "verification_status": "closed_by_deadline",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đang mở (hạn 19/12/2026 đã qua tính đến 22/12/2026) — Đã quá hạn theo lịch ghi nhận; cần xác minh lại trên cổng chính thức",
+      "start_text": "05/2027",
+      "gpa_criteria": "Từ 2.8/4 hoặc 7/10.",
+      "source_url": "https://jobdetails.nestle.com/job/Ho-Chi-Minh-Nestl%C3%A9-Vietnam-Management-Trainee-70000/1456413233/",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "18 tháng; Sales 12 tháng theo thông tin đối chiếu",
+        "location": "TP.HCM, Đồng Nai, Hưng Yên",
+        "eligibility": {
+          "education_and_major": "Sinh viên năm cuối hoặc mới tốt nghiệp. Kiểm tra thêm điều kiện chuyên môn theo nhánh.",
+          "experience": "Dưới 1 năm làm việc toàn thời gian.",
+          "gpa_and_classification": "Từ 2.8/4 hoặc 7/10.",
+          "language": "Tự tin sử dụng tiếng Anh và giao tiếp tốt.",
+          "nationality_and_work_auth": "—"
+        },
+        "tracks_text": "Marketing, Consumer Market Intelligence, Sales (GT, MT, eCommerce, Trade Marketing), Supply Chain, Finance & Control, IT, Factory HR, Engineering, Production, QA.",
+        "tracks": [
+          "Marketing",
+          "Consumer Market Intelligence",
+          "Sales (GT",
+          "MT",
+          "eCommerce",
+          "Trade Marketing)",
+          "Supply Chain",
+          "Finance & Control",
+          "IT",
+          "Factory HR",
+          "Engineering",
+          "Production",
+          "QA"
+        ],
+        "selection_process_text": "1. Nộp đơn và làm online assessment 12/11–19/12/2026. 2. Initial Interview 01–02/2027. 3. Nestlé Camp/Sales Challenge 03/2027. 4. Final Interview 03/2027.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Nộp đơn và làm online assessment 12/11–19/12/2026"
+          },
+          {
+            "order": 2,
+            "label": "Initial Interview 01–02/2027"
+          },
+          {
+            "order": 3,
+            "label": "Nestlé Camp/Sales Challenge 03/2027"
+          },
+          {
+            "order": 4,
+            "label": "Final Interview 03/2027"
+          }
+        ],
+        "application_documents": "Điền đầy đủ hồ sơ trên cổng Nestlé và hoàn tất bài đánh giá. Kiểm tra trường đính kèm theo form.",
+        "roadmap_and_benefits": "Luân chuyển, dự án thực tế, cố vấn. Trang chương trình nêu lương tháng 13 và 14, bảo hiểm, phụ cấp.",
+        "cohort_notes": "Cần sẵn sàng làm toàn thời gian từ tháng 5/2027. Nguồn chính thức chưa ghi giờ đóng.",
+        "primary_source_summary": "Nguồn chính  •  Nestlé Việt Nam"
+      },
+      "source_codes": [
+        "NE27",
+        "NEJ",
+        "NET"
+      ],
+      "sources": [
+        {
+          "source_code": "NE27",
+          "publisher": "Nestlé Việt Nam",
+          "source_type": "Website chính thức",
+          "verified_scope": "Lịch NSLP, yêu cầu, danh mục phòng ban và phúc lợi.",
+          "url": "https://www.nestle.com.vn/vi/jobs/students-graduates/nestle-spark-the-next-leaders-program",
+          "reviewed_at": "2026-11-27"
+        },
+        {
+          "source_code": "NEJ",
+          "publisher": "Nestlé Careers",
+          "source_type": "JD chính thức",
+          "verified_scope": "Cổng nộp đơn NSLP, địa điểm và điều kiện tuyển.",
+          "url": "https://jobdetails.nestle.com/job/Ho-Chi-Minh-Nestl%C3%A9-Vietnam-Management-Trainee-70000/1456413233/",
+          "reviewed_at": "2026-11-27"
+        },
+        {
+          "source_code": "NET",
+          "publisher": "The Trainee Club",
+          "source_type": "Nguồn bổ sung",
+          "verified_scope": "Thời lượng NSLP theo nhánh. Ưu tiên tin Nestlé khi có khác biệt.",
+          "url": "https://www.thetraineeclub.com/chuong-trinh/nestle-spark-the-next-leaders-program",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 6,
+      "program_key": "suntory-pepsico__management-trainee__2027__viet-nam",
+      "company_slug": "suntory-pepsico",
+      "program_slug": "management-trainee",
+      "company_name": "Suntory PepsiCo Việt Nam",
+      "detail_tab": "Suntory PepsiCo",
+      "program_name": "Management Trainee",
+      "market": "Việt Nam",
+      "market_code": "VN",
+      "industry": "FMCG",
+      "cohort": "2027",
+      "program_type": "MT",
+      "original_open_text": "23/11/2026",
+      "original_deadline_text": "31/12/2026",
+      "open_date_iso": "2026-11-23",
+      "deadline_date_iso": "2026-12-31",
+      "date_precision": "exact_day",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đang mở",
+      "verification_status": "needs_reverification",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đang mở — Cần xác minh lại trên cổng chính thức",
+      "start_text": "04/2027",
+      "gpa_criteria": "Trên 7.0/10 hoặc tương đương. Dấu > theo website.",
+      "source_url": "https://careers.suntorypepsico.vn/intro?id=174&meta_title=%27mt2027%27",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "36 tháng",
+        "location": "Việt Nam, theo chức năng",
+        "eligibility": {
+          "education_and_major": "Cử nhân hoặc thạc sĩ mới tốt nghiệp, mọi nền tảng; nhận ứng viên đã tốt nghiệp trong giới hạn kinh nghiệm.",
+          "experience": "Tối đa 2 năm với ứng viên ngoài công ty.",
+          "gpa_and_classification": "Trên 7.0/10 hoặc tương đương. Dấu > theo website.",
+          "language": "Tiếng Anh lưu loát, biết sử dụng máy tính. Aptitude Test bằng tiếng Anh.",
+          "nationality_and_work_auth": "Quốc tịch Việt Nam."
+        },
+        "tracks_text": "Supply Chain, Procurement, People & Culture, Finance, Marketing, Customer Development (MT, AFH, eCommerce, Trade Marketing, TT), Commercial Excellence (Category Strategy, Revenue Growth Management).",
+        "tracks": [
+          "Supply Chain",
+          "Procurement",
+          "People & Culture",
+          "Finance",
+          "Marketing",
+          "Customer Development (MT",
+          "AFH",
+          "eCommerce",
+          "Trade Marketing",
+          "TT)",
+          "Commercial Excellence (Category Strategy",
+          "Revenue Growth Management)"
+        ],
+        "selection_process_text": "1. Nộp hồ sơ. 2. Aptitude Test (một lượt). 3. Initial Interview song ngữ. 4. Career Camp, gồm business case và panel interview song ngữ.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Nộp hồ sơ"
+          },
+          {
+            "order": 2,
+            "label": "Aptitude Test (một lượt)"
+          },
+          {
+            "order": 3,
+            "label": "Initial Interview song ngữ"
+          },
+          {
+            "order": 4,
+            "label": "Career Camp, gồm business case và panel interview song ngữ"
+          }
+        ],
+        "application_documents": "Form trực tuyến, email dùng nhận bài test.",
+        "roadmap_and_benefits": "18 tháng luân chuyển liên chức năng và 18 tháng làm tại bộ phận chính, có mentor.",
+        "cohort_notes": "Nộp trước 07/12 để nhận mẫu aptitude test. Ứng viên nội bộ L4/L5, tối đa 1 năm tại công ty, PDR từ 3 hoặc có đề cử phù hợp nếu chưa được chấm.",
+        "primary_source_summary": "Nguồn chính  •  Suntory PepsiCo Việt Nam"
+      },
+      "source_codes": [
+        "SP27",
+        "SPNEU"
+      ],
+      "sources": [
+        {
+          "source_code": "SP27",
+          "publisher": "Suntory PepsiCo Việt Nam",
+          "source_type": "Website chính thức",
+          "verified_scope": "Tiêu chí ngoài/nội bộ, lộ trình, nhánh tuyển, vòng thi MT.",
+          "url": "https://careers.suntorypepsico.vn/intro?id=174&meta_title=%27mt2027%27",
+          "reviewed_at": "2026-11-27"
+        },
+        {
+          "source_code": "SPNEU",
+          "publisher": "Suntory PepsiCo Việt Nam trên NEU",
+          "source_type": "Tin nhà tuyển dụng",
+          "verified_scope": "Cửa sổ ứng tuyển và ngày đăng ký sớm để nhận mock test.",
+          "url": "https://jobs.neu.edu.vn/jobs/suntory-pepsico-management-trainee-2027-suntory-pepsico-viet-nam-1202611251431",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 7,
+      "program_key": "standard-chartered__coverage-banking-graduate-programme-beijing__2027__quoc-te",
+      "company_slug": "standard-chartered",
+      "program_slug": "coverage-banking-graduate-programme-beijing",
+      "company_name": "Standard Chartered",
+      "detail_tab": "Standard Chartered",
+      "program_name": "Coverage Banking Graduate Programme – Beijing",
+      "market": "Quốc tế",
+      "market_code": "INTL",
+      "industry": "Ngân hàng",
+      "cohort": "2027",
+      "program_type": "Graduate",
+      "original_open_text": "08/10/2026",
+      "original_deadline_text": "31/12/2026",
+      "open_date_iso": "2026-10-08",
+      "deadline_date_iso": "2026-12-31",
+      "date_precision": "exact_day",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đang mở",
+      "verification_status": "needs_reverification",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đang mở — Cần xác minh lại trên cổng chính thức",
+      "start_text": "07/2027",
+      "gpa_criteria": "—",
+      "source_url": "https://jobs.standardchartered.com/job/Beijing-Coverage-Banking-Graduate-Programme-Beijing/60432-en_GB/",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "24 tháng",
+        "location": "Bắc Kinh, Trung Quốc",
+        "eligibility": {
+          "education_and_major": "Đang học năm cuối, tốt nghiệp chậm nhất 07/2027. Chấp nhận nhiều ngành; vị trí kỹ thuật có thể ưu tiên Tài chính, Kinh tế, Kế toán, Toán/Thống kê.",
+          "experience": "—",
+          "gpa_and_classification": "—",
+          "language": "Yêu cầu giao tiếp nhiều nhóm và nền văn hóa; xác nhận ngôn ngữ theo JD.",
+          "nationality_and_work_auth": "Phải có quyền làm việc lâu dài hợp pháp ở nước ứng tuyển theo chính sách nêu trong JD."
+        },
+        "tracks_text": "Coverage Banking, phân tích tài chính, nghiên cứu ngành, quy trình giao dịch và làm việc với khách hàng doanh nghiệp.",
+        "tracks": [
+          "Coverage Banking",
+          "phân tích tài chính",
+          "nghiên cứu ngành",
+          "quy trình giao dịch và làm việc với khách hàng doanh nghiệp"
+        ],
+        "selection_process_text": "Nộp qua cổng, đánh giá khi được mời, Assessment Centre theo lịch JD. Ngân hàng giới hạn một hồ sơ trong vòng sáu tháng.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Nộp qua cổng, đánh giá khi được mời, Assessment Centre theo lịch JD. Ngân hàng giới hạn một hồ sơ trong vòng sáu tháng."
+          }
+        ],
+        "application_documents": "Hoàn tất form theo requisition 60432.",
+        "roadmap_and_benefits": "Hai năm làm dự án thực tế, đào tạo, mentoring và tiếp xúc với khách hàng/thị trường.",
+        "cohort_notes": "Hạn nộp là ngày ghi trên hệ thống. Cần xác nhận sớm điều kiện quyền làm việc trước khi dành thời gian chuẩn bị.",
+        "primary_source_summary": "Nguồn chính  •  Standard Chartered"
+      },
+      "source_codes": [
+        "SCB",
+        "SCG"
+      ],
+      "sources": [
+        {
+          "source_code": "SCB",
+          "publisher": "Standard Chartered",
+          "source_type": "JD chính thức",
+          "verified_scope": "Ngày mở/đóng, nơi làm việc và tiêu chí job 60432 Beijing.",
+          "url": "https://jobs.standardchartered.com/job/Beijing-Coverage-Banking-Graduate-Programme-Beijing/60432-en_GB/",
+          "reviewed_at": "2026-11-27"
+        },
+        {
+          "source_code": "SCG",
+          "publisher": "Standard Chartered",
+          "source_type": "Website chính thức",
+          "verified_scope": "Tổng quan chương trình, đào tạo và thời lượng 24 tháng.",
+          "url": "https://www.sc.com/en/global-careers/early-careers/our-programmes/graduates/",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 8,
+      "program_key": "standard-chartered__global-banking-graduate-programme-dubai__2027__quoc-te",
+      "company_slug": "standard-chartered",
+      "program_slug": "global-banking-graduate-programme-dubai",
+      "company_name": "Standard Chartered",
+      "detail_tab": "Standard Chartered",
+      "program_name": "Global Banking Graduate Programme – Dubai",
+      "market": "Quốc tế",
+      "market_code": "INTL",
+      "industry": "Ngân hàng",
+      "cohort": "2027",
+      "program_type": "Graduate",
+      "original_open_text": "04/11/2026",
+      "original_deadline_text": "31/01/2027",
+      "open_date_iso": "2026-11-04",
+      "deadline_date_iso": "2027-01-31",
+      "date_precision": "exact_day",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đang mở",
+      "verification_status": "needs_reverification",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đang mở — Cần xác minh lại trên cổng chính thức",
+      "start_text": "07/2027",
+      "gpa_criteria": "—",
+      "source_url": "https://jobs.standardchartered.com/job/Dubai-Global-Banking-Graduate-Programme-2027/60455-en_GB/",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "24 tháng",
+        "location": "Dubai, UAE",
+        "eligibility": {
+          "education_and_major": "Sinh viên năm cuối, tốt nghiệp chậm nhất 07/2027.",
+          "experience": "—",
+          "gpa_and_classification": "—",
+          "language": "Theo JD và quy trình tuyển.",
+          "nationality_and_work_auth": "Chỉ dành cho công dân UAE theo JD. Có yêu cầu quyền làm việc lâu dài."
+        },
+        "tracks_text": "Global Banking, giải pháp tín dụng và tư vấn tài chính cho khách hàng định chế/doanh nghiệp.",
+        "tracks": [
+          "Global Banking",
+          "giải pháp tín dụng và tư vấn tài chính cho khách hàng định chế/doanh nghiệp"
+        ],
+        "selection_process_text": "Nộp hồ sơ → đánh giá theo yêu cầu → Assessment Centre. Chỉ một hồ sơ trong sáu tháng.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Nộp hồ sơ"
+          },
+          {
+            "order": 2,
+            "label": "đánh giá theo yêu cầu"
+          },
+          {
+            "order": 3,
+            "label": "Assessment Centre. Chỉ một hồ sơ trong sáu tháng"
+          }
+        ],
+        "application_documents": "Form requisition 60455. Kiểm tra minh chứng quốc tịch, quyền làm việc trong cổng.",
+        "roadmap_and_benefits": "Đào tạo kỹ thuật và thương mại, mentoring và trải nghiệm khách hàng trong hai năm.",
+        "cohort_notes": "Cơ hội được ghi để đối chiếu điều kiện theo thị trường. Ứng viên chỉ có quốc tịch Việt Nam không đáp ứng yêu cầu quốc tịch của vị trí này.",
+        "primary_source_summary": "Nguồn chính  •  Standard Chartered"
+      },
+      "source_codes": [
+        "SCD",
+        "SCG"
+      ],
+      "sources": [
+        {
+          "source_code": "SCD",
+          "publisher": "Standard Chartered",
+          "source_type": "JD chính thức",
+          "verified_scope": "Ngày mở/đóng, quốc tịch UAE và tiêu chí job 60455 Dubai.",
+          "url": "https://jobs.standardchartered.com/job/Dubai-Global-Banking-Graduate-Programme-2027/60455-en_GB/",
+          "reviewed_at": "2026-11-27"
+        },
+        {
+          "source_code": "SCG",
+          "publisher": "Standard Chartered",
+          "source_type": "Website chính thức",
+          "verified_scope": "Tổng quan chương trình, đào tạo và thời lượng 24 tháng.",
+          "url": "https://www.sc.com/en/global-careers/early-careers/our-programmes/graduates/",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 9,
+      "program_key": "ab-inbev__graduate-management-traineeship-europe__2027__quoc-te",
+      "company_slug": "ab-inbev",
+      "program_slug": "graduate-management-traineeship-europe",
+      "company_name": "AB InBev",
+      "detail_tab": "AB InBev",
+      "program_name": "Graduate Management Traineeship – Europe",
+      "market": "Quốc tế",
+      "market_code": "INTL",
+      "industry": "FMCG",
+      "cohort": "2027",
+      "program_type": "MT",
+      "original_open_text": "—",
+      "original_deadline_text": "—",
+      "open_date_iso": null,
+      "deadline_date_iso": null,
+      "date_precision": "start_month_only",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Theo lịch mở",
+      "verification_status": "unverified",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Theo lịch mở (chưa có ngày mở/đóng xác minh) — Cần xác minh lại trên cổng chính thức",
+      "start_text": "08/2027",
+      "gpa_criteria": "—",
+      "source_url": "https://europecareers.ab-inbev.com/programmes/graduate-management-traineeship",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "10 tháng",
+        "location": "Châu Âu, chọn quốc gia có vị trí mở",
+        "eligibility": {
+          "education_and_major": "Cử nhân/thạc sĩ hoặc tương đương, tốt nghiệp trước 09/2027 và trong vòng 2 năm trước mốc đó. Chuyên ngành linh hoạt.",
+          "experience": "Không quá 2 năm kinh nghiệm chuyên môn. Loại trừ thực tập, tình nguyện và việc làm sinh viên.",
+          "gpa_and_classification": "—",
+          "language": "Tiếng Anh lưu loát và ngôn ngữ địa phương của nước ứng tuyển.",
+          "nationality_and_work_auth": "Cần visa/giấy phép lao động thường trú hợp lệ tại nước nộp hồ sơ. FAQ Europe nêu không tài trợ visa làm việc."
+        },
+        "tracks_text": "Ba lượt luân chuyển, có thể tiếp xúc Sales, Commercial, Supply Chain, Procurement, Sustainability, People, Solutions hoặc Finance.",
+        "tracks": [
+          "Ba lượt luân chuyển",
+          "có thể tiếp xúc Sales",
+          "Commercial",
+          "Supply Chain",
+          "Procurement",
+          "Sustainability",
+          "People",
+          "Solutions hoặc Finance"
+        ],
+        "selection_process_text": "Đơn online → đánh giá trực tuyến → ABI Day → Final Panel, theo FAQ. Có thể đóng sớm nếu đủ ứng viên.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Đơn online"
+          },
+          {
+            "order": 2,
+            "label": "đánh giá trực tuyến"
+          },
+          {
+            "order": 3,
+            "label": "ABI Day"
+          },
+          {
+            "order": 4,
+            "label": "Final Panel, theo FAQ. Có thể đóng sớm nếu đủ ứng viên"
+          }
+        ],
+        "application_documents": "Kiểm tra Apply Now theo quốc gia và chuẩn bị minh chứng quyền làm việc.",
+        "roadmap_and_benefits": "Luân chuyển dự án, đào tạo quốc tế, tiếp xúc với lãnh đạo và trải nghiệm vận hành tuyến đầu.",
+        "cohort_notes": "FAQ chỉ ghi mở tháng 9 và đóng cuối tháng 11/2026. Kiểm tra Apply Now theo quốc gia vì vị trí có thể đóng sớm.",
+        "primary_source_summary": "Nguồn chính  •  AB InBev European Careers"
+      },
+      "source_codes": [
+        "ABI",
+        "ABIF"
+      ],
+      "sources": [
+        {
+          "source_code": "ABI",
+          "publisher": "AB InBev European Careers",
+          "source_type": "Website chính thức",
+          "verified_scope": "Tiêu chí, quyền làm việc, tiếng Anh và ngôn ngữ địa phương, lộ trình GMT Europe.",
+          "url": "https://europecareers.ab-inbev.com/programmes/graduate-management-traineeship",
+          "reviewed_at": "2026-11-27"
+        },
+        {
+          "source_code": "ABIF",
+          "publisher": "AB InBev European Careers",
+          "source_type": "FAQ chính thức",
+          "verified_scope": "Lịch theo tháng, quy trình và chính sách không tài trợ work visa của châu Âu.",
+          "url": "https://europecareers.ab-inbev.com/programmes/faqs",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 10,
+      "program_key": "sgx-group__management-associate-programme-business__2027__quoc-te",
+      "company_slug": "sgx-group",
+      "program_slug": "management-associate-programme-business",
+      "company_name": "SGX Group",
+      "detail_tab": "SGX Group",
+      "program_name": "Management Associate Programme – Business",
+      "market": "Quốc tế",
+      "market_code": "INTL",
+      "industry": "Dịch vụ tài chính",
+      "cohort": "2027",
+      "program_type": "MA",
+      "original_open_text": "01/12/2026",
+      "original_deadline_text": "15/01/2027",
+      "open_date_iso": "2026-12-01",
+      "deadline_date_iso": "2027-01-15",
+      "date_precision": "exact_day",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Lịch cần đối chiếu",
+      "verification_status": "needs_reverification",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Lịch cần đối chiếu — Cần xác minh lại trên cổng chính thức",
+      "start_text": "Theo thư mời",
+      "gpa_criteria": "Đánh giá thành tích học tập; chưa nêu ngưỡng GPA số.",
+      "source_url": "https://careers.sgx.com/content/Students-Graduates-MA/?locale=en_GB",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "Theo chương trình",
+        "location": "Singapore",
+        "eligibility": {
+          "education_and_major": "Mới tốt nghiệp từ ĐH được công nhận hoặc ứng viên đầu sự nghiệp.",
+          "experience": "Tối đa 2 năm làm việc theo trang chương trình.",
+          "gpa_and_classification": "Đánh giá thành tích học tập; chưa nêu ngưỡng GPA số.",
+          "language": "—",
+          "nationality_and_work_auth": "Xác nhận theo JD Singapore."
+        },
+        "tracks_text": "Sales & Relationship Management, Product Development, Exchange Operations, Finance & Corporate Development, RegCo, Risk Management.",
+        "tracks": [
+          "Sales & Relationship Management",
+          "Product Development",
+          "Exchange Operations",
+          "Finance & Corporate Development",
+          "RegCo",
+          "Risk Management"
+        ],
+        "selection_process_text": "Nộp trực tuyến. Xếp hạng các đơn vị quan tâm và xem JD khi mở.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Nộp trực tuyến. Xếp hạng các đơn vị quan tâm và xem JD khi mở."
+          }
+        ],
+        "application_documents": "CV và cover letter. Ghi rõ họ tên trong tên tệp.",
+        "roadmap_and_benefits": "Cơ hội trải nghiệm nhiều mảng qua dự án và đào tạo có cấu trúc.",
+        "cohort_notes": "Bản công khai được lập chỉ mục ghi 01/12–15/01, nhưng trang mở trực tiếp tại lượt rà soát hiển thị nội dung Technology. Cần đối chiếu lại trước khi dùng mốc này.",
+        "primary_source_summary": "Nguồn chính  •  SGX Group"
+      },
+      "source_codes": [
+        "SGX"
+      ],
+      "sources": [
+        {
+          "source_code": "SGX",
+          "publisher": "SGX Group",
+          "source_type": "Website chính thức",
+          "verified_scope": "Các hướng tuyển, điều kiện và lịch. Kiểm tra khác biệt giữa bản lập chỉ mục và trang hiện hành.",
+          "url": "https://careers.sgx.com/content/Students-Graduates-MA/?locale=en_GB",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 11,
+      "program_key": "p-g__p-g-lead-gen-sales-intern__2027__viet-nam",
+      "company_slug": "p-g",
+      "program_slug": "p-g-lead-gen-sales-intern",
+      "company_name": "Procter & Gamble Việt Nam",
+      "detail_tab": "P&G",
+      "program_name": "P&G LEAD GEN – Sales Intern",
+      "market": "Việt Nam",
+      "market_code": "VN",
+      "industry": "FMCG",
+      "cohort": "2027",
+      "program_type": "Thực tập tài năng",
+      "original_open_text": "07/10/2026",
+      "original_deadline_text": "—",
+      "open_date_iso": "2026-10-07",
+      "deadline_date_iso": null,
+      "date_precision": "exact_open_day_only",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Cần kiểm tra cổng",
+      "verification_status": "needs_reverification",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Cần kiểm tra cổng — Cần xác minh lại trên cổng chính thức",
+      "start_text": "12/2026",
+      "gpa_criteria": "—",
+      "source_url": "https://www.pgcareers.com/global/en/locations/vietnam/",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "6 tháng",
+        "location": "Văn phòng TP.HCM",
+        "eligibility": {
+          "education_and_major": "Sinh viên đại học có thể làm việc toàn thời gian từ tháng 12/2026.",
+          "experience": "—",
+          "gpa_and_classification": "—",
+          "language": "Thành thạo tiếng Anh nói và viết.",
+          "nationality_and_work_auth": "Sẵn sàng di chuyển trong nước."
+        },
+        "tracks_text": "Traditional Trade, Modern Trade, E-commerce hoặc Market Strategy & Planning, tùy dự án được phân công.",
+        "tracks": [
+          "Traditional Trade",
+          "Modern Trade",
+          "E-commerce hoặc Market Strategy & Planning",
+          "tùy dự án được phân công"
+        ],
+        "selection_process_text": "Nộp online theo thứ tự ưu tiên hồ sơ đến trước → bài đánh giá online → phỏng vấn điện thoại → 3 vòng phỏng vấn với giám đốc.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Nộp online theo thứ tự ưu tiên hồ sơ đến trước"
+          },
+          {
+            "order": 2,
+            "label": "bài đánh giá online"
+          },
+          {
+            "order": 3,
+            "label": "phỏng vấn điện thoại"
+          },
+          {
+            "order": 4,
+            "label": "3 vòng phỏng vấn với giám đốc"
+          }
+        ],
+        "application_documents": "Xem form tuyển dụng mã R000160368. Tin chính thức yêu cầu hoàn tất thông báo và mẫu đồng ý xử lý dữ liệu ứng viên trước khi gửi hồ sơ.",
+        "roadmap_and_benefits": "Dự án thương mại thực tế, cố vấn, hỗ trợ thực tập và cơ hội được xét nhanh vào vai trò toàn thời gian.",
+        "cohort_notes": "Ngày 07/10 là ngày đăng theo nguồn bổ sung. Hạn chính xác chưa xác nhận, cần kiểm tra nút Apply cho mã vị trí.",
+        "primary_source_summary": "Nguồn chính  •  P&G Careers"
+      },
+      "source_codes": [
+        "PG",
+        "PGN"
+      ],
+      "sources": [
+        {
+          "source_code": "PG",
+          "publisher": "P&G Careers",
+          "source_type": "Website chính thức",
+          "verified_scope": "Tin LEAD GEN Sales Intern mã R000160368, địa điểm và loại hình.",
+          "url": "https://www.pgcareers.com/global/en/locations/vietnam/",
+          "reviewed_at": "2026-11-27"
+        },
+        {
+          "source_code": "PGN",
+          "publisher": "Notify Careers",
+          "source_type": "Bản đăng lại JD",
+          "verified_scope": "Lịch đăng, chi tiết điều kiện, quy trình và nhánh Sales của mã R000160368.",
+          "url": "https://notify.careers/postings/a6e9c784-db6f-4a1b-ab91-b84ab99420ca",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 12,
+      "program_key": "dbs__management-associate-programme-technology-ai-data-science__2027__quoc-te",
+      "company_slug": "dbs",
+      "program_slug": "management-associate-programme-technology-ai-data-science",
+      "company_name": "DBS",
+      "detail_tab": "DBS",
+      "program_name": "Management Associate Programme – Technology, AI & Data Science",
+      "market": "Quốc tế",
+      "market_code": "INTL",
+      "industry": "Ngân hàng",
+      "cohort": "2027",
+      "program_type": "MA",
+      "original_open_text": "—",
+      "original_deadline_text": "—",
+      "open_date_iso": null,
+      "deadline_date_iso": null,
+      "date_precision": "start_month_only",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Cần kiểm tra cổng",
+      "verification_status": "unverified",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Cần kiểm tra cổng (chưa có ngày mở/đóng xác minh) — Cần xác minh lại trên cổng chính thức",
+      "start_text": "05/07/2027",
+      "gpa_criteria": "—",
+      "source_url": "https://www.dbs.com/careers/management-associate-programme/singapore",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "12 tháng theo FAQ",
+        "location": "Singapore",
+        "eligibility": {
+          "education_and_major": "Cử nhân hoặc thạc sĩ theo trang chung; kiểm tra chuyên ngành, kỹ năng trong JD công nghệ cụ thể.",
+          "experience": "Theo JD.",
+          "gpa_and_classification": "—",
+          "language": "—",
+          "nationality_and_work_auth": "Kiểm tra điều kiện quyền làm việc theo JD Singapore."
+        },
+        "tracks_text": "Technology, AI & Data Science. Form cho xếp thứ tự nguyện vọng vị trí.",
+        "tracks": [
+          "Technology",
+          "AI & Data Science"
+        ],
+        "selection_process_text": "1. Online Assessment dự kiến đến 11/2026. 2. Case Challenge trực tiếp và Panel Interview đến 01/2027. 3. Offer đến 02/2027.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Online Assessment dự kiến đến 11/2026"
+          },
+          {
+            "order": 2,
+            "label": "Case Challenge trực tiếp và Panel Interview đến 01/2027"
+          },
+          {
+            "order": 3,
+            "label": "Offer đến 02/2027"
+          }
+        ],
+        "application_documents": "Hồ sơ qua liên kết riêng trong mục Technology của trang DBS.",
+        "roadmap_and_benefits": "Đào tạo chuyên môn và kỹ năng ngân hàng, vào cohort Singapore ngày 05/07/2027.",
+        "cohort_notes": "Trang hiển thị nút Apply Now cho nhánh này, nhưng lịch vòng test chưa xác nhận ngày đóng hồ sơ tại thời điểm rà soát.",
+        "primary_source_summary": "Nguồn chính  •  DBS Singapore"
+      },
+      "source_codes": [
+        "DBS",
+        "DBSG"
+      ],
+      "sources": [
+        {
+          "source_code": "DBS",
+          "publisher": "DBS Singapore",
+          "source_type": "Website chính thức",
+          "verified_scope": "Lịch và tình trạng các nhóm Business và Technology, AI & Data Science.",
+          "url": "https://www.dbs.com/careers/management-associate-programme/singapore",
+          "reviewed_at": "2026-11-27"
+        },
+        {
+          "source_code": "DBSG",
+          "publisher": "DBS",
+          "source_type": "Website chính thức",
+          "verified_scope": "Đối tượng và cấu trúc Management Associate Programme.",
+          "url": "https://www.dbs.com/careers/management-associate-programme",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 13,
+      "program_key": "vng__vng-tech-fresher__trang-chuong-trinh__viet-nam",
+      "company_slug": "vng",
+      "program_slug": "vng-tech-fresher",
+      "company_name": "VNG",
+      "detail_tab": "VNG",
+      "program_name": "VNG Tech Fresher",
+      "market": "Việt Nam",
+      "market_code": "VN",
+      "industry": "Công nghệ & viễn thông",
+      "cohort": "Trang chương trình",
+      "program_type": "Fresher",
+      "original_open_text": "—",
+      "original_deadline_text": "—",
+      "open_date_iso": null,
+      "deadline_date_iso": null,
+      "date_precision": "unspecified",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Theo dõi",
+      "verification_status": "unverified",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Theo dõi (chưa có ngày mở/đóng xác minh) — Cần xác minh lại trên cổng chính thức",
+      "start_text": "Theo JD",
+      "gpa_criteria": "—",
+      "source_url": "https://career.vng.com.vn/danh-cho-sinh-vien/13-vng-tech-fresher",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "Theo JD",
+        "location": "Việt Nam, theo vị trí",
+        "eligibility": {
+          "education_and_major": "Sinh viên năm cuối hoặc mới tốt nghiệp, có nền tảng chuyên môn tốt.",
+          "experience": "Trang tổng quan hướng tới ứng viên mới tốt nghiệp; xem JD về giới hạn.",
+          "gpa_and_classification": "—",
+          "language": "—",
+          "nationality_and_work_auth": "—"
+        },
+        "tracks_text": "Chương trình kỹ thuật cho sinh viên và tân cử nhân. Trang có ví dụ Software Development và các hướng tuyển theo đợt.",
+        "tracks": [
+          "Chương trình kỹ thuật cho sinh viên và tân cử nhân. Trang có ví dụ Software Development và các hướng tuyển theo đợt."
+        ],
+        "selection_process_text": "Theo thông báo từng vị trí tuyển; trang tổng quan giới thiệu chương trình và phần FAQ.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Theo thông báo từng vị trí tuyển; trang tổng quan giới thiệu chương trình và phần FAQ."
+          }
+        ],
+        "application_documents": "Xem JD đang đăng để biết hồ sơ và điều kiện.",
+        "roadmap_and_benefits": "Đào tạo và phát triển chuyên môn; ví dụ làm dự án cùng đội kỹ thuật và được hướng dẫn từ nhân sự đi trước.",
+        "cohort_notes": "Trang giới thiệu dùng để theo dõi. Ngày tuyển được xác minh ở từng JD khi xuất hiện.",
+        "primary_source_summary": "Nguồn chính  •  VNG Careers"
+      },
+      "source_codes": [
+        "VNG"
+      ],
+      "sources": [
+        {
+          "source_code": "VNG",
+          "publisher": "VNG Careers",
+          "source_type": "Website chính thức",
+          "verified_scope": "Đối tượng và cách theo dõi cơ hội Tech Fresher.",
+          "url": "https://career.vng.com.vn/danh-cho-sinh-vien/13-vng-tech-fresher",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 14,
+      "program_key": "mastercard__mastercard-launch-program__trang-chuong-trinh__quoc-te",
+      "company_slug": "mastercard",
+      "program_slug": "mastercard-launch-program",
+      "company_name": "Mastercard",
+      "detail_tab": "Mastercard",
+      "program_name": "Mastercard Launch Program",
+      "market": "Quốc tế",
+      "market_code": "INTL",
+      "industry": "Thanh toán & công nghệ",
+      "cohort": "Trang chương trình",
+      "program_type": "Graduate",
+      "original_open_text": "—",
+      "original_deadline_text": "—",
+      "open_date_iso": null,
+      "deadline_date_iso": null,
+      "date_precision": "unspecified",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Theo dõi",
+      "verification_status": "unverified",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Theo dõi (chưa có ngày mở/đóng xác minh) — Cần xác minh lại trên cổng chính thức",
+      "start_text": "Theo JD",
+      "gpa_criteria": "—",
+      "source_url": "https://careers.mastercard.com/us/en/early-careers/launch",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "18 tháng",
+        "location": "Theo thị trường và JD",
+        "eligibility": {
+          "education_and_major": "Đã hoặc sắp tốt nghiệp cử nhân/thạc sĩ; thông thường trong vòng 12 tháng tính đến thời điểm bắt đầu.",
+          "experience": "Theo JD.",
+          "gpa_and_classification": "—",
+          "language": "Theo vị trí.",
+          "nationality_and_work_auth": "Xác nhận quyền làm việc và tài trợ visa trong JD thị trường."
+        },
+        "tracks_text": "Technology, Consulting, Product, Sales và cơ hội tùy đợt.",
+        "tracks": [
+          "Technology",
+          "Consulting",
+          "Product",
+          "Sales và cơ hội tùy đợt"
+        ],
+        "selection_process_text": "Theo quy trình trên từng JD. Chọn thị trường và vai trò trong cổng Launch.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Theo quy trình trên từng JD. Chọn thị trường và vai trò trong cổng Launch."
+          }
+        ],
+        "application_documents": "Xem yêu cầu hồ sơ theo JD.",
+        "roadmap_and_benefits": "18 tháng phát triển chuyên môn qua dự án thực tế, học cùng cohort và kết nối nội bộ.",
+        "cohort_notes": "Trang giới thiệu chương trình toàn cầu. Lịch và tiêu chí có thể khác nhau theo từng vị trí.",
+        "primary_source_summary": "Nguồn chính  •  Mastercard Careers"
+      },
+      "source_codes": [
+        "MC"
+      ],
+      "sources": [
+        {
+          "source_code": "MC",
+          "publisher": "Mastercard Careers",
+          "source_type": "Website chính thức",
+          "verified_scope": "Cấu trúc Launch, thời lượng, bằng cấp và lĩnh vực.",
+          "url": "https://careers.mastercard.com/us/en/early-careers/launch",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 15,
+      "program_key": "fpt-telecom__sinh-vien-cong-nghe-tap-su__2026__viet-nam",
+      "company_slug": "fpt-telecom",
+      "program_slug": "sinh-vien-cong-nghe-tap-su",
+      "company_name": "FPT Telecom",
+      "detail_tab": "FPT Telecom",
+      "program_name": "Sinh viên Công nghệ Tập sự",
+      "market": "Việt Nam",
+      "market_code": "VN",
+      "industry": "Công nghệ & viễn thông",
+      "cohort": "2026",
+      "program_type": "Thực tập tài năng",
+      "original_open_text": "—",
+      "original_deadline_text": "—",
+      "open_date_iso": null,
+      "deadline_date_iso": null,
+      "date_precision": "unspecified",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Kỳ tham chiếu",
+      "verification_status": "unverified",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Kỳ tham chiếu (chưa có ngày mở/đóng xác minh) — Cần xác minh lại trên cổng chính thức",
+      "start_text": "Theo track",
+      "gpa_criteria": "Từ 7.0/10 hoặc 2.8/4.0.",
+      "source_url": "https://fptjobs.com/SVCNTS2026",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "Theo track",
+        "location": "Hà Nội hoặc TP.HCM",
+        "eligibility": {
+          "education_and_major": "Sinh viên năm 3 hoặc năm cuối ngành CNTT, Điện tử Viễn thông.",
+          "experience": "—",
+          "gpa_and_classification": "Từ 7.0/10 hoặc 2.8/4.0.",
+          "language": "Đọc hiểu tài liệu tiếng Anh kỹ thuật ở một số vị trí; theo JD.",
+          "nationality_and_work_auth": "Có khả năng làm việc tại Hà Nội hoặc TP.HCM."
+        },
+        "tracks_text": "Hạ tầng, mạng không dây, Automation & AI, Backend, IC Verification, Physical Design, Embedded Software, Hardware Design và các JD khác.",
+        "tracks": [
+          "Hạ tầng",
+          "mạng không dây",
+          "Automation & AI",
+          "Backend",
+          "IC Verification",
+          "Physical Design",
+          "Embedded Software",
+          "Hardware Design và các JD khác"
+        ],
+        "selection_process_text": "1. Đăng ký đúng 1 vị trí. 2. Lọc CV. 3. Hai bài test về tư duy và công nghệ. 4. Phỏng vấn hội đồng. 5. Onboarding.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Đăng ký đúng 1 vị trí"
+          },
+          {
+            "order": 2,
+            "label": "Lọc CV"
+          },
+          {
+            "order": 3,
+            "label": "Hai bài test về tư duy và công nghệ"
+          },
+          {
+            "order": 4,
+            "label": "Phỏng vấn hội đồng"
+          },
+          {
+            "order": 5,
+            "label": "Onboarding"
+          }
+        ],
+        "application_documents": "Form yêu cầu chọn khu vực, vị trí, tháng/năm tốt nghiệp và GPA.",
+        "roadmap_and_benefits": "Bảo trợ chuyên môn, mentor, đào tạo công nghệ chuyên sâu theo chương trình.",
+        "cohort_notes": "Chứng chỉ phù hợp và hoạt động xã hội/cộng đồng là lợi thế.",
+        "primary_source_summary": "Nguồn chính  •  FPT Telecom"
+      },
+      "source_codes": [
+        "FPT"
+      ],
+      "sources": [
+        {
+          "source_code": "FPT",
+          "publisher": "FPT Telecom",
+          "source_type": "Website chính thức",
+          "verified_scope": "Đối tượng, GPA, danh sách vị trí, điều kiện hồ sơ và vòng tuyển.",
+          "url": "https://fptjobs.com/SVCNTS2026",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 16,
+      "program_key": "heineken__nextgen-supply-chain__2027__viet-nam",
+      "company_slug": "heineken",
+      "program_slug": "nextgen-supply-chain",
+      "company_name": "HEINEKEN Việt Nam",
+      "detail_tab": "HEINEKEN",
+      "program_name": "NextGen – Supply Chain",
+      "market": "Việt Nam",
+      "market_code": "VN",
+      "industry": "FMCG",
+      "cohort": "2027",
+      "program_type": "MT",
+      "original_open_text": "12/10/2026",
+      "original_deadline_text": "20/11/2026",
+      "open_date_iso": "2026-10-12",
+      "deadline_date_iso": "2026-11-20",
+      "date_precision": "exact_day",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đã đóng",
+      "verification_status": "closed_by_deadline",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đã đóng (hạn 20/11/2026) — Đã đóng theo hạn nộp",
+      "start_text": "03/2027",
+      "gpa_criteria": "Từ 7/10 hoặc 2.8/4 theo nguồn bổ sung.",
+      "source_url": "https://heineken-vietnam.com.vn/en/careers/",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "18 tháng",
+        "location": "Các nhà máy HEINEKEN tại Việt Nam",
+        "eligibility": {
+          "education_and_major": "Tốt nghiệp mới hoặc có kinh nghiệm trong giới hạn, ngành phù hợp với nhánh.",
+          "experience": "Dưới 2 năm làm việc toàn thời gian.",
+          "gpa_and_classification": "Từ 7/10 hoặc 2.8/4 theo nguồn bổ sung.",
+          "language": "Giao tiếp tiếng Anh tốt.",
+          "nationality_and_work_auth": "Sẵn sàng đi công tác và làm việc tại các nhà máy tại Việt Nam."
+        },
+        "tracks_text": "Technology & Brewing (hóa, sinh học, thực phẩm, nông nghiệp hoặc liên quan), Engineering & Packaging (tự động hóa, cơ khí, cơ điện tử, điện hoặc liên quan), Customer Service, Logistics & Planning.",
+        "tracks": [
+          "Technology & Brewing (hóa",
+          "sinh học",
+          "thực phẩm",
+          "nông nghiệp hoặc liên quan)",
+          "Engineering & Packaging (tự động hóa",
+          "cơ khí",
+          "cơ điện tử",
+          "điện hoặc liên quan)",
+          "Customer Service",
+          "Logistics & Planning"
+        ],
+        "selection_process_text": "1. Application 12/10–20/11. 2. Online Test 10–11/2026. 3. Initial Interview 11/2026. 4. Assessment Center 12/2026.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Application 12/10–20/11"
+          },
+          {
+            "order": 2,
+            "label": "Online Test 10–11/2026"
+          },
+          {
+            "order": 3,
+            "label": "Initial Interview 11/2026"
+          },
+          {
+            "order": 4,
+            "label": "Assessment Center 12/2026"
+          }
+        ],
+        "application_documents": "Form ứng tuyển theo track. Kiểm tra yêu cầu giấy tờ của vị trí.",
+        "roadmap_and_benefits": "Luân chuyển qua hoạt động nhà máy, dự án thực tế, học từ chuyên gia.",
+        "cohort_notes": "Hạn 23:59 GMT+7. Điều kiện GPA có nguồn bổ sung riêng. Liên hệ HVNRecruitment@heineken.com.",
+        "primary_source_summary": "Nguồn chính  •  HEINEKEN Việt Nam trên LinkedIn"
+      },
+      "source_codes": [
+        "HEN",
+        "HET"
+      ],
+      "sources": [
+        {
+          "source_code": "HEN",
+          "publisher": "HEINEKEN Việt Nam trên LinkedIn",
+          "source_type": "Tin nhà tuyển dụng",
+          "verified_scope": "Lịch NextGen 2027, chuyên ngành, 3 nhánh, kinh nghiệm và khả năng di chuyển.",
+          "url": "https://vn.linkedin.com/company/heinekenvietnam",
+          "reviewed_at": "2026-11-27"
+        },
+        {
+          "source_code": "HET",
+          "publisher": "The Trainee Club",
+          "source_type": "Nguồn bổ sung",
+          "verified_scope": "Ngưỡng GPA và lịch đăng ký HEINEKEN NextGen 2027.",
+          "url": "https://www.thetraineeclub.com/chuong-trinh/heineken-vietnam-nextgen",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 17,
+      "program_key": "sea-shopee__sea-global-management-associate-program-shopee-monee__2027__quoc-te",
+      "company_slug": "sea-shopee",
+      "program_slug": "sea-global-management-associate-program-shopee-monee",
+      "company_name": "Sea / Shopee",
+      "detail_tab": "Sea - Shopee",
+      "program_name": "Sea Global Management Associate Program – Shopee/Monee",
+      "market": "Quốc tế",
+      "market_code": "INTL",
+      "industry": "Thương mại điện tử",
+      "cohort": "2027",
+      "program_type": "MA",
+      "original_open_text": "—",
+      "original_deadline_text": "31/10/2026",
+      "open_date_iso": null,
+      "deadline_date_iso": "2026-10-31",
+      "date_precision": "exact_deadline_day",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đã đóng",
+      "verification_status": "closed_by_deadline",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đã đóng (hạn 31/10/2026) — Đã đóng theo hạn nộp",
+      "start_text": "Chậm nhất 07/2027",
+      "gpa_criteria": "Bắt buộc nhập CGPA; form không nêu ngưỡng tối thiểu.",
+      "source_url": "https://career.sea.com/apply/J02171477?channel=10512",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "Theo chương trình",
+        "location": "Singapore (địa điểm ghi trên đơn Sea)",
+        "eligibility": {
+          "education_and_major": "Form yêu cầu khai bằng cấp đã có/đang học và ngày tốt nghiệp. Xem JD để biết điều kiện bậc bằng tương ứng.",
+          "experience": "Dưới 2 năm làm toàn thời gian tính đến 31/10/2026. Loại trừ thực tập và việc bán thời gian.",
+          "gpa_and_classification": "Bắt buộc nhập CGPA; form không nêu ngưỡng tối thiểu.",
+          "language": "—",
+          "nationality_and_work_auth": "Form hỏi nhu cầu tài trợ quyền làm việc. Cần xác nhận chính sách với nhà tuyển dụng."
+        },
+        "tracks_text": "Shopee hoặc Monee, chọn thêm chức năng quan tâm trên form.",
+        "tracks": [
+          "Shopee hoặc Monee",
+          "chọn thêm chức năng quan tâm trên form"
+        ],
+        "selection_process_text": "Tin tiếp cận tại Việt Nam nêu CV + test online → phỏng vấn HR → lãnh đạo → Country/People Head → group business case ở Singapore cho luồng Global.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Tin tiếp cận tại Việt Nam nêu CV + test online"
+          },
+          {
+            "order": 2,
+            "label": "phỏng vấn HR"
+          },
+          {
+            "order": 3,
+            "label": "lãnh đạo"
+          },
+          {
+            "order": 4,
+            "label": "Country/People Head"
+          },
+          {
+            "order": 5,
+            "label": "group business case ở Singapore cho luồng Global"
+          }
+        ],
+        "application_documents": "CV và bảng điểm PDF/DOC/DOCX, mỗi tệp tối đa 2 MB. Form còn hỏi xếp loại bằng và CGPA.",
+        "roadmap_and_benefits": "Tiếp cận vai trò tại Shopee/Monee. Tin HRC mô tả luồng tại Việt Nam có điểm rẽ sang MA nội địa (GDP) sau vòng 4.",
+        "cohort_notes": "Ngày đóng và mô tả vòng tại Việt Nam lấy từ tin HRC. Form Sea được kiểm tra ghi Singapore và không tự xác nhận còn nhận hồ sơ.",
+        "primary_source_summary": "Nguồn chính  •  Sea Careers"
+      },
+      "source_codes": [
+        "SEA",
+        "SEAH"
+      ],
+      "sources": [
+        {
+          "source_code": "SEA",
+          "publisher": "Sea Careers",
+          "source_type": "Form chính thức",
+          "verified_scope": "Thị trường Singapore, kinh nghiệm, GPA khai báo, giấy tờ, lịch onboard.",
+          "url": "https://career.sea.com/apply/J02171477?channel=10512",
+          "reviewed_at": "2026-11-27"
+        },
+        {
+          "source_code": "SEAH",
+          "publisher": "HRC Việt Nam trên LinkedIn",
+          "source_type": "Nguồn bổ sung",
+          "verified_scope": "Deadline 31/10 và luồng tuyển tại Việt Nam sang Global hoặc GDP.",
+          "url": "https://www.linkedin.com/company/hrc-vietnam/?viewAsMember=true",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 18,
+      "program_key": "swire__swire-management-programme__2027__quoc-te",
+      "company_slug": "swire",
+      "program_slug": "swire-management-programme",
+      "company_name": "John Swire & Sons",
+      "detail_tab": "Swire",
+      "program_name": "Swire Management Programme",
+      "market": "Quốc tế",
+      "market_code": "INTL",
+      "industry": "Tập đoàn đa ngành",
+      "cohort": "2027",
+      "program_type": "Graduate",
+      "original_open_text": "—",
+      "original_deadline_text": "31/10/2026",
+      "open_date_iso": null,
+      "deadline_date_iso": "2026-10-31",
+      "date_precision": "exact_deadline_day",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đã đóng",
+      "verification_status": "closed_by_deadline",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đã đóng (hạn 31/10/2026) — Đã đóng theo hạn nộp",
+      "start_text": "Cuối 08/2027",
+      "gpa_criteria": "—",
+      "source_url": "https://careers.swire.com/en/careers/swire-management-programme",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "Lộ trình dài hạn",
+        "location": "Hong Kong và Trung Quốc đại lục là chính",
+        "eligibility": {
+          "education_and_major": "Chấp nhận đa ngành. Hoàn thành đại học hoặc sau đại học muộn nhất tháng 7 của năm gia nhập.",
+          "experience": "Không quá 5 năm làm việc toàn thời gian.",
+          "gpa_and_classification": "—",
+          "language": "Tiếng Anh nói và viết xuất sắc. Tiếng Quan thoại hoặc Quảng Đông là lợi thế.",
+          "nationality_and_work_auth": "Sẵn sàng di chuyển quốc tế theo phân công. Xem FAQ về hỗ trợ visa theo thị trường."
+        },
+        "tracks_text": "Luân chuyển vai trò theo nhu cầu tập đoàn và định hướng cá nhân giữa các mảng kinh doanh.",
+        "tracks": [
+          "Luân chuyển vai trò theo nhu cầu tập đoàn và định hướng cá nhân giữa các mảng kinh doanh."
+        ],
+        "selection_process_text": "Đơn 31/10 23:59 UTC+8 → video tháng 11 → group case 07–18/12 → panel 04–11/01 → vòng cuối → gia nhập cuối tháng 8.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Đơn 31/10 23:59 UTC+8"
+          },
+          {
+            "order": 2,
+            "label": "video tháng 11"
+          },
+          {
+            "order": 3,
+            "label": "group case 07–18/12"
+          },
+          {
+            "order": 4,
+            "label": "panel 04–11/01"
+          },
+          {
+            "order": 5,
+            "label": "vòng cuối"
+          },
+          {
+            "order": 6,
+            "label": "gia nhập cuối tháng 8"
+          }
+        ],
+        "application_documents": "Đăng ký qua portal. Xem hướng dẫn hồ sơ ở đầu kỳ.",
+        "roadmap_and_benefits": "Career Coach, Development Centres, phản hồi 360 độ và luân chuyển dài hạn.",
+        "cohort_notes": "Nhà tuyển dụng đánh giá tư duy thương mại, sự nhạy bén văn hóa, khả năng học nhanh và tiềm năng lãnh đạo.",
+        "primary_source_summary": "Nguồn chính  •  John Swire & Sons"
+      },
+      "source_codes": [
+        "SWI",
+        "SWF"
+      ],
+      "sources": [
+        {
+          "source_code": "SWI",
+          "publisher": "John Swire & Sons",
+          "source_type": "Website chính thức",
+          "verified_scope": "Hạn, nấc tuyển, điều kiện và luân chuyển của Swire Management Programme.",
+          "url": "https://careers.swire.com/en/careers/swire-management-programme",
+          "reviewed_at": "2026-11-27"
+        },
+        {
+          "source_code": "SWF",
+          "publisher": "John Swire & Sons",
+          "source_type": "FAQ chính thức",
+          "verified_scope": "Giải đáp khu vực, chương trình và tình huống cần visa.",
+          "url": "https://careers.swire.com/en/faq",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 19,
+      "program_key": "frieslandcampina__global-traineeship__2027__quoc-te",
+      "company_slug": "frieslandcampina",
+      "program_slug": "global-traineeship",
+      "company_name": "FrieslandCampina",
+      "detail_tab": "FrieslandCampina",
+      "program_name": "Global Traineeship",
+      "market": "Quốc tế",
+      "market_code": "INTL",
+      "industry": "FMCG",
+      "cohort": "2027",
+      "program_type": "Graduate",
+      "original_open_text": "01/09/2026",
+      "original_deadline_text": "04/10/2026",
+      "open_date_iso": "2026-09-01",
+      "deadline_date_iso": "2026-10-04",
+      "date_precision": "exact_day",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đã đóng",
+      "verification_status": "closed_by_deadline",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đã đóng (hạn 04/10/2026) — Đã đóng theo hạn nộp",
+      "start_text": "01/03/2027",
+      "gpa_criteria": "—",
+      "source_url": "https://careers.frieslandcampina.com/vnm/vi/page/tot-nghiep",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "36 tháng",
+        "location": "Theo quốc gia tuyển dụng, luân chuyển tại nước ứng tuyển",
+        "eligibility": {
+          "education_and_major": "Tối thiểu cử nhân; ưu tiên chuyên ngành phù hợp. Phải đang hoặc mới học xong tại quốc gia ứng tuyển.",
+          "experience": "Mới tốt nghiệp hoặc tối đa 2 năm theo trang chương trình.",
+          "gpa_and_classification": "—",
+          "language": "Tiếng Anh lưu loát cho tất cả chuyên ngành.",
+          "nationality_and_work_auth": "Mở cho nhiều quốc tịch nếu đáp ứng điều kiện học tại nước nộp hồ sơ; xác nhận yêu cầu tài trợ từng vị trí."
+        },
+        "tracks_text": "Global Commercial: Sales & Marketing. Global Functions: Supply Chain, IT, HR, Finance.",
+        "tracks": [
+          "Global Commercial: Sales & Marketing. Global Functions: Supply Chain, IT, HR, Finance."
+        ],
+        "selection_process_text": "Nộp online → kiểm tra CV → đánh giá → phỏng vấn/ngày tuyển chọn → đề nghị làm việc, theo lộ trình đăng trên trang.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Nộp online"
+          },
+          {
+            "order": 2,
+            "label": "kiểm tra CV"
+          },
+          {
+            "order": 3,
+            "label": "đánh giá"
+          },
+          {
+            "order": 4,
+            "label": "phỏng vấn/ngày tuyển chọn"
+          },
+          {
+            "order": 5,
+            "label": "đề nghị làm việc, theo lộ trình đăng trên trang"
+          }
+        ],
+        "application_documents": "Hồ sơ đăng ký trực tuyến, kiểm tra JD từng quốc gia.",
+        "roadmap_and_benefits": "Hai vị trí, mỗi vị trí 18 tháng; đào tạo, mentoring, kết nối cohort quốc tế, onboarding ở Hà Lan và dịp gặp tại Malaysia sau vòng luân chuyển thứ nhất.",
+        "cohort_notes": "Trang được bản địa hóa cho Việt Nam nhưng kỳ toàn cầu phải kiểm tra theo danh sách thị trường và JD thực tế.",
+        "primary_source_summary": "Nguồn chính  •  FrieslandCampina"
+      },
+      "source_codes": [
+        "FC"
+      ],
+      "sources": [
+        {
+          "source_code": "FC",
+          "publisher": "FrieslandCampina",
+          "source_type": "Website chính thức",
+          "verified_scope": "Tiêu chí, ngày, cấu trúc Global Traineeship.",
+          "url": "https://careers.frieslandcampina.com/vnm/vi/page/tot-nghiep",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 20,
+      "program_key": "techcombank__techcombank-future-gen-tfg__2027__viet-nam",
+      "company_slug": "techcombank",
+      "program_slug": "techcombank-future-gen-tfg",
+      "company_name": "Techcombank",
+      "detail_tab": "Techcombank",
+      "program_name": "Techcombank Future Gen (TFG)",
+      "market": "Việt Nam",
+      "market_code": "VN",
+      "industry": "Ngân hàng",
+      "cohort": "2027",
+      "program_type": "Graduate",
+      "original_open_text": "24/07/2026",
+      "original_deadline_text": "30/09/2026",
+      "open_date_iso": "2026-07-24",
+      "deadline_date_iso": "2026-09-30",
+      "date_precision": "exact_day",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đã đóng",
+      "verification_status": "closed_by_deadline",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đã đóng (hạn 30/09/2026) — Đã đóng theo hạn nộp",
+      "start_text": "01/2027",
+      "gpa_criteria": "Form hỏi GPA; chưa thấy ngưỡng GPA chung.",
+      "source_url": "https://tuyendung.techcombankjobs.com/techcombank-future-gen",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "24 tháng",
+        "location": "Việt Nam, theo vị trí",
+        "eligibility": {
+          "education_and_major": "Sinh viên năm cuối tại ĐH Việt Nam hoặc nước ngoài. Bằng cử nhân trở lên hoặc ngành phù hợp theo JD từng vị trí.",
+          "experience": "Nhiều JD nêu dưới 2 năm làm việc toàn thời gian; đọc JD theo vị trí.",
+          "gpa_and_classification": "Form hỏi GPA; chưa thấy ngưỡng GPA chung.",
+          "language": "Nhiều JD yêu cầu thành thạo tiếng Anh nói và viết.",
+          "nationality_and_work_auth": "—"
+        },
+        "tracks_text": "Business, Data & AI, General Management, Digital, Technology. Ví dụ ngành phù hợp: Kinh tế, Ngân hàng, Marketing, CNTT, Khoa học máy tính, Toán/Thống kê, tùy JD.",
+        "tracks": [
+          "Business",
+          "Data & AI",
+          "General Management",
+          "Digital",
+          "Technology"
+        ],
+        "selection_process_text": "Nộp đơn → Remote Interview / Aptitude Test / Functional Test (tùy lịch, tháng 8–10) → Assessment Center tháng 10 → Panel Interview tháng 11 → Onboarding tháng 1.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Nộp đơn"
+          },
+          {
+            "order": 2,
+            "label": "Remote Interview / Aptitude Test / Functional Test (tùy lịch, tháng 8–10)"
+          },
+          {
+            "order": 3,
+            "label": "Assessment Center tháng 10"
+          },
+          {
+            "order": 4,
+            "label": "Panel Interview tháng 11"
+          },
+          {
+            "order": 5,
+            "label": "Onboarding tháng 1"
+          }
+        ],
+        "application_documents": "Form thu thập GPA, tình trạng học/tốt nghiệp và lựa chọn nhánh. Xem danh mục hồ sơ trên cổng.",
+        "roadmap_and_benefits": "Luân chuyển, làm dự án thực tế, phát triển năng lực nghiệp vụ và lãnh đạo trong 24 tháng.",
+        "cohort_notes": "Khi lọc hồ sơ, ưu tiên mô tả từng vị trí. Ví dụ Digital Product thiên về TMĐT, quản trị và digital marketing.",
+        "primary_source_summary": "Nguồn chính  •  Techcombank"
+      },
+      "source_codes": [
+        "TCB"
+      ],
+      "sources": [
+        {
+          "source_code": "TCB",
+          "publisher": "Techcombank",
+          "source_type": "Website chính thức",
+          "verified_scope": "Lịch, 5 nhóm tuyển và phân tích JD trực tiếp trên landing page.",
+          "url": "https://tuyendung.techcombankjobs.com/techcombank-future-gen",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 21,
+      "program_key": "vinamilk__graduate-talent-program__2026__viet-nam",
+      "company_slug": "vinamilk",
+      "program_slug": "graduate-talent-program",
+      "company_name": "Vinamilk",
+      "detail_tab": "Vinamilk",
+      "program_name": "Graduate Talent Program",
+      "market": "Việt Nam",
+      "market_code": "VN",
+      "industry": "FMCG",
+      "cohort": "2026",
+      "program_type": "Graduate",
+      "original_open_text": "27/06/2026",
+      "original_deadline_text": "26/07/2026",
+      "open_date_iso": "2026-06-27",
+      "deadline_date_iso": "2026-07-26",
+      "date_precision": "exact_day",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đã đóng",
+      "verification_status": "closed_by_deadline",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đã đóng (hạn 26/07/2026) — Đã đóng theo hạn nộp",
+      "start_text": "10/2026",
+      "gpa_criteria": "Từ 7/10 hoặc tương đương.",
+      "source_url": "https://careers.vinamilk.com.vn/vi/graduatetalent-program",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "12 tháng",
+        "location": "Trụ sở Vinamilk, 10 Tân Trào, TP.HCM",
+        "eligibility": {
+          "education_and_major": "Sinh viên năm cuối hoặc mới tốt nghiệp.",
+          "experience": "Dưới 2 năm làm việc toàn thời gian.",
+          "gpa_and_classification": "Từ 7/10 hoặc tương đương.",
+          "language": "Theo JD từng vị trí.",
+          "nationality_and_work_auth": "—"
+        },
+        "tracks_text": "Brand Design, Brand Management, E-commerce, Finance, Internal Control & Audit, Manufacturing Excellence, Modern Trade, R&D, Retail Chain, Tech & Data.",
+        "tracks": [
+          "Brand Design",
+          "Brand Management",
+          "E-commerce",
+          "Finance",
+          "Internal Control & Audit",
+          "Manufacturing Excellence",
+          "Modern Trade",
+          "R&D",
+          "Retail Chain",
+          "Tech & Data"
+        ],
+        "selection_process_text": "1. Hồ sơ online. 2. Aptitude Test tháng 7. 3. In-depth Interview tháng 8. 4. Phỏng vấn lãnh đạo tháng 9. 5. Onboarding tháng 10.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Hồ sơ online"
+          },
+          {
+            "order": 2,
+            "label": "Aptitude Test tháng"
+          },
+          {
+            "order": 3,
+            "label": "In-depth Interview tháng"
+          },
+          {
+            "order": 4,
+            "label": "Phỏng vấn lãnh đạo tháng"
+          },
+          {
+            "order": 5,
+            "label": "Onboarding tháng 10"
+          }
+        ],
+        "application_documents": "Nộp online từ trang chính thức, kiểm tra JD theo vị trí.",
+        "roadmap_and_benefits": "Chương trình 12 tháng làm việc tại trụ sở, có đào tạo và Total Rewards.",
+        "cohort_notes": "Nhà tuyển dụng nhấn mạnh tư duy phát triển, ownership, tư duy phản biện, chủ động và đổi mới. Toàn thời gian từ tháng 10.",
+        "primary_source_summary": "Nguồn chính  •  Vinamilk Careers"
+      },
+      "source_codes": [
+        "VIN",
+        "VIN2"
+      ],
+      "sources": [
+        {
+          "source_code": "VIN",
+          "publisher": "Vinamilk Careers",
+          "source_type": "Website chính thức",
+          "verified_scope": "Đối tượng, GPA, lịch và nhánh Graduate Talent 2026.",
+          "url": "https://careers.vinamilk.com.vn/graduatetalent-program",
+          "reviewed_at": "2026-11-27"
+        },
+        {
+          "source_code": "VIN2",
+          "publisher": "Vinamilk Careers",
+          "source_type": "Website chính thức",
+          "verified_scope": "Bản tiếng Việt, lộ trình, địa điểm và lịch kỳ 2026.",
+          "url": "https://careers.vinamilk.com.vn/vi/graduatetalent-program",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 22,
+      "program_key": "nestle__nesternship__2026__viet-nam",
+      "company_slug": "nestle",
+      "program_slug": "nesternship",
+      "company_name": "Nestlé Việt Nam",
+      "detail_tab": "Nestlé",
+      "program_name": "Nesternship",
+      "market": "Việt Nam",
+      "market_code": "VN",
+      "industry": "FMCG",
+      "cohort": "2026",
+      "program_type": "Thực tập tài năng",
+      "original_open_text": "01/07/2026",
+      "original_deadline_text": "24/07/2026",
+      "open_date_iso": "2026-07-01",
+      "deadline_date_iso": "2026-07-24",
+      "date_precision": "exact_day",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đã đóng",
+      "verification_status": "closed_by_deadline",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đã đóng (hạn 24/07/2026) — Đã đóng theo hạn nộp",
+      "start_text": "09/2026",
+      "gpa_criteria": "Từ 2.7/4 hoặc tương đương theo mục tiêu chí kỳ 2026.",
+      "source_url": "https://www.nestle.com.vn/vi/what-nesternship",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "6 tháng",
+        "location": "TP.HCM, Đồng Nai, Hưng Yên",
+        "eligibility": {
+          "education_and_major": "Sinh viên năm cuối hoặc tân cử nhân.",
+          "experience": "Tân cử nhân dưới 1 năm kinh nghiệm.",
+          "gpa_and_classification": "Từ 2.7/4 hoặc tương đương theo mục tiêu chí kỳ 2026.",
+          "language": "Tiếng Anh lưu loát, giao tiếp tốt.",
+          "nationality_and_work_auth": "—"
+        },
+        "tracks_text": "Marketing, HR, Supply Chain, Finance & Control, Sales, Data Analytics, Legal, IT, Engineering, Production, Manufacturing Excellence, QA, R&D, HSE.",
+        "tracks": [
+          "Marketing",
+          "HR",
+          "Supply Chain",
+          "Finance & Control",
+          "Sales",
+          "Data Analytics",
+          "Legal",
+          "IT",
+          "Engineering",
+          "Production",
+          "Manufacturing Excellence",
+          "QA",
+          "R&D",
+          "HSE"
+        ],
+        "selection_process_text": "1. Online Assessment & HR Screening trong tháng 7. 2. Final Interview tháng 8. 3. Onboarding tháng 9.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Online Assessment & HR Screening trong tháng"
+          },
+          {
+            "order": 2,
+            "label": "Final Interview tháng"
+          },
+          {
+            "order": 3,
+            "label": "Onboarding tháng 9"
+          }
+        ],
+        "application_documents": "Form và bài đánh giá qua cổng chương trình.",
+        "roadmap_and_benefits": "Trợ cấp, mentor, functional coach, buddy, chứng nhận. Có đường xét nhanh tới NSLP hoặc việc làm toàn thời gian.",
+        "cohort_notes": "Cần thực tập toàn thời gian đủ 6 tháng. Trang kỳ 2026 nêu mốc 24/07 ở vòng sàng lọc.",
+        "primary_source_summary": "Nguồn chính  •  Nestlé Việt Nam"
+      },
+      "source_codes": [
+        "NEST",
+        "NEF"
+      ],
+      "sources": [
+        {
+          "source_code": "NEST",
+          "publisher": "Nestlé Việt Nam",
+          "source_type": "Website chính thức",
+          "verified_scope": "Tiêu chí, lịch đánh giá, phòng ban và lộ trình Nesternship 2026.",
+          "url": "https://www.nestle.com.vn/vi/what-nesternship",
+          "reviewed_at": "2026-11-27"
+        },
+        {
+          "source_code": "NEF",
+          "publisher": "Đại học FPT",
+          "source_type": "Đăng lại bởi trường",
+          "verified_scope": "Địa điểm và yêu cầu làm toàn thời gian cho Nesternship 2026.",
+          "url": "https://daihoc.fpt.edu.vn/hcm/nestle-viet-nam-tuyen-dung-thuc-tap-sinh-nesternship-2026/",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 23,
+      "program_key": "suntory-pepsico__graduate-engineering-talent-get__2026__viet-nam",
+      "company_slug": "suntory-pepsico",
+      "program_slug": "graduate-engineering-talent-get",
+      "company_name": "Suntory PepsiCo Việt Nam",
+      "detail_tab": "Suntory PepsiCo",
+      "program_name": "Graduate Engineering Talent (GET)",
+      "market": "Việt Nam",
+      "market_code": "VN",
+      "industry": "FMCG",
+      "cohort": "2026",
+      "program_type": "Tài năng kỹ thuật",
+      "original_open_text": "—",
+      "original_deadline_text": "12/06/2026",
+      "open_date_iso": null,
+      "deadline_date_iso": "2026-06-12",
+      "date_precision": "exact_deadline_day",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đã đóng",
+      "verification_status": "closed_by_deadline",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đã đóng (hạn 12/06/2026) — Đã đóng theo hạn nộp",
+      "start_text": "Theo thư mời",
+      "gpa_criteria": "Trên 6.5/10.",
+      "source_url": "https://careers.suntorypepsico.vn/intro?id=172&meta_title=%27get2026%27",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "18 tháng",
+        "location": "Nhà máy theo phân công",
+        "eligibility": {
+          "education_and_major": "Sinh viên năm cuối hoặc mới tốt nghiệp. Chọn ngành phù hợp với nhánh Sản xuất, Kỹ thuật hoặc Chất lượng.",
+          "experience": "Tối đa 2 năm kinh nghiệm làm việc.",
+          "gpa_and_classification": "Trên 6.5/10.",
+          "language": "Tiếng Anh giao tiếp là lợi thế ở vòng phỏng vấn.",
+          "nationality_and_work_auth": "Quốc tịch Việt Nam; làm ca 8 giờ và luân chuyển theo phân công."
+        },
+        "tracks_text": "Sản xuất, Kỹ thuật, Quản lý chất lượng. Có cơ hội làm dự án cải tiến nhà máy.",
+        "tracks": [
+          "Sản xuất",
+          "Kỹ thuật",
+          "Quản lý chất lượng"
+        ],
+        "selection_process_text": "1. Nộp hồ sơ. 2. Kiểm tra. 3. Phỏng vấn. 4. Đánh giá tổng quát qua tình huống và phỏng vấn hội đồng.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Nộp hồ sơ"
+          },
+          {
+            "order": 2,
+            "label": "Kiểm tra"
+          },
+          {
+            "order": 3,
+            "label": "Phỏng vấn"
+          },
+          {
+            "order": 4,
+            "label": "Đánh giá tổng quát qua tình huống và phỏng vấn hội đồng"
+          }
+        ],
+        "application_documents": "Form trực tuyến; theo dõi email nhận link làm bài kiểm tra.",
+        "roadmap_and_benefits": "Lộ trình đến vai trò giám sát, lương tháng 13, thưởng theo thành tích, bảo hiểm sức khỏe, phụ cấp nhà máy theo chính sách.",
+        "cohort_notes": "So sánh với MT đa chức năng của cùng công ty nếu quan tâm công việc nhà máy. Đọc mô tả từng nhánh để xác nhận ngành đủ điều kiện.",
+        "primary_source_summary": "Nguồn chính  •  Suntory PepsiCo Việt Nam"
+      },
+      "source_codes": [
+        "SPGET"
+      ],
+      "sources": [
+        {
+          "source_code": "SPGET",
+          "publisher": "Suntory PepsiCo Việt Nam",
+          "source_type": "Website chính thức",
+          "verified_scope": "Tiêu chí GET 2026, nhà máy, lộ trình, vòng tuyển.",
+          "url": "https://careers.suntorypepsico.vn/intro?id=172&meta_title=%27get2026%27",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 24,
+      "program_key": "suntory-pepsico__graduate-sales-talent-gst__2026__viet-nam",
+      "company_slug": "suntory-pepsico",
+      "program_slug": "graduate-sales-talent-gst",
+      "company_name": "Suntory PepsiCo Việt Nam",
+      "detail_tab": "Suntory PepsiCo",
+      "program_name": "Graduate Sales Talent (GST)",
+      "market": "Việt Nam",
+      "market_code": "VN",
+      "industry": "FMCG",
+      "cohort": "2026",
+      "program_type": "Tài năng Sales",
+      "original_open_text": "—",
+      "original_deadline_text": "12/06/2026",
+      "open_date_iso": null,
+      "deadline_date_iso": "2026-06-12",
+      "date_precision": "exact_deadline_day",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đã đóng",
+      "verification_status": "closed_by_deadline",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đã đóng (hạn 12/06/2026) — Đã đóng theo hạn nộp",
+      "start_text": "Theo JD",
+      "gpa_criteria": "Trên 6.5/10 theo trang GST 2026.",
+      "source_url": "https://careers.suntorypepsico.vn/intro?id=173&meta_title=%27gst2026%27",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "9 tháng",
+        "location": "Theo kênh và địa bàn tuyển",
+        "eligibility": {
+          "education_and_major": "Mới tốt nghiệp hoặc đã tốt nghiệp trong giới hạn kinh nghiệm.",
+          "experience": "Tối đa 2 năm. Nhân viên nhà phân phối SPVB (DCR) có tiêu chí riêng, tối đa 2 năm ở NPP và tối đa 3 năm làm việc toàn thời gian.",
+          "gpa_and_classification": "Trên 6.5/10 theo trang GST 2026.",
+          "language": "Xem yêu cầu từng nhánh.",
+          "nationality_and_work_auth": "Quốc tịch Việt Nam. Sẵn sàng đổi địa bàn và môi trường làm việc."
+        },
+        "tracks_text": "Sales theo kênh phân phối, gồm kênh Away From Home và các nhánh được đăng trên trang kỳ tuyển.",
+        "tracks": [
+          "Sales theo kênh phân phối",
+          "gồm kênh Away From Home và các nhánh được đăng trên trang kỳ tuyển"
+        ],
+        "selection_process_text": "1. Nộp hồ sơ. 2. Kiểm tra. 3. Phỏng vấn. 4. Đánh giá tổng quát gồm đi tuyến, giải tình huống kinh doanh và phỏng vấn hội đồng.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Nộp hồ sơ"
+          },
+          {
+            "order": 2,
+            "label": "Kiểm tra"
+          },
+          {
+            "order": 3,
+            "label": "Phỏng vấn"
+          },
+          {
+            "order": 4,
+            "label": "Đánh giá tổng quát gồm đi tuyến, giải tình huống kinh doanh và phỏng vấn hội đồng"
+          }
+        ],
+        "application_documents": "Hồ sơ trực tuyến theo kỳ; theo dõi email thông báo.",
+        "roadmap_and_benefits": "Đào tạo hiện trường, hướng đến Sales Supervisor hoặc Away From Home Executive.",
+        "cohort_notes": "Ứng viên nội bộ/nhà phân phối cần xem tiêu chí riêng tại trang chương trình.",
+        "primary_source_summary": "Nguồn chính  •  Suntory PepsiCo Việt Nam"
+      },
+      "source_codes": [
+        "SPGST"
+      ],
+      "sources": [
+        {
+          "source_code": "SPGST",
+          "publisher": "Suntory PepsiCo Việt Nam",
+          "source_type": "Website chính thức",
+          "verified_scope": "Tiêu chí GST 2026, lộ trình, vòng tuyển.",
+          "url": "https://careers.suntorypepsico.vn/intro?id=173&meta_title=%27gst2026%27",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 25,
+      "program_key": "masan-consumer__masan-young-entrepreneur-sales-program__2026__viet-nam",
+      "company_slug": "masan-consumer",
+      "program_slug": "masan-young-entrepreneur-sales-program",
+      "company_name": "Masan Consumer",
+      "detail_tab": "Masan Consumer",
+      "program_name": "Masan Young Entrepreneur – Sales Program",
+      "market": "Việt Nam",
+      "market_code": "VN",
+      "industry": "FMCG",
+      "cohort": "2026",
+      "program_type": "Tài năng Sales",
+      "original_open_text": "07/05/2026",
+      "original_deadline_text": "07/06/2026",
+      "open_date_iso": "2026-05-07",
+      "deadline_date_iso": "2026-06-07",
+      "date_precision": "exact_day",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đã đóng",
+      "verification_status": "closed_by_deadline",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đã đóng (hạn 07/06/2026) — Đã đóng theo hạn nộp",
+      "start_text": "Theo thư mời",
+      "gpa_criteria": "Từ 6.5/10.",
+      "source_url": "https://masanconsumer.com.vn/",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "Theo lộ trình Sales",
+        "location": "Tỉnh/thành được chỉ định",
+        "eligibility": {
+          "education_and_major": "Mới tốt nghiệp hoặc có kinh nghiệm trong giới hạn.",
+          "experience": "Dưới 2 năm làm việc.",
+          "gpa_and_classification": "Từ 6.5/10.",
+          "language": "—",
+          "nationality_and_work_auth": "Sẵn sàng đi thị trường, chuyển địa bàn và tiếp xúc, phát triển khách hàng tại các kênh."
+        },
+        "tracks_text": "Luân chuyển trong Sales, gồm GT, MT và Shopper theo thông báo ĐH FPT.",
+        "tracks": [
+          "Luân chuyển trong Sales",
+          "gồm GT",
+          "MT và Shopper theo thông báo ĐH FPT"
+        ],
+        "selection_process_text": "1. Nộp hồ sơ 07/05–07/06. 2. Kiểm tra năng lực tháng 6. 3. Phỏng vấn sơ bộ tháng 7. 4. Thuyết trình chuyên môn tháng 7.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Nộp hồ sơ 07/05–07/06"
+          },
+          {
+            "order": 2,
+            "label": "Kiểm tra năng lực tháng"
+          },
+          {
+            "order": 3,
+            "label": "Phỏng vấn sơ bộ tháng"
+          },
+          {
+            "order": 4,
+            "label": "Thuyết trình chuyên môn tháng 7"
+          }
+        ],
+        "application_documents": "Form trực tuyến qua trang tuyển dụng Masan.",
+        "roadmap_and_benefits": "Đào tạo và coaching, làm dự án kinh doanh thực tế, lộ trình lên vị trí giám sát.",
+        "cohort_notes": "Nên xác nhận trước phạm vi địa bàn có thể nhận phân công. Tiêu chí tuyển nhấn mạnh nhiệt huyết, kỷ luật và tinh thần học hỏi.",
+        "primary_source_summary": "Nguồn chính  •  Masan Consumer"
+      },
+      "source_codes": [
+        "MAS",
+        "MASN",
+        "MASF"
+      ],
+      "sources": [
+        {
+          "source_code": "MAS",
+          "publisher": "Masan Consumer",
+          "source_type": "Website chính thức",
+          "verified_scope": "Giới thiệu MYE, lộ trình và hồ sơ ứng viên mục tiêu.",
+          "url": "https://masanconsumer.com.vn/",
+          "reviewed_at": "2026-11-27"
+        },
+        {
+          "source_code": "MASN",
+          "publisher": "Masan Consumer trên NEU",
+          "source_type": "Tin nhà tuyển dụng",
+          "verified_scope": "Lịch, GPA, tiêu chí di chuyển và các vòng.",
+          "url": "https://jobs.neu.edu.vn/jobs/masan-young-entrepreneur-sales-program-2026-masan-consumer-1202605111547",
+          "reviewed_at": "2026-11-27"
+        },
+        {
+          "source_code": "MASF",
+          "publisher": "Đại học FPT",
+          "source_type": "Đăng lại bởi trường",
+          "verified_scope": "Đối chiếu lịch và các nhóm luân chuyển Sales.",
+          "url": "https://daihoc.fpt.edu.vn/hcm/masan-young-entrepreneur-sales-program-2026/",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 26,
+      "program_key": "l-oreal__seedz-management-trainee__2026__viet-nam",
+      "company_slug": "l-oreal",
+      "program_slug": "seedz-management-trainee",
+      "company_name": "L’Oréal Việt Nam",
+      "detail_tab": "L’Oréal",
+      "program_name": "SeedZ Management Trainee",
+      "market": "Việt Nam",
+      "market_code": "VN",
+      "industry": "FMCG",
+      "cohort": "2026",
+      "program_type": "MT",
+      "original_open_text": "—",
+      "original_deadline_text": "21/05/2026",
+      "open_date_iso": null,
+      "deadline_date_iso": "2026-05-21",
+      "date_precision": "exact_deadline_day",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đã đóng",
+      "verification_status": "closed_by_deadline",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đã đóng (hạn 21/05/2026) — Đã đóng theo hạn nộp",
+      "start_text": "Theo thư mời",
+      "gpa_criteria": "—",
+      "source_url": "https://careers.loreal.com/en/",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "18 tháng",
+        "location": "TP.HCM",
+        "eligibility": {
+          "education_and_major": "Sinh viên sắp tốt nghiệp hoặc đã tốt nghiệp; có nền tảng kỹ thuật và chuyên môn phù hợp.",
+          "experience": "Dưới 2 năm kinh nghiệm làm việc.",
+          "gpa_and_classification": "—",
+          "language": "Xem JD ở kỳ tuyển tiếp theo.",
+          "nationality_and_work_auth": "—"
+        },
+        "tracks_text": "Marketing, O+O Commercial, Supply Chain (Data Analytics), Social Content, Advocacy & Community, Finance.",
+        "tracks": [
+          "Marketing",
+          "O+O Commercial",
+          "Supply Chain (Data Analytics)",
+          "Social Content",
+          "Advocacy & Community",
+          "Finance"
+        ],
+        "selection_process_text": "Tin NEU xác nhận nhận CV đến 21/05/2026; kiểm tra lịch vòng thi theo tin từng năm.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Tin NEU xác nhận nhận CV đến 21/05/2026; kiểm tra lịch vòng thi theo tin từng năm."
+          }
+        ],
+        "application_documents": "Nộp CV theo kênh nêu trên tin tuyển.",
+        "roadmap_and_benefits": "Luân chuyển nhiều chức năng nhỏ trong 18 tháng, nhiệm vụ có mục tiêu, đào tạo, buddy và mentor.",
+        "cohort_notes": "Tham gia L’Oréal Brandstorm hoặc từng thực tập ở L’Oréal là điểm cộng theo tin tuyển.",
+        "primary_source_summary": "Nguồn chính  •  L’Oréal trên NEU"
+      },
+      "source_codes": [
+        "LOR"
+      ],
+      "sources": [
+        {
+          "source_code": "LOR",
+          "publisher": "L’Oréal trên NEU",
+          "source_type": "Tin nhà tuyển dụng",
+          "verified_scope": "Deadline, điều kiện, phòng ban, quyền lợi SeedZ 2026.",
+          "url": "https://jobs.neu.edu.vn/jobs/loreal-seedz-management-trainee-program-2026-loreal-group-1202605051500",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 27,
+      "program_key": "heineken__global-graduate-program-ggp__2026__viet-nam",
+      "company_slug": "heineken",
+      "program_slug": "global-graduate-program-ggp",
+      "company_name": "HEINEKEN Việt Nam",
+      "detail_tab": "HEINEKEN",
+      "program_name": "Global Graduate Program (GGP)",
+      "market": "Việt Nam",
+      "market_code": "VN",
+      "industry": "FMCG",
+      "cohort": "2026",
+      "program_type": "Graduate",
+      "original_open_text": "03/09/2025",
+      "original_deadline_text": "18/10/2025",
+      "open_date_iso": "2025-09-03",
+      "deadline_date_iso": "2025-10-18",
+      "date_precision": "exact_day",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đã đóng",
+      "verification_status": "closed_by_deadline",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đã đóng (hạn 18/10/2025) — Đã đóng theo hạn nộp",
+      "start_text": "Theo thư mời",
+      "gpa_criteria": "—",
+      "source_url": "https://heineken-vietnam.com.vn/en/careers/",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "36 tháng",
+        "location": "Việt Nam và thị trường luân chuyển",
+        "eligibility": {
+          "education_and_major": "Ứng viên mới tốt nghiệp. Các tiêu chí chi tiết trong cột này dựa trên JD nhánh People và bài đăng chung.",
+          "experience": "Tối đa 2 năm sau tốt nghiệp theo JD People.",
+          "gpa_and_classification": "—",
+          "language": "Tiếng Anh và tiếng Việt theo JD People.",
+          "nationality_and_work_auth": "Bài thông báo hướng đến ứng viên Việt Nam. JD People nêu công dân Việt Nam hoặc người có quyền làm việc hợp pháp tại Việt Nam; yêu cầu sẵn sàng luân chuyển quốc tế."
+        },
+        "tracks_text": "People, Supply Chain, Sales theo thông báo đợt Việt Nam.",
+        "tracks": [
+          "People",
+          "Supply Chain",
+          "Sales theo thông báo đợt Việt Nam"
+        ],
+        "selection_process_text": "1. Hồ sơ. 2. Online assessment tình huống và nhận thức. 3. Hai cuộc phỏng vấn. 4. Assessment Centre trực tiếp.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Hồ sơ"
+          },
+          {
+            "order": 2,
+            "label": "Online assessment tình huống và nhận thức"
+          },
+          {
+            "order": 3,
+            "label": "Hai cuộc phỏng vấn"
+          },
+          {
+            "order": 4,
+            "label": "Assessment Centre trực tiếp"
+          }
+        ],
+        "application_documents": "CV và cover letter. Bài đánh giá chỉ thực hiện một lần mỗi quốc gia theo JD People.",
+        "roadmap_and_benefits": "Lộ trình 3 năm, nhiệm vụ trong và ngoài Việt Nam, có cơ hội chuyển sang vai trò quản lý sau tốt nghiệp.",
+        "cohort_notes": "Hạn của kỳ tuyển mở năm 2025. Ngày khởi động cụ thể chưa xác nhận từ nguồn dùng trong bảng.",
+        "primary_source_summary": "Nguồn chính  •  HEINEKEN Việt Nam trên LinkedIn"
+      },
+      "source_codes": [
+        "HEG",
+        "HEP"
+      ],
+      "sources": [
+        {
+          "source_code": "HEG",
+          "publisher": "HEINEKEN Việt Nam trên LinkedIn",
+          "source_type": "Tin nhà tuyển dụng",
+          "verified_scope": "Lịch tuyển GGP Việt Nam năm 2025, thời lượng, 3 hướng tuyển.",
+          "url": "https://www.linkedin.com/posts/heinekenvietnam_globalgraduateprogram-heinekenglobalgraduateprogram-activity-7369679793606283267-0kfT",
+          "reviewed_at": "2026-11-27"
+        },
+        {
+          "source_code": "HEP",
+          "publisher": "HEINEKEN Việt Nam trên LinkedIn",
+          "source_type": "JD nhà tuyển dụng",
+          "verified_scope": "Tiêu chí quyền làm việc, ngôn ngữ, hồ sơ và các vòng GGP nhánh People.",
+          "url": "https://vn.linkedin.com/jobs/view/global-graduate-program-people-at-heineken-vietnam-4295909349",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 28,
+      "program_key": "unilever__unilever-future-leaders-programme-uk-ireland__2026__quoc-te",
+      "company_slug": "unilever",
+      "program_slug": "unilever-future-leaders-programme-uk-ireland",
+      "company_name": "Unilever",
+      "detail_tab": "Unilever",
+      "program_name": "Unilever Future Leaders’ Programme UK & Ireland",
+      "market": "Quốc tế",
+      "market_code": "INTL",
+      "industry": "FMCG",
+      "cohort": "2026",
+      "program_type": "MT",
+      "original_open_text": "—",
+      "original_deadline_text": "—",
+      "open_date_iso": null,
+      "deadline_date_iso": null,
+      "date_precision": "start_month_only",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đã đóng",
+      "verification_status": "closed_by_deadline",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đã đóng — Cổng tuyển đã xác nhận đóng tại thời điểm rà soát",
+      "start_text": "09/2026",
+      "gpa_criteria": "—",
+      "source_url": "https://careers.unilever.com/en/uk-and-ireland-unilever-future-leaders-programme-2026",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "Theo nhánh",
+        "location": "Anh và Ireland, theo vị trí",
+        "eligibility": {
+          "education_and_major": "Chấp nhận nhiều bậc bằng/chuyên ngành. R&D cần nền tảng kỹ thuật phù hợp, như khoa học hóa, sinh, vật lý, dữ liệu, vật liệu hoặc kỹ thuật.",
+          "experience": "—",
+          "gpa_and_classification": "—",
+          "language": "—",
+          "nationality_and_work_auth": "Xem JD từng vị trí để xác nhận điều kiện quyền làm việc."
+        },
+        "tracks_text": "Marketing, Technology Management, Customer Development, HR, Supply Chain, R&D, Finance.",
+        "tracks": [
+          "Marketing",
+          "Technology Management",
+          "Customer Development",
+          "HR",
+          "Supply Chain",
+          "R&D",
+          "Finance"
+        ],
+        "selection_process_text": "1. Đơn online. 2. Profile Assessment hai phần. 3. Phỏng vấn số. 4. Discovery Centre trực tiếp.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Đơn online"
+          },
+          {
+            "order": 2,
+            "label": "Profile Assessment hai phần"
+          },
+          {
+            "order": 3,
+            "label": "Phỏng vấn số"
+          },
+          {
+            "order": 4,
+            "label": "Discovery Centre trực tiếp"
+          }
+        ],
+        "application_documents": "Ứng tuyển một chức năng. Chỉ hồ sơ đầu tiên được xét theo trang UK&I.",
+        "roadmap_and_benefits": "Trang chương trình nêu £35.000, phúc lợi tương đương 10% lương cơ bản để lựa chọn, lương hưu, thưởng và hỗ trợ chuyển nơi ở theo chính sách.",
+        "cohort_notes": "Nhận hồ sơ theo đợt, thường quanh quý 4. Trang xác nhận kỳ 2026 đã đóng.",
+        "primary_source_summary": "Nguồn chính  •  Unilever UK & Ireland"
+      },
+      "source_codes": [
+        "ULUK"
+      ],
+      "sources": [
+        {
+          "source_code": "ULUK",
+          "publisher": "Unilever UK & Ireland",
+          "source_type": "Website chính thức",
+          "verified_scope": "Tình trạng kỳ 2026, chuyên ngành, vòng tuyển và phúc lợi.",
+          "url": "https://careers.unilever.com/en/uk-and-ireland-unilever-future-leaders-programme-2026",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 29,
+      "program_key": "viettel__viettel-future-changemakers-product-management-trainee__2026__viet-nam",
+      "company_slug": "viettel",
+      "program_slug": "viettel-future-changemakers-product-management-trainee",
+      "company_name": "Viettel Group",
+      "detail_tab": "Viettel",
+      "program_name": "Viettel Future Changemakers – Product Management Trainee",
+      "market": "Việt Nam",
+      "market_code": "VN",
+      "industry": "Công nghệ & viễn thông",
+      "cohort": "2026",
+      "program_type": "MT",
+      "original_open_text": "—",
+      "original_deadline_text": "—",
+      "open_date_iso": null,
+      "deadline_date_iso": null,
+      "date_precision": "start_month_only",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đã đóng",
+      "verification_status": "closed_by_deadline",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đã đóng — Cổng tuyển đã xác nhận đóng tại thời điểm rà soát",
+      "start_text": "05/2026",
+      "gpa_criteria": "JD dùng xếp loại Giỏi cho nhánh bằng cấp; không quy đổi thành GPA số.",
+      "source_url": "https://tuyendung.viettel.vn/",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "9 tháng",
+        "location": "Hà Nội, Đà Nẵng, TP.HCM theo mô tả công việc. Assessment Day tổ chức tại Hà Nội.",
+        "eligibility": {
+          "education_and_major": "Bằng cử nhân loại Giỏi trở lên trong ngành liên quan, hoặc giải thưởng cấp quốc gia/quốc tế liên quan, hoặc thành tích nổi bật ở dự án lớn liên quan.",
+          "experience": "2 năm trong Marketing, Product Owner, BA hoặc phát triển phần mềm cho sản phẩm công nghệ là lợi thế theo JD Product.",
+          "gpa_and_classification": "JD dùng xếp loại Giỏi cho nhánh bằng cấp; không quy đổi thành GPA số.",
+          "language": "Tiếng Anh từ TOEIC 700 hoặc tương đương.",
+          "nationality_and_work_auth": "—"
+        },
+        "tracks_text": "Quản lý sản phẩm số. Chấp nhận nền tảng CNTT, Khoa học máy tính, Quản trị, Ngân hàng, Tài chính, Marketing, Kinh tế hoặc tương đương theo JD.",
+        "tracks": [
+          "Quản lý sản phẩm số. Chấp nhận nền tảng CNTT, Khoa học máy tính, Quản trị, Ngân hàng, Tài chính, Marketing, Kinh tế hoặc tương đương theo JD."
+        ],
+        "selection_process_text": "1. IQ và tiếng Anh TOEIC. 2. Online test. 3. Assessment Day tại Hà Nội. 4. Panel Interview.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "IQ và tiếng Anh TOEIC"
+          },
+          {
+            "order": 2,
+            "label": "Online test"
+          },
+          {
+            "order": 3,
+            "label": "Assessment Day tại Hà Nội"
+          },
+          {
+            "order": 4,
+            "label": "Panel Interview"
+          }
+        ],
+        "application_documents": "Cổng tuyển theo JD. Ví dụ minh chứng liên quan là bằng, giải hoặc thành tích dự án.",
+        "roadmap_and_benefits": "3 tháng bootcamp và luân chuyển, rồi 6 tháng tham gia dự án trọng điểm tại Viettel.",
+        "cohort_notes": "Tiêu chí ghi riêng cho Product Management. Kiểm tra JD độc lập cho Operation hoặc các nhánh khác.",
+        "primary_source_summary": "Nguồn chính  •  Viettel Group trên LinkedIn"
+      },
+      "source_codes": [
+        "VIE"
+      ],
+      "sources": [
+        {
+          "source_code": "VIE",
+          "publisher": "Viettel Group trên LinkedIn",
+          "source_type": "JD nhà tuyển dụng",
+          "verified_scope": "Thông tin riêng Product Management Trainee 2026 và tình trạng đóng.",
+          "url": "https://vn.linkedin.com/jobs/view/viettel-future-changemakers-product-management-trainee-at-viettel-group-4363263037",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "order_index": 30,
+      "program_key": "dbs__management-associate-programme-business-units__2027__quoc-te",
+      "company_slug": "dbs",
+      "program_slug": "management-associate-programme-business-units",
+      "company_name": "DBS",
+      "detail_tab": "DBS",
+      "program_name": "Management Associate Programme – Business Units",
+      "market": "Quốc tế",
+      "market_code": "INTL",
+      "industry": "Ngân hàng",
+      "cohort": "2027",
+      "program_type": "MA",
+      "original_open_text": "—",
+      "original_deadline_text": "—",
+      "open_date_iso": null,
+      "deadline_date_iso": null,
+      "date_precision": "start_month_only",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "original_status_text": "Đã đóng",
+      "verification_status": "closed_by_deadline",
+      "ui_verification_notice_vi": "Nguồn ghi ngày 27/11/2026: Đã đóng — Cổng tuyển đã xác nhận đóng tại thời điểm rà soát",
+      "start_text": "05/07/2027",
+      "gpa_criteria": "—",
+      "source_url": "https://www.dbs.com/careers/management-associate-programme/singapore",
+      "source_reviewed_at": "2026-11-27",
+      "reference_evaluated_date": "2026-12-22",
+      "fetched_at": "2026-12-22T03:56:00Z",
+      "details": {
+        "duration": "12 tháng theo FAQ",
+        "location": "Singapore",
+        "eligibility": {
+          "education_and_major": "Cử nhân hoặc thạc sĩ từ ĐH được công nhận, mọi ngành theo trang chung.",
+          "experience": "Xem điều kiện kinh nghiệm của từng JD hoặc FAQ thị trường.",
+          "gpa_and_classification": "—",
+          "language": "—",
+          "nationality_and_work_auth": "Kiểm tra điều kiện quyền làm việc theo JD Singapore."
+        },
+        "tracks_text": "Business Units ngoài Technology, AI & Data Science.",
+        "tracks": [
+          "Business Units ngoài Technology",
+          "AI & Data Science"
+        ],
+        "selection_process_text": "1. Online Assessment tới tháng 10/2026. 2. Case Challenge trực tiếp và Panel Interview tới tháng 12. 3. Offer tới 01/2027.",
+        "rounds": [
+          {
+            "order": 1,
+            "label": "Online Assessment tới tháng 10/2026"
+          },
+          {
+            "order": 2,
+            "label": "Case Challenge trực tiếp và Panel Interview tới tháng"
+          },
+          {
+            "order": 3,
+            "label": "Offer tới 01/2027"
+          }
+        ],
+        "application_documents": "Form online, hồ sơ ứng viên theo cổng DBS.",
+        "roadmap_and_benefits": "Đào tạo nghiệp vụ ngân hàng, kỹ năng mềm và dự án. Hướng đến cấp Analyst sau tốt nghiệp.",
+        "cohort_notes": "Nơi làm việc chính là Singapore. Trang xác nhận Business Units đã đóng. Ngày onboarding cố định.",
+        "primary_source_summary": "Nguồn chính  •  DBS Singapore"
+      },
+      "source_codes": [
+        "DBS",
+        "DBSG"
+      ],
+      "sources": [
+        {
+          "source_code": "DBS",
+          "publisher": "DBS Singapore",
+          "source_type": "Website chính thức",
+          "verified_scope": "Lịch và tình trạng các nhóm Business và Technology, AI & Data Science.",
+          "url": "https://www.dbs.com/careers/management-associate-programme/singapore",
+          "reviewed_at": "2026-11-27"
+        },
+        {
+          "source_code": "DBSG",
+          "publisher": "DBS",
+          "source_type": "Website chính thức",
+          "verified_scope": "Đối tượng và cấu trúc Management Associate Programme.",
+          "url": "https://www.dbs.com/careers/management-associate-programme",
+          "reviewed_at": "2026-11-27"
+        }
+      ]
+    }
+  ],
+  "sources_catalog": [
+    {
+      "source_code": "PG",
+      "publisher": "P&G Careers",
+      "source_type": "Website chính thức",
+      "verified_scope": "Tin LEAD GEN Sales Intern mã R000160368, địa điểm và loại hình.",
+      "url": "https://www.pgcareers.com/global/en/locations/vietnam/",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "PGN",
+      "publisher": "Notify Careers",
+      "source_type": "Bản đăng lại JD",
+      "verified_scope": "Lịch đăng, chi tiết điều kiện, quy trình và nhánh Sales của mã R000160368.",
+      "url": "https://notify.careers/postings/a6e9c784-db6f-4a1b-ab91-b84ab99420ca",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "UL27",
+      "publisher": "Unilever Việt Nam trên UEH",
+      "source_type": "Tin nhà tuyển dụng",
+      "verified_scope": "Hạn, đối tượng, quốc tịch, 8 phòng ban, 4 vòng tuyển UFLP Việt Nam.",
+      "url": "https://vieclam.ueh.edu.vn/cong-viec/unilever-s-future-leader-program-uflp-2027_187667",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "ULH",
+      "publisher": "Đại học Bách khoa Hà Nội",
+      "source_type": "Đăng lại bởi trường",
+      "verified_scope": "Form đăng ký, thời điểm gia nhập và lịch UFLP 2027.",
+      "url": "https://fami.hust.edu.vn/thong-bao-sinh-vien/chuong-trinh-unilever-future-leaders-programme-uflp-2027/",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "UL26",
+      "publisher": "Đại học Bách khoa Hà Nội",
+      "source_type": "Đăng lại bởi trường",
+      "verified_scope": "Ngưỡng GPA của riêng UFLP 2026, dùng đối chiếu khác biệt giữa các kỳ.",
+      "url": "https://fami.hust.edu.vn/thong-bao-sinh-vien/unilever-future-leaders-programme-uflp-2026/",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "ULUK",
+      "publisher": "Unilever UK & Ireland",
+      "source_type": "Website chính thức",
+      "verified_scope": "Tình trạng kỳ 2026, chuyên ngành, vòng tuyển và phúc lợi.",
+      "url": "https://careers.unilever.com/en/uk-and-ireland-unilever-future-leaders-programme-2026",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "NE27",
+      "publisher": "Nestlé Việt Nam",
+      "source_type": "Website chính thức",
+      "verified_scope": "Lịch NSLP, yêu cầu, danh mục phòng ban và phúc lợi.",
+      "url": "https://www.nestle.com.vn/vi/jobs/students-graduates/nestle-spark-the-next-leaders-program",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "NEJ",
+      "publisher": "Nestlé Careers",
+      "source_type": "JD chính thức",
+      "verified_scope": "Cổng nộp đơn NSLP, địa điểm và điều kiện tuyển.",
+      "url": "https://jobdetails.nestle.com/job/Ho-Chi-Minh-Nestl%C3%A9-Vietnam-Management-Trainee-70000/1456413233/",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "NET",
+      "publisher": "The Trainee Club",
+      "source_type": "Nguồn bổ sung",
+      "verified_scope": "Thời lượng NSLP theo nhánh. Ưu tiên tin Nestlé khi có khác biệt.",
+      "url": "https://www.thetraineeclub.com/chuong-trinh/nestle-spark-the-next-leaders-program",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "NEST",
+      "publisher": "Nestlé Việt Nam",
+      "source_type": "Website chính thức",
+      "verified_scope": "Tiêu chí, lịch đánh giá, phòng ban và lộ trình Nesternship 2026.",
+      "url": "https://www.nestle.com.vn/vi/what-nesternship",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "NEF",
+      "publisher": "Đại học FPT",
+      "source_type": "Đăng lại bởi trường",
+      "verified_scope": "Địa điểm và yêu cầu làm toàn thời gian cho Nesternship 2026.",
+      "url": "https://daihoc.fpt.edu.vn/hcm/nestle-viet-nam-tuyen-dung-thuc-tap-sinh-nesternship-2026/",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "SP27",
+      "publisher": "Suntory PepsiCo Việt Nam",
+      "source_type": "Website chính thức",
+      "verified_scope": "Tiêu chí ngoài/nội bộ, lộ trình, nhánh tuyển, vòng thi MT.",
+      "url": "https://careers.suntorypepsico.vn/intro?id=174&meta_title=%27mt2027%27",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "SPNEU",
+      "publisher": "Suntory PepsiCo Việt Nam trên NEU",
+      "source_type": "Tin nhà tuyển dụng",
+      "verified_scope": "Cửa sổ ứng tuyển và ngày đăng ký sớm để nhận mock test.",
+      "url": "https://jobs.neu.edu.vn/jobs/suntory-pepsico-management-trainee-2027-suntory-pepsico-viet-nam-1202611251431",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "SPGST",
+      "publisher": "Suntory PepsiCo Việt Nam",
+      "source_type": "Website chính thức",
+      "verified_scope": "Tiêu chí GST 2026, lộ trình, vòng tuyển.",
+      "url": "https://careers.suntorypepsico.vn/intro?id=173&meta_title=%27gst2026%27",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "SPGET",
+      "publisher": "Suntory PepsiCo Việt Nam",
+      "source_type": "Website chính thức",
+      "verified_scope": "Tiêu chí GET 2026, nhà máy, lộ trình, vòng tuyển.",
+      "url": "https://careers.suntorypepsico.vn/intro?id=172&meta_title=%27get2026%27",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "HEN",
+      "publisher": "HEINEKEN Việt Nam trên LinkedIn",
+      "source_type": "Tin nhà tuyển dụng",
+      "verified_scope": "Lịch NextGen 2027, chuyên ngành, 3 nhánh, kinh nghiệm và khả năng di chuyển.",
+      "url": "https://vn.linkedin.com/company/heinekenvietnam",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "HET",
+      "publisher": "The Trainee Club",
+      "source_type": "Nguồn bổ sung",
+      "verified_scope": "Ngưỡng GPA và lịch đăng ký HEINEKEN NextGen 2027.",
+      "url": "https://www.thetraineeclub.com/chuong-trinh/heineken-vietnam-nextgen",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "HEG",
+      "publisher": "HEINEKEN Việt Nam trên LinkedIn",
+      "source_type": "Tin nhà tuyển dụng",
+      "verified_scope": "Lịch tuyển GGP Việt Nam năm 2025, thời lượng, 3 hướng tuyển.",
+      "url": "https://www.linkedin.com/posts/heinekenvietnam_globalgraduateprogram-heinekenglobalgraduateprogram-activity-7369679793606283267-0kfT",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "HEP",
+      "publisher": "HEINEKEN Việt Nam trên LinkedIn",
+      "source_type": "JD nhà tuyển dụng",
+      "verified_scope": "Tiêu chí quyền làm việc, ngôn ngữ, hồ sơ và các vòng GGP nhánh People.",
+      "url": "https://vn.linkedin.com/jobs/view/global-graduate-program-people-at-heineken-vietnam-4295909349",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "VIN",
+      "publisher": "Vinamilk Careers",
+      "source_type": "Website chính thức",
+      "verified_scope": "Đối tượng, GPA, lịch và nhánh Graduate Talent 2026.",
+      "url": "https://careers.vinamilk.com.vn/graduatetalent-program",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "VIN2",
+      "publisher": "Vinamilk Careers",
+      "source_type": "Website chính thức",
+      "verified_scope": "Bản tiếng Việt, lộ trình, địa điểm và lịch kỳ 2026.",
+      "url": "https://careers.vinamilk.com.vn/vi/graduatetalent-program",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "MAS",
+      "publisher": "Masan Consumer",
+      "source_type": "Website chính thức",
+      "verified_scope": "Giới thiệu MYE, lộ trình và hồ sơ ứng viên mục tiêu.",
+      "url": "https://masanconsumer.com.vn/",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "MASN",
+      "publisher": "Masan Consumer trên NEU",
+      "source_type": "Tin nhà tuyển dụng",
+      "verified_scope": "Lịch, GPA, tiêu chí di chuyển và các vòng.",
+      "url": "https://jobs.neu.edu.vn/jobs/masan-young-entrepreneur-sales-program-2026-masan-consumer-1202605111547",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "MASF",
+      "publisher": "Đại học FPT",
+      "source_type": "Đăng lại bởi trường",
+      "verified_scope": "Đối chiếu lịch và các nhóm luân chuyển Sales.",
+      "url": "https://daihoc.fpt.edu.vn/hcm/masan-young-entrepreneur-sales-program-2026/",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "TCB",
+      "publisher": "Techcombank",
+      "source_type": "Website chính thức",
+      "verified_scope": "Lịch, 5 nhóm tuyển và phân tích JD trực tiếp trên landing page.",
+      "url": "https://tuyendung.techcombankjobs.com/techcombank-future-gen",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "VIE",
+      "publisher": "Viettel Group trên LinkedIn",
+      "source_type": "JD nhà tuyển dụng",
+      "verified_scope": "Thông tin riêng Product Management Trainee 2026 và tình trạng đóng.",
+      "url": "https://vn.linkedin.com/jobs/view/viettel-future-changemakers-product-management-trainee-at-viettel-group-4363263037",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "FPT",
+      "publisher": "FPT Telecom",
+      "source_type": "Website chính thức",
+      "verified_scope": "Đối tượng, GPA, danh sách vị trí, điều kiện hồ sơ và vòng tuyển.",
+      "url": "https://fptjobs.com/SVCNTS2026",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "VNG",
+      "publisher": "VNG Careers",
+      "source_type": "Website chính thức",
+      "verified_scope": "Đối tượng và cách theo dõi cơ hội Tech Fresher.",
+      "url": "https://career.vng.com.vn/danh-cho-sinh-vien/13-vng-tech-fresher",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "LOR",
+      "publisher": "L’Oréal trên NEU",
+      "source_type": "Tin nhà tuyển dụng",
+      "verified_scope": "Deadline, điều kiện, phòng ban, quyền lợi SeedZ 2026.",
+      "url": "https://jobs.neu.edu.vn/jobs/loreal-seedz-management-trainee-program-2026-loreal-group-1202605051500",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "SEA",
+      "publisher": "Sea Careers",
+      "source_type": "Form chính thức",
+      "verified_scope": "Thị trường Singapore, kinh nghiệm, GPA khai báo, giấy tờ, lịch onboard.",
+      "url": "https://career.sea.com/apply/J02171477?channel=10512",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "SEAH",
+      "publisher": "HRC Việt Nam trên LinkedIn",
+      "source_type": "Nguồn bổ sung",
+      "verified_scope": "Deadline 31/10 và luồng tuyển tại Việt Nam sang Global hoặc GDP.",
+      "url": "https://www.linkedin.com/company/hrc-vietnam/?viewAsMember=true",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "FC",
+      "publisher": "FrieslandCampina",
+      "source_type": "Website chính thức",
+      "verified_scope": "Tiêu chí, ngày, cấu trúc Global Traineeship.",
+      "url": "https://careers.frieslandcampina.com/vnm/vi/page/tot-nghiep",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "DBS",
+      "publisher": "DBS Singapore",
+      "source_type": "Website chính thức",
+      "verified_scope": "Lịch và tình trạng các nhóm Business và Technology, AI & Data Science.",
+      "url": "https://www.dbs.com/careers/management-associate-programme/singapore",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "DBSG",
+      "publisher": "DBS",
+      "source_type": "Website chính thức",
+      "verified_scope": "Đối tượng và cấu trúc Management Associate Programme.",
+      "url": "https://www.dbs.com/careers/management-associate-programme",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "SGX",
+      "publisher": "SGX Group",
+      "source_type": "Website chính thức",
+      "verified_scope": "Các hướng tuyển, điều kiện và lịch. Kiểm tra khác biệt giữa bản lập chỉ mục và trang hiện hành.",
+      "url": "https://careers.sgx.com/content/Students-Graduates-MA/?locale=en_GB",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "ABI",
+      "publisher": "AB InBev European Careers",
+      "source_type": "Website chính thức",
+      "verified_scope": "Tiêu chí, quyền làm việc, tiếng Anh và ngôn ngữ địa phương, lộ trình GMT Europe.",
+      "url": "https://europecareers.ab-inbev.com/programmes/graduate-management-traineeship",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "ABIF",
+      "publisher": "AB InBev European Careers",
+      "source_type": "FAQ chính thức",
+      "verified_scope": "Lịch theo tháng, quy trình và chính sách không tài trợ work visa của châu Âu.",
+      "url": "https://europecareers.ab-inbev.com/programmes/faqs",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "SCB",
+      "publisher": "Standard Chartered",
+      "source_type": "JD chính thức",
+      "verified_scope": "Ngày mở/đóng, nơi làm việc và tiêu chí job 60432 Beijing.",
+      "url": "https://jobs.standardchartered.com/job/Beijing-Coverage-Banking-Graduate-Programme-Beijing/60432-en_GB/",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "SCD",
+      "publisher": "Standard Chartered",
+      "source_type": "JD chính thức",
+      "verified_scope": "Ngày mở/đóng, quốc tịch UAE và tiêu chí job 60455 Dubai.",
+      "url": "https://jobs.standardchartered.com/job/Dubai-Global-Banking-Graduate-Programme-2027/60455-en_GB/",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "SCG",
+      "publisher": "Standard Chartered",
+      "source_type": "Website chính thức",
+      "verified_scope": "Tổng quan chương trình, đào tạo và thời lượng 24 tháng.",
+      "url": "https://www.sc.com/en/global-careers/early-careers/our-programmes/graduates/",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "SWI",
+      "publisher": "John Swire & Sons",
+      "source_type": "Website chính thức",
+      "verified_scope": "Hạn, nấc tuyển, điều kiện và luân chuyển của Swire Management Programme.",
+      "url": "https://careers.swire.com/en/careers/swire-management-programme",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "SWF",
+      "publisher": "John Swire & Sons",
+      "source_type": "FAQ chính thức",
+      "verified_scope": "Giải đáp khu vực, chương trình và tình huống cần visa.",
+      "url": "https://careers.swire.com/en/faq",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "MC",
+      "publisher": "Mastercard Careers",
+      "source_type": "Website chính thức",
+      "verified_scope": "Cấu trúc Launch, thời lượng, bằng cấp và lĩnh vực.",
+      "url": "https://careers.mastercard.com/us/en/early-careers/launch",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "HSBC",
+      "publisher": "HSBC Emerging Talent",
+      "source_type": "JD chính thức",
+      "verified_scope": "Hạn, yêu cầu GPA, kinh nghiệm và quyền làm việc tại Hong Kong.",
+      "url": "https://apply.careers.hsbc.com/emergingtalent/job/Central-Transaction-Banking-Issuer-Services-Graduate-Hong/1373477157/",
+      "reviewed_at": "2026-11-27"
+    },
+    {
+      "source_code": "HSEN",
+      "publisher": "Hang Seng trên HSBC Emerging Talent",
+      "source_type": "JD chính thức",
+      "verified_scope": "Hạn, yêu cầu học vấn, kinh nghiệm, ngôn ngữ và quyền làm việc.",
+      "url": "https://apply.careers.hsbc.com/emergingtalent/job/Central-Hang-Seng-Management-Trainee-(MT)-Programme-Retail-Banking-and-Wealth-Hong/1371337257/",
+      "reviewed_at": "2026-11-27"
+    }
+  ]
+}
