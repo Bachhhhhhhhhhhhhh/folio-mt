@@ -1,9 +1,17 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Lock, ShieldCheck } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Clock, Lock, ShieldCheck } from 'lucide-react';
 import { useFolioApp } from '@/components/providers';
 import { Badge, Button, Panel } from '@/components/ui';
+import { Lobby3DSphere } from '@/components/lobby-3d-sphere';
+import {
+  computeVietnamAlmanac,
+  LobbyAlmanacPanel,
+  useLobbyWeather,
+  VIETNAM_CITIES,
+  type LobbyCity,
+} from '@/components/lobby-almanac';
 
 const ERROR_MESSAGES: Record<string, string> = {
   supabase_oauth_pending_config:
@@ -30,6 +38,18 @@ export function LoginClient({
   const { refreshSession } = useFolioApp();
   const [loadingPersona, setLoadingPersona] = useState<string | null>(null);
   const [localError, setLocalError] = useState<string | null>(null);
+
+  const [city, setCity] = useState<LobbyCity>(VIETNAM_CITIES[0]!);
+  const [now, setNow] = useState<Date | null>(null);
+
+  useEffect(() => {
+    setNow(new Date());
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  const weather = useLobbyWeather(city);
+  const almanac = useMemo(() => computeVietnamAlmanac(now ?? new Date('2026-12-23T04:00:00Z')), [now]);
 
   const handleDevPersonaSignIn = async (
     persona: 'owner_admin' | 'member_a' | 'member_b' | 'pending_invitee'
@@ -60,9 +80,9 @@ export function LoginClient({
 
   return (
     <div className="min-h-screen bg-bg text-ink">
-      <div className="mx-auto grid min-h-screen max-w-5xl grid-cols-1 items-center gap-10 px-4 py-10 lg:grid-cols-12 lg:px-8">
-        {/* Left Editorial Column */}
-        <section className="space-y-6 lg:col-span-7">
+      {/* Top Grand Lobby Status Ribbon */}
+      <header className="border-b border-border bg-surface/80 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 lg:px-8">
           <div className="inline-flex items-center gap-2.5">
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-input bg-primary text-sm font-bold text-primary-fg">
               F
@@ -71,11 +91,40 @@ export function LoginClient({
             <Badge tone="neutral">Cohort Beta</Badge>
           </div>
 
+          <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
+            <span className="inline-flex items-center gap-1.5 rounded-input border border-border bg-bg px-2.5 py-1 font-mono text-ink">
+              <Clock className="h-3.5 w-3.5 text-primary" />
+              {now ? `${almanac.timeLabelVi} GMT+7` : '—:—:— GMT+7'}
+            </span>
+            <span className="hidden rounded-input border border-border bg-bg px-2.5 py-1 sm:inline-block">
+              {now ? almanac.dateLabelVi : 'Lịch Việt Nam'} ·{' '}
+              <strong className="text-ink">{almanac.dayCanChi}</strong>
+            </span>
+            <Badge tone={almanac.isAuspiciousNow ? 'success' : 'neutral'}>
+              {city.name}: {weather.tempC !== null ? `${weather.tempC}°C` : '—'}
+            </Badge>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Split Grand Lobby */}
+      <main className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 px-4 py-8 lg:grid-cols-12 lg:px-8">
+        {/* Left Column: 3D Celestial Orrery Hero + Editorial Overview (7 cols) */}
+        <section className="space-y-6 lg:col-span-7">
+          <Lobby3DSphere
+            weatherMood={weather.mood}
+            cityName={city.name}
+            tempC={weather.tempC}
+            dayCanChi={almanac.dayCanChi}
+            currentHourBranch={almanac.currentHourBranch}
+            isAuspiciousNow={almanac.isAuspiciousNow}
+          />
+
           <div className="space-y-3">
             <h1 className="text-2xl font-semibold leading-snug tracking-tight text-ink sm:text-3xl">
-              Không gian ôn luyện Management Trainee, Aptitude Test & Business Case có cấu trúc.
+              Không gian ôn luyện Management Trainee, Aptitude Test &amp; Business Case có cấu trúc.
             </h1>
-            <p className="max-w-xl text-sm leading-relaxed text-muted">
+            <p className="max-w-2xl text-sm leading-relaxed text-muted">
               Thiết kế riêng cho hành trình 4 vòng tuyển dụng tập đoàn lớn. Ghi chú, bài giải Case,
               câu chuyện STAR, CV cá nhân và tiến độ ứng tuyển được cô lập theo từng tài khoản bằng
               PostgreSQL Row-Level Security.
@@ -84,27 +133,27 @@ export function LoginClient({
 
           <dl className="grid grid-cols-1 gap-3 border-t border-border pt-5 sm:grid-cols-2">
             <div className="space-y-0.5">
-              <dt className="text-xs font-semibold text-ink">01 · Hồ sơ & Danh mục 22 hãng</dt>
+              <dt className="text-xs font-semibold text-ink">01 · Hồ sơ &amp; 22 Chương trình MT</dt>
               <dd className="text-xs leading-relaxed text-muted">
-                Theo dõi chương trình MT Việt Nam và quốc tế với hạn nộp và nguồn tham chiếu.
+                Theo dõi lịch mở đơn Unilever, Nestlé, Suntory PepsiCo, Shopee, Techcombank, Masan...
               </dd>
             </div>
             <div className="space-y-0.5">
-              <dt className="text-xs font-semibold text-ink">02 · Online Assessment</dt>
+              <dt className="text-xs font-semibold text-ink">02 · 2.017 Câu Aptitude Bấm giờ</dt>
               <dd className="text-xs leading-relaxed text-muted">
-                Luyện Numerical, Verbal (T/F/CS), Logical & SJT với đồng hồ server và giải thích chi tiết.
+                Luyện Numerical, Verbal (T/F/CS), Logical &amp; SJT với đồng hồ server và lời giải chi tiết.
               </dd>
             </div>
             <div className="space-y-0.5">
-              <dt className="text-xs font-semibold text-ink">03 · Phỏng vấn STAR & CV riêng</dt>
+              <dt className="text-xs font-semibold text-ink">03 · 506 Câu STAR &amp; CV riêng</dt>
               <dd className="text-xs leading-relaxed text-muted">
-                Ngân hàng STAR cá nhân, checklist CV 1 trang và vùng lưu trữ tệp CV khóa quyền riêng.
+                Ngân hàng STAR cá nhân song ngữ, checklist CV 1 trang và vùng lưu trữ tệp CV khóa quyền riêng.
               </dd>
             </div>
             <div className="space-y-0.5">
-              <dt className="text-xs font-semibold text-ink">04 · Case Lab & Rubric 5 trục</dt>
+              <dt className="text-xs font-semibold text-ink">04 · 509 Case Lab, 3D Lab &amp; Game MT</dt>
               <dd className="text-xs leading-relaxed text-muted">
-                9 tình huống tự soạn phủ 8 chuyên mục Case Mastery, trình soạn 4 bước MECE & khung tham chiếu.
+                213 giáo trình đa trang, mô hình 3D WebGL xoay 360°, 30 công thức LaTeX &amp; game điều hành MT.
               </dd>
             </div>
           </dl>
@@ -115,9 +164,9 @@ export function LoginClient({
           </p>
         </section>
 
-        {/* Right Sign-In Column */}
+        {/* Right Column: Google Sign-In + Weather, Giờ Hoàng Đạo & Tử vi (5 cols) */}
         <section className="space-y-4 lg:col-span-5">
-          <Panel className="p-6">
+          <Panel className="p-5">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-base font-semibold text-ink">Đăng nhập tài khoản</h2>
               <Badge tone={supabaseConfigured ? 'success' : 'neutral'}>
@@ -133,13 +182,13 @@ export function LoginClient({
             {bannerMessage ? (
               <div
                 role="alert"
-                className="mt-4 rounded-input border border-danger/30 bg-danger-subtle px-3 py-2.5 text-xs leading-relaxed text-danger"
+                className="mt-3 rounded-input border border-danger/30 bg-danger-subtle px-3 py-2.5 text-xs leading-relaxed text-danger"
               >
                 {bannerMessage}
               </div>
             ) : null}
 
-            <div className="mt-5">
+            <div className="mt-4">
               <a
                 href={`/api/auth/google?next=${encodeURIComponent(nextPath)}`}
                 className="inline-flex min-h-[44px] w-full items-center justify-center gap-2.5 rounded-input bg-primary px-4 py-2.5 text-sm font-medium text-primary-fg transition-colors hover:bg-primary-hover"
@@ -149,7 +198,7 @@ export function LoginClient({
               </a>
             </div>
 
-            <div className="mt-4 flex items-start gap-2 rounded-input bg-subtle px-3 py-2.5 text-xs text-muted">
+            <div className="mt-3.5 flex items-start gap-2 rounded-input bg-subtle px-3 py-2 text-xs text-muted">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
               <span>
                 Chế độ Beta giới hạn theo lời mời. Người dùng đăng nhập lần đầu cần xác nhận mã mời
@@ -157,6 +206,14 @@ export function LoginClient({
               </span>
             </div>
           </Panel>
+
+          {/* Live Weather, Giờ Hoàng Đạo & Tử vi Hôm nay */}
+          <LobbyAlmanacPanel
+            city={city}
+            onCityChange={setCity}
+            weather={weather}
+            almanac={almanac}
+          />
 
           {/* Clearly separated Non-Production Local Dev Auth Fixture */}
           {devFixtureEnabled ? (
@@ -216,7 +273,7 @@ export function LoginClient({
             </div>
           ) : null}
         </section>
-      </div>
+      </main>
     </div>
   );
 }
