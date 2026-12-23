@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Clock, Download, FileUp, Lock, Plus, Trash2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Clock, Download, FileUp, Lock, Plus, Search, Trash2 } from 'lucide-react';
 import { folioQueryKeys } from '@folio/data';
 import { Badge, Button, PageHeader, Panel } from '@/components/ui';
 
@@ -74,6 +74,33 @@ export function InterviewClient({ userId }: { userId: string }) {
   // Practice Timer for Digital Interview (120s default)
   const [timerSec, setTimerSec] = useState(120);
   const [timerRunning, setTimerRunning] = useState(false);
+
+  // Interview question bank search, round filter & pagination
+  const [qSearch, setQSearch] = useState('');
+  const [qRound, setQRound] = useState('all');
+  const [qPage, setQPage] = useState(1);
+  const Q_PAGE_SIZE = 20;
+
+  const filteredQuestions = useMemo(() => {
+    const list = data?.questions ?? [];
+    const q = qSearch.trim().toLowerCase();
+    return list.filter((item) => {
+      if (qRound !== 'all' && item.round_type !== qRound) return false;
+      if (!q) return true;
+      return (
+        item.prompt_vi.toLowerCase().includes(q) ||
+        item.prompt_en.toLowerCase().includes(q) ||
+        item.competency.toLowerCase().includes(q)
+      );
+    });
+  }, [data?.questions, qRound, qSearch]);
+
+  const qTotalPages = Math.max(1, Math.ceil(filteredQuestions.length / Q_PAGE_SIZE));
+  const qSafePage = Math.min(qPage, qTotalPages);
+  const pagedQuestions = useMemo(
+    () => filteredQuestions.slice((qSafePage - 1) * Q_PAGE_SIZE, qSafePage * Q_PAGE_SIZE),
+    [filteredQuestions, qSafePage]
+  );
 
   useEffect(() => {
     if (data?.cvProfile) {
@@ -229,7 +256,7 @@ export function InterviewClient({ userId }: { userId: string }) {
                 tab === 'questions' ? 'bg-primary text-primary-fg' : 'text-muted hover:text-ink'
               }`}
             >
-              Câu hỏi & Bấm giờ AC
+              Câu hỏi & Bấm giờ AC ({data.questions.length})
             </button>
           </div>
         }
@@ -540,8 +567,59 @@ export function InterviewClient({ userId }: { userId: string }) {
             </div>
           </Panel>
 
+          <div className="flex flex-col gap-3 rounded-panel border border-border bg-surface p-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+              <input
+                type="search"
+                value={qSearch}
+                onChange={(e) => {
+                  setQSearch(e.target.value);
+                  setQPage(1);
+                }}
+                placeholder="Tìm theo nhóm năng lực, ngành hàng hoặc từ khóa Việt/Anh..."
+                className="min-h-[40px] w-full rounded-input border border-border bg-bg pl-9 pr-3 text-xs text-ink placeholder:text-muted focus:border-primary focus:outline-none"
+              />
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {[
+                { id: 'all', label: 'Tất cả vòng' },
+                { id: 'behavioral', label: 'Behavioral' },
+                { id: 'digital_hirevue', label: 'Digital HireVue' },
+                { id: 'functional', label: 'Functional' },
+                { id: 'assessment_centre', label: 'Assessment Centre' },
+              ].map((r) => (
+                <button
+                  key={r.id}
+                  type="button"
+                  onClick={() => {
+                    setQRound(r.id);
+                    setQPage(1);
+                  }}
+                  className={`min-h-[34px] rounded-input border px-2.5 text-xs font-medium ${
+                    qRound === r.id
+                      ? 'border-primary bg-accent text-ink'
+                      : 'border-border bg-bg text-muted hover:bg-subtle'
+                  }`}
+                >
+                  {r.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-xs text-muted">
+            <span>
+              Hiển thị <strong className="text-ink">{pagedQuestions.length}</strong> /{' '}
+              <strong className="text-ink">{filteredQuestions.length}</strong> câu hỏi song ngữ
+            </span>
+            <span>
+              Trang {qSafePage} / {qTotalPages}
+            </span>
+          </div>
+
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            {data.questions.map((q) => (
+            {pagedQuestions.map((q) => (
               <Panel key={q.id} className="space-y-2.5 p-5">
                 <div className="flex items-center justify-between">
                   <Badge tone="primary">{q.competency}</Badge>
@@ -557,6 +635,38 @@ export function InterviewClient({ userId }: { userId: string }) {
               </Panel>
             ))}
           </div>
+
+          {qTotalPages > 1 ? (
+            <div className="flex items-center justify-between border-t border-border pt-4">
+              <Button
+                variant="secondary"
+                size="sm"
+                disabled={qSafePage <= 1}
+                onClick={() => {
+                  setQPage((p) => Math.max(1, p - 1));
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              >
+                <ChevronLeft className="h-4 w-4" />
+                <span>Trang trước</span>
+              </Button>
+              <span className="text-xs font-medium text-muted">
+                Trang {qSafePage} / {qTotalPages}
+              </span>
+              <Button
+                variant="secondary"
+                size="sm"
+                disabled={qSafePage >= qTotalPages}
+                onClick={() => {
+                  setQPage((p) => Math.min(qTotalPages, p + 1));
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              >
+                <span>Trang sau</span>
+                <ChevronRight className="h-4 w-4" />
+              </Button>
+            </div>
+          ) : null}
         </div>
       )}
     </div>
