@@ -46,10 +46,10 @@ export async function GET() {
            ORDER BY round_number ASC`
         ),
         tx.query<{ day: string; minutes: string }>(
-          `SELECT to_char(created_at AT TIME ZONE 'Asia/Ho_Chi_Minh', 'YYYY-MM-DD') AS day,
+          `SELECT to_char(started_at AT TIME ZONE 'Asia/Ho_Chi_Minh', 'YYYY-MM-DD') AS day,
                   COALESCE(ROUND(SUM(duration_seconds) / 60.0), 0)::text AS minutes
            FROM public.study_sessions
-           WHERE created_at >= now() - interval '14 days'
+           WHERE started_at >= now() - interval '14 days'
            GROUP BY 1`
         ),
       ]);

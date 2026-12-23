@@ -54,7 +54,7 @@ export function InsightsClient({ userId }: { userId: string }) {
   const [hoveredAttempt, setHoveredAttempt] = useState<number | null>(null);
   const [hoveredDay, setHoveredDay] = useState<string | null>(null);
 
-  const { data, isLoading } = useQuery<InsightsPayload>({
+  const { data, isLoading, isError, refetch } = useQuery<InsightsPayload>({
     queryKey: folioQueryKeys.insights(userId),
     queryFn: async () => {
       const res = await fetch('/api/insights', { cache: 'no-store' });
@@ -93,6 +93,24 @@ export function InsightsClient({ userId }: { userId: string }) {
 
     return { avgReadiness, avgAccuracy, avgDuration, radarAxes };
   }, [data]);
+
+  if (isError) {
+    return (
+      <EmptyState
+        title="Không thể tải dữ liệu phân tích"
+        description="Kết nối máy chủ bị gián đoạn tạm thời. Vui lòng thử tải lại."
+        action={
+          <button
+            type="button"
+            onClick={() => void refetch()}
+            className="inline-flex min-h-[40px] items-center rounded-input bg-primary px-4 text-xs font-medium text-primary-fg hover:bg-primary-hover"
+          >
+            Tải lại phân tích
+          </button>
+        }
+      />
+    );
+  }
 
   if (isLoading || !data || !analytics) {
     return <div className="h-72 animate-pulse rounded-panel bg-subtle" />;
