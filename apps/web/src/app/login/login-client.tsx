@@ -5,6 +5,7 @@ import { Clock, Lock, ShieldCheck } from 'lucide-react';
 import { useFolioApp } from '@/components/providers';
 import { Badge, Button, Panel } from '@/components/ui';
 import { Lobby3DSphere } from '@/components/lobby-3d-sphere';
+import { MobileAppInstallCard } from '@/components/mobile-app-card';
 import {
   computeVietnamAlmanac,
   LobbyAlmanacPanel,
@@ -175,6 +176,9 @@ export function LoginClient({
             weather={weather}
             almanac={almanac}
           />
+
+          {/* Android APK & iPhone PWA Install Card */}
+          <MobileAppInstallCard />
 
           {/* Clearly separated Non-Production Local Dev Auth Fixture */}
           {devFixtureEnabled ? (

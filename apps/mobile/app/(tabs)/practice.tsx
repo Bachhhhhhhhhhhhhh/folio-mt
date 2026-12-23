@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { folioQueryKeys } from '@folio/data';
 import { spacingScale } from '@folio/design';
-import { ORIGINAL_FRAMEWORKS } from '@folio/domain';
+import { ORIGINAL_FRAMEWORKS, matchesSearchVi } from '@folio/domain';
 import {
   ActionButton,
   EditorialCard,
@@ -23,6 +23,9 @@ export default function MobilePracticeScreen() {
   const userId = session?.userId ?? 'anon';
 
   const [tab, setTab] = useState<PracticeTab>('aptitude');
+  const [practiceSearch, setPracticeSearch] = useState('');
+  const [visibleSetsCount, setVisibleSetsCount] = useState(20);
+  const [visibleCasesCount, setVisibleCasesCount] = useState(20);
   const [activeAttemptId, setActiveAttemptId] = useState<string | null>(null);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, string>>({});
 
@@ -185,50 +188,108 @@ export default function MobilePracticeScreen() {
             })}
           </>
         ) : (
-          (aptitudeQuery.data?.questionSets ?? []).map((qs) => (
-            <EditorialCard key={qs.id}>
-              <View style={styles.rowBetween}>
-                <StatusBadge label={qs.category.toUpperCase()} tone="primary" />
-                <Text style={[styles.metaText, { color: colors.textSecondary }]}>
-                  {qs.question_count} câu · {Math.round(qs.time_limit_seconds / 60)} phút
-                </Text>
-              </View>
-              <Text style={[styles.titleText, { color: colors.text }]}>{qs.title}</Text>
-              <Text style={[styles.bodyText, { color: colors.textSecondary }]}>
-                {qs.description}
-              </Text>
-              <View style={styles.buttonRow}>
-                <ActionButton
-                  label="Thi bấm giờ"
-                  loading={startQuiz.isPending}
-                  onPress={() => startQuiz.mutate({ setId: qs.id, mode: 'timed' })}
-                />
-                <ActionButton
-                  label="Luyện tập"
-                  variant="secondary"
-                  onPress={() => startQuiz.mutate({ setId: qs.id, mode: 'practice' })}
-                />
-              </View>
-            </EditorialCard>
-          ))
+          <>
+            <EditorialTextInput
+              placeholder="Tìm trong 404 bộ đề Aptitude (Numerical, Verbal, SJT...)"
+              value={practiceSearch}
+              onChangeText={(txt) => {
+                setPracticeSearch(txt);
+                setVisibleSetsCount(20);
+              }}
+            />
+            {(() => {
+              const filteredSets = (aptitudeQuery.data?.questionSets ?? []).filter((qs) =>
+                matchesSearchVi(`${qs.title} ${qs.category} ${qs.description}`, practiceSearch)
+              );
+              return (
+                <>
+                  <Text style={[styles.metaText, { color: colors.textSecondary }]}>
+                    Hiển thị {Math.min(visibleSetsCount, filteredSets.length)} /{' '}
+                    {filteredSets.length} bộ đề
+                  </Text>
+                  {filteredSets.slice(0, visibleSetsCount).map((qs) => (
+                    <EditorialCard key={qs.id}>
+                      <View style={styles.rowBetween}>
+                        <StatusBadge label={qs.category.toUpperCase()} tone="primary" />
+                        <Text style={[styles.metaText, { color: colors.textSecondary }]}>
+                          {qs.question_count} câu · {Math.round(qs.time_limit_seconds / 60)} phút
+                        </Text>
+                      </View>
+                      <Text style={[styles.titleText, { color: colors.text }]}>{qs.title}</Text>
+                      <Text style={[styles.bodyText, { color: colors.textSecondary }]}>
+                        {qs.description}
+                      </Text>
+                      <View style={styles.buttonRow}>
+                        <ActionButton
+                          label="Thi bấm giờ"
+                          loading={startQuiz.isPending}
+                          onPress={() => startQuiz.mutate({ setId: qs.id, mode: 'timed' })}
+                        />
+                        <ActionButton
+                          label="Luyện tập"
+                          variant="secondary"
+                          onPress={() => startQuiz.mutate({ setId: qs.id, mode: 'practice' })}
+                        />
+                      </View>
+                    </EditorialCard>
+                  ))}
+                  {visibleSetsCount < filteredSets.length ? (
+                    <ActionButton
+                      label={`Xem thêm đề (còn ${filteredSets.length - visibleSetsCount})`}
+                      variant="secondary"
+                      onPress={() => setVisibleSetsCount((c) => c + 20)}
+                    />
+                  ) : null}
+                </>
+              );
+            })()}
+          </>
         )
       ) : tab === 'cases' ? (
         <>
           <SectionHeading title="Đề luyện Case Mastery" />
-          {(casesQuery.data?.cases ?? []).map((c) => (
-            <EditorialCard key={c.id}>
-              <View style={styles.rowBetween}>
-                <StatusBadge label={c.industry} tone="primary" />
+          <EditorialTextInput
+            placeholder="Tìm trong 509 tình huống Case (FMCG, Banking, Supply Chain...)"
+            value={practiceSearch}
+            onChangeText={(txt) => {
+              setPracticeSearch(txt);
+              setVisibleCasesCount(20);
+            }}
+          />
+          {(() => {
+            const filteredCases = (casesQuery.data?.cases ?? []).filter((c) =>
+              matchesSearchVi(`${c.title} ${c.industry} ${c.category}`, practiceSearch)
+            );
+            return (
+              <>
                 <Text style={[styles.metaText, { color: colors.textSecondary }]}>
-                  {c.estimated_minutes} phút
+                  Hiển thị {Math.min(visibleCasesCount, filteredCases.length)} /{' '}
+                  {filteredCases.length} tình huống
                 </Text>
-              </View>
-              <Text style={[styles.titleText, { color: colors.text }]}>{c.title}</Text>
-              <Text style={[styles.metaText, { color: colors.textSecondary }]}>
-                {c.provenance_label}
-              </Text>
-            </EditorialCard>
-          ))}
+                {filteredCases.slice(0, visibleCasesCount).map((c) => (
+                  <EditorialCard key={c.id}>
+                    <View style={styles.rowBetween}>
+                      <StatusBadge label={c.industry} tone="primary" />
+                      <Text style={[styles.metaText, { color: colors.textSecondary }]}>
+                        {c.estimated_minutes} phút
+                      </Text>
+                    </View>
+                    <Text style={[styles.titleText, { color: colors.text }]}>{c.title}</Text>
+                    <Text style={[styles.metaText, { color: colors.textSecondary }]}>
+                      {c.provenance_label}
+                    </Text>
+                  </EditorialCard>
+                ))}
+                {visibleCasesCount < filteredCases.length ? (
+                  <ActionButton
+                    label={`Xem thêm Case (còn ${filteredCases.length - visibleCasesCount})`}
+                    variant="secondary"
+                    onPress={() => setVisibleCasesCount((c) => c + 20)}
+                  />
+                ) : null}
+              </>
+            );
+          })()}
 
           <SectionHeading title="6 Khung Framework nguyên bản" />
           {ORIGINAL_FRAMEWORKS.map((fw) => (

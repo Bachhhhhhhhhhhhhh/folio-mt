@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import * as WebBrowser from 'expo-web-browser';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { folioQueryKeys } from '@folio/data';
 import { spacingScale, typographyScale } from '@folio/design';
@@ -29,6 +30,7 @@ export default function MobileLearnScreen() {
 
   const [segment, setSegment] = useState<LearnSegment>('library');
   const [searchQuery, setSearchQuery] = useState('');
+  const [visibleDocsCount, setVisibleDocsCount] = useState(20);
   const [activeDocId, setActiveDocId] = useState<string | null>(null);
   const [readerPage, setReaderPage] = useState(1);
 
@@ -150,10 +152,30 @@ export default function MobileLearnScreen() {
 
       {segment === 'library' ? (
         <>
+          <EditorialCard accentBorder>
+            <StatusBadge label="3D WebGL · LaTeX · Game MT" tone="primary" />
+            <Text style={[styles.docTitle, { color: colors.text }]}>
+              Phòng Mô hình 3D, 30 Công thức LaTeX &amp; Game MT Executive Tycoon
+            </Text>
+            <Text style={[styles.bodyText, { color: colors.textSecondary }]}>
+              Mở trình tương tác 3D xoay 360° và game điều hành doanh nghiệp 6 quý trực tiếp trên trình duyệt tích hợp.
+            </Text>
+            <ActionButton
+              label="Mở Phòng 3D & Game MT"
+              variant="secondary"
+              onPress={() =>
+                void WebBrowser.openBrowserAsync('https://folio-mt-staging.vercel.app/library')
+              }
+            />
+          </EditorialCard>
+
           <EditorialTextInput
-            placeholder="Tìm tiếng Việt có/không dấu (4 vong, MECE...)"
+            placeholder="Tìm trong 213 tài liệu (4 vong, MECE, Unilever...)"
             value={searchQuery}
-            onChangeText={setSearchQuery}
+            onChangeText={(txt) => {
+              setSearchQuery(txt);
+              setVisibleDocsCount(20);
+            }}
           />
           {filteredDocs.length === 0 ? (
             <EmptyStateCard
@@ -161,30 +183,43 @@ export default function MobileLearnScreen() {
               description="Thử xóa bộ lọc từ khóa tìm kiếm."
             />
           ) : (
-            filteredDocs.map((doc) => (
-              <EditorialCard key={doc.id}>
-                <View style={styles.chipRow}>
-                  <StatusBadge label={`Vòng ${doc.round_number}`} tone="primary" />
-                  <StatusBadge label={doc.category} tone="neutral" />
-                </View>
-                <Text style={[styles.docTitle, { color: colors.text }]}>{doc.title}</Text>
-                <Text style={[styles.bodyText, { color: colors.textSecondary }]}>
-                  {doc.summary}
-                </Text>
+            <>
+              <Text style={[styles.metaLabel, { color: colors.textSecondary }]}>
+                Hiển thị {Math.min(visibleDocsCount, filteredDocs.length)} / {filteredDocs.length}{' '}
+                tài liệu
+              </Text>
+              {filteredDocs.slice(0, visibleDocsCount).map((doc) => (
+                <EditorialCard key={doc.id}>
+                  <View style={styles.chipRow}>
+                    <StatusBadge label={`Vòng ${doc.round_number}`} tone="primary" />
+                    <StatusBadge label={doc.category} tone="neutral" />
+                  </View>
+                  <Text style={[styles.docTitle, { color: colors.text }]}>{doc.title}</Text>
+                  <Text style={[styles.bodyText, { color: colors.textSecondary }]}>
+                    {doc.summary}
+                  </Text>
+                  <ActionButton
+                    label={
+                      Number(doc.percent_complete) > 0
+                        ? `Đọc tiếp (${Math.round(Number(doc.percent_complete))}%)`
+                        : 'Mở trình đọc toàn màn hình'
+                    }
+                    variant="secondary"
+                    onPress={() => {
+                      setReaderPage(doc.current_page || 1);
+                      setActiveDocId(doc.id);
+                    }}
+                  />
+                </EditorialCard>
+              ))}
+              {visibleDocsCount < filteredDocs.length ? (
                 <ActionButton
-                  label={
-                    Number(doc.percent_complete) > 0
-                      ? `Đọc tiếp (${Math.round(Number(doc.percent_complete))}%)`
-                      : 'Mở trình đọc toàn màn hình'
-                  }
+                  label={`Xem thêm tài liệu (còn ${filteredDocs.length - visibleDocsCount})`}
                   variant="secondary"
-                  onPress={() => {
-                    setReaderPage(doc.current_page || 1);
-                    setActiveDocId(doc.id);
-                  }}
+                  onPress={() => setVisibleDocsCount((c) => c + 20)}
                 />
-              </EditorialCard>
-            ))
+              ) : null}
+            </>
           )}
         </>
       ) : segment === 'roadmap' ? (

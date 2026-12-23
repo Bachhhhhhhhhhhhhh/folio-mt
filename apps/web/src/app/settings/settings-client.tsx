@@ -7,6 +7,7 @@ import { folioQueryKeys } from '@folio/data';
 import type { SupportedLocale, ThemePreference } from '@folio/design';
 import { useFolioApp } from '@/components/providers';
 import { Badge, Button, PageHeader, Panel } from '@/components/ui';
+import { MobileAppInstallCard } from '@/components/mobile-app-card';
 
 interface SettingsPayload {
   profile: {
@@ -268,6 +269,8 @@ export function SettingsClient({ userId }: { userId: string }) {
 
         {/* Runtime Sync, AI Gate, Export & Erase (5 cols) */}
         <div className="space-y-5 lg:col-span-5">
+          <MobileAppInstallCard />
+
           <Panel className="space-y-2.5 p-5 text-xs">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold text-ink">Trạng thái đồng bộ & Hạ tầng</h2>
