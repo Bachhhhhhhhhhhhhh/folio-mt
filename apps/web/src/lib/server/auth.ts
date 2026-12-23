@@ -208,6 +208,13 @@ export const resolveCurrentSession = cache(async (): Promise<ResolvedSession> =>
     authMode: 'supabase_google_oauth' | 'dev_local_fixture';
   } | null = null;
 
+  let pendingCloudProvision: {
+    userId: string;
+    email: string;
+    displayName?: string;
+    grantInitialMembership?: { role: 'admin'; status: 'active' };
+  } | null = null;
+
   if (isSupabaseCloudConfigured()) {
     const supabase = await createSupabaseServerClient();
     const authorization = (await headers()).get('authorization');
@@ -227,14 +234,14 @@ export const resolveCurrentSession = cache(async (): Promise<ResolvedSession> =>
       .filter(Boolean);
     engine = getHostedPostgresEngine(process.env.FOLIO_DATABASE_URL!);
     const fullName = user.user_metadata?.full_name;
-    await engine.provisionVerifiedUser({
+    pendingCloudProvision = {
       userId: user.id,
       email,
       displayName: typeof fullName === 'string' ? fullName : undefined,
       grantInitialMembership: bootstrapEmails.includes(email)
         ? { role: 'admin', status: 'active' }
         : undefined,
-    });
+    };
     verifiedIdentity = { userId: user.id, email, authMode: 'supabase_google_oauth' };
   } else if (isDevAuthFixtureEnabled()) {
     const localEngine = getSharedPostgresEngine();
@@ -265,35 +272,44 @@ export const resolveCurrentSession = cache(async (): Promise<ResolvedSession> =>
     return { session: null, engine: null };
   }
 
-  // Hydrate profile & membership strictly under PostgreSQL RLS as this authenticated user
-  const hydrated = await engine.asUser(
-    { userId: verifiedIdentity.userId, email: verifiedIdentity.email },
-    async (tx) => {
-      const profRes = await tx.query<{
-        display_name: string;
-        locale: 'vi' | 'en';
-        timezone: string;
-        theme_preference: 'light' | 'dark' | 'system';
-        onboarding_completed: boolean;
-      }>(
-        `SELECT display_name, locale, timezone, theme_preference, onboarding_completed
-         FROM public.profiles WHERE id = $1`,
-        [verifiedIdentity!.userId]
-      );
-      const memRes = await tx.query<{
-        role: 'member' | 'admin';
-        status: 'pending' | 'active' | 'revoked';
-      }>(`SELECT role, status FROM public.app_memberships WHERE user_id = $1`, [
-        verifiedIdentity!.userId,
-      ]);
-      return {
-        profile: profRes.rows[0],
-        membership: memRes.rows[0],
-      };
-    }
-  );
+  type HydratedRow = {
+    email: string | null;
+    display_name: string;
+    locale: 'vi' | 'en';
+    timezone: string;
+    theme_preference: 'light' | 'dark' | 'system';
+    onboarding_completed: boolean;
+    role: 'member' | 'admin' | null;
+    status: 'pending' | 'active' | 'revoked' | null;
+  };
 
-  if (!hydrated.profile) {
+  const loadHydrated = () =>
+    engine.asUser(
+      { userId: verifiedIdentity!.userId, email: verifiedIdentity!.email },
+      async (tx) => {
+        const res = await tx.query<HydratedRow>(
+          `SELECT p.email, p.display_name, p.locale, p.timezone, p.theme_preference,
+                  p.onboarding_completed, m.role, m.status
+           FROM public.profiles p
+           LEFT JOIN public.app_memberships m ON m.user_id = p.id
+           WHERE p.id = $1`,
+          [verifiedIdentity!.userId]
+        );
+        return res.rows[0] ?? null;
+      }
+    );
+
+  // Fast path: 1 single query for returning users; only run provisionVerifiedUser on first login or email change
+  let row = await loadHydrated();
+  if (
+    pendingCloudProvision &&
+    (!row || !row.role || row.email?.toLowerCase() !== pendingCloudProvision.email)
+  ) {
+    await engine.provisionVerifiedUser(pendingCloudProvision);
+    row = await loadHydrated();
+  }
+
+  if (!row) {
     return { session: null, engine: null };
   }
 
@@ -302,13 +318,13 @@ export const resolveCurrentSession = cache(async (): Promise<ResolvedSession> =>
     session: {
       userId: verifiedIdentity.userId,
       email: verifiedIdentity.email,
-      displayName: hydrated.profile.display_name,
-      role: hydrated.membership?.role ?? 'member',
-      membershipStatus: hydrated.membership?.status ?? 'pending',
-      locale: hydrated.profile.locale ?? 'vi',
-      timezone: hydrated.profile.timezone ?? 'Asia/Ho_Chi_Minh',
-      themePreference: hydrated.profile.theme_preference ?? 'system',
-      onboardingCompleted: Boolean(hydrated.profile.onboarding_completed),
+      displayName: row.display_name,
+      role: row.role ?? 'member',
+      membershipStatus: row.status ?? 'pending',
+      locale: row.locale ?? 'vi',
+      timezone: row.timezone ?? 'Asia/Ho_Chi_Minh',
+      themePreference: row.theme_preference ?? 'system',
+      onboardingCompleted: Boolean(row.onboarding_completed),
       authMode: verifiedIdentity.authMode,
     },
   };

@@ -201,6 +201,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
           <div className="flex h-14 items-center justify-between border-b border-border px-4">
             <Link
               href="/today"
+              prefetch={false}
               className="flex items-center gap-2.5 font-semibold tracking-tight text-ink"
             >
               <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-input bg-primary text-xs font-bold text-primary-fg">
@@ -239,6 +240,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                       <Link
                         key={item.href}
                         href={item.href}
+                        prefetch={false}
                         title={collapsed ? label : undefined}
                         className={`flex min-h-[38px] items-center gap-2.5 rounded-input px-2.5 py-1.5 text-sm transition-colors duration-150 ${
                           active
@@ -286,6 +288,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
               </button>
               <Link
                 href="/today"
+                prefetch={false}
                 className="flex shrink-0 items-center gap-2 font-semibold tracking-tight text-ink lg:hidden"
               >
                 <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-input bg-primary text-xs font-bold text-primary-fg">
@@ -359,6 +362,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                     <Link
                       key={sub.href}
                       href={sub.href}
+                      prefetch={false}
                       className={`inline-flex min-h-[44px] shrink-0 items-center rounded-input px-3 text-xs font-medium transition-colors sm:min-h-[38px] ${
                         isCurrent
                           ? 'bg-primary text-primary-fg'
@@ -417,6 +421,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                   <Link
                     key={item.href}
                     href={item.href}
+                    prefetch={false}
                     onClick={() => setDrawerOpen(false)}
                     className={`flex min-h-[44px] items-center gap-3 rounded-input px-3 text-sm ${
                       active ? 'bg-accent font-medium text-ink' : 'text-muted hover:bg-subtle'
@@ -447,6 +452,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
               <Link
                 key={tab.href}
                 href={tab.href}
+                prefetch={false}
                 className={`flex min-h-[54px] min-w-[44px] flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-[11px] transition-colors ${
                   active ? 'font-semibold text-primary' : 'text-muted hover:text-ink'
                 }`}

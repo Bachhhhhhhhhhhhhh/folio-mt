@@ -14,9 +14,9 @@ class HostedPostgresEngine {
     this.pool = new Pool({
       connectionString: url.toString(),
       ssl: { rejectUnauthorized: true, ...(ca ? { ca } : {}) },
-      max: 1,
-      connectionTimeoutMillis: 5_000,
-      idleTimeoutMillis: 10_000,
+      max: 10,
+      connectionTimeoutMillis: 15_000,
+      idleTimeoutMillis: 20_000,
     });
     this.pool.on('error', () => console.error('FOLIO_DATABASE_IDLE_CONNECTION_FAILED'));
   }
@@ -24,11 +24,17 @@ class HostedPostgresEngine {
   private async transaction<T>(run: (tx: QueryExecutor) => Promise<T>): Promise<T> {
     const client = await this.pool.connect();
     let discard = false;
-    // node-postgres queues queries on the checked-out connection.
+    // Serialize concurrent Promise.all() calls on the same checked-out PoolClient
+    // to prevent pg@9 concurrent-query deprecation warnings and protocol contention.
+    let pending: Promise<unknown> = Promise.resolve();
     const tx: QueryExecutor = {
-      async query<Row>(sql: string, params?: unknown[]) {
-        const response = await client.query(sql, params);
-        return { rows: response.rows as Row[], affectedRows: response.rowCount ?? undefined };
+      query<Row>(sql: string, params?: unknown[]) {
+        const next = pending.then(async () => {
+          const response = await client.query(sql, params);
+          return { rows: response.rows as Row[], affectedRows: response.rowCount ?? undefined };
+        });
+        pending = next.catch(() => {});
+        return next;
       },
     };
     try {
