@@ -6,6 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Bookmark, ChevronLeft, ChevronRight, ExternalLink, FileText, Search } from 'lucide-react';
 import { folioQueryKeys } from '@folio/data';
 import { Badge, Button, EmptyState, PageHeader, Panel } from '@/components/ui';
+import { VisualLab } from '@/components/visual-lab';
 
 interface LibraryDoc {
   id: string;
@@ -29,6 +30,7 @@ interface LibraryDoc {
 const PAGE_SIZE = 20;
 
 export function LibraryClient({ userId }: { userId: string }) {
+  const [activeTab, setActiveTab] = useState<'docs' | 'visuals'>('docs');
   const [query, setQuery] = useState('');
   const [round, setRound] = useState('all');
   const [difficulty, setDifficulty] = useState('all');
@@ -87,9 +89,36 @@ export function LibraryClient({ userId }: { userId: string }) {
       <PageHeader
         eyebrow="Học liệu đã duyệt quyền"
         title="Thư viện ôn tập Management Trainee"
-        description={`Kho ${allDocs.length} tài liệu chuyên khảo (${totalPagesCount.toLocaleString('vi-VN')} trang đọc) phủ đủ 22 tập đoàn và 4 vòng tuyển dụng. Hỗ trợ tìm kiếm tiếng Việt không dấu, lưu tiến độ đọc, đánh dấu trang và highlight riêng theo từng tài khoản.`}
+        description={`Kho ${allDocs.length} tài liệu chuyên khảo (${totalPagesCount.toLocaleString('vi-VN')} trang đọc) phủ đủ 22 tập đoàn và 4 vòng tuyển dụng, kết hợp Phòng Trực quan 3D, Biểu đồ động & 30 Công thức cốt lõi.`}
+        actions={
+          <div className="inline-flex flex-wrap rounded-input border border-border bg-surface p-1">
+            <button
+              type="button"
+              onClick={() => setActiveTab('docs')}
+              className={`min-h-[36px] rounded px-3 text-xs font-medium ${
+                activeTab === 'docs' ? 'bg-primary text-primary-fg' : 'text-muted hover:text-ink'
+              }`}
+            >
+              Tài liệu ({allDocs.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('visuals')}
+              className={`min-h-[36px] rounded px-3 text-xs font-medium ${
+                activeTab === 'visuals'
+                  ? 'bg-primary text-primary-fg'
+                  : 'text-muted hover:text-ink'
+              }`}
+            >
+              Mô hình 3D, Biểu đồ &amp; Công thức
+            </button>
+          </div>
+        }
       />
 
+      {activeTab === 'visuals' ? (
+        <VisualLab />
+      ) : (
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Filter Sidebar (3 cols on Desktop) */}
         <aside className="space-y-4 lg:col-span-3">
@@ -334,6 +363,7 @@ export function LibraryClient({ userId }: { userId: string }) {
           ) : null}
         </div>
       </div>
+      )}
     </div>
   );
 }
