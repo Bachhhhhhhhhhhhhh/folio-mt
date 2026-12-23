@@ -43,16 +43,18 @@ export function Panel({
   children,
   className = '',
   subtle = false,
+  interactive = false,
 }: {
   children: React.ReactNode;
   className?: string;
   subtle?: boolean;
+  interactive?: boolean;
 }) {
   return (
     <section
-      className={`rounded-panel border border-border ${
+      className={`folio-card rounded-panel border border-border ${
         subtle ? 'bg-subtle' : 'bg-surface'
-      } ${className}`}
+      } ${interactive ? 'folio-card-interactive' : ''} ${className}`}
     >
       {children}
     </section>
@@ -117,7 +119,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center gap-2 rounded-input font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 ${variantCls} ${sizeCls} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-input font-medium transition-all duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 ${variantCls} ${sizeCls} ${className}`}
       {...rest}
     >
       {children}

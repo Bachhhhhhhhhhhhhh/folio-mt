@@ -118,6 +118,17 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState('');
+  const [navigatingTo, setNavigatingTo] = useState<string | null>(null);
+
+  useEffect(() => {
+    setNavigatingTo(null);
+  }, [pathname]);
+
+  const startNav = (href: string) => {
+    if (href !== pathname) {
+      setNavigatingTo(href);
+    }
+  };
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -179,6 +190,16 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen bg-bg text-ink">
+      {/* Instant Top Route Progress Bar (0ms click feedback) */}
+      {navigatingTo ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2.5px] overflow-hidden bg-primary/15"
+        >
+          <div className="folio-nav-bar h-full w-1/2 rounded-full bg-primary" />
+        </div>
+      ) : null}
+
       {/* Offline unobtrusive banner */}
       {isOffline ? (
         <div
@@ -241,14 +262,19 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                         key={item.href}
                         href={item.href}
                         prefetch={false}
+                        onClick={() => startNav(item.href)}
                         title={collapsed ? label : undefined}
-                        className={`flex min-h-[38px] items-center gap-2.5 rounded-input px-2.5 py-1.5 text-sm transition-colors duration-150 ${
+                        className={`relative flex min-h-[38px] items-center gap-2.5 rounded-input px-2.5 py-1.5 text-sm transition-all duration-150 active:scale-[0.985] ${
                           active
-                            ? 'bg-accent font-medium text-ink'
+                            ? 'bg-accent font-semibold text-ink shadow-xs before:absolute before:bottom-1.5 before:left-0 before:top-1.5 before:w-[3px] before:rounded-full before:bg-primary'
                             : 'text-muted hover:bg-subtle hover:text-ink'
                         }`}
                       >
-                        <Icon className="h-4 w-4 shrink-0" />
+                        <Icon
+                          className={`h-4 w-4 shrink-0 transition-colors ${
+                            active ? 'text-primary' : ''
+                          }`}
+                        />
                         {!collapsed ? <span className="truncate">{label}</span> : null}
                       </Link>
                     );
@@ -363,9 +389,10 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                       key={sub.href}
                       href={sub.href}
                       prefetch={false}
-                      className={`inline-flex min-h-[44px] shrink-0 items-center rounded-input px-3 text-xs font-medium transition-colors sm:min-h-[38px] ${
+                      onClick={() => startNav(sub.href)}
+                      className={`inline-flex min-h-[40px] shrink-0 items-center rounded-full px-3.5 text-xs font-medium transition-all duration-150 active:scale-95 sm:min-h-[36px] ${
                         isCurrent
-                          ? 'bg-primary text-primary-fg'
+                          ? 'bg-primary text-primary-fg shadow-xs'
                           : 'bg-subtle text-muted hover:text-ink'
                       }`}
                     >
@@ -377,8 +404,11 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
             </div>
           ) : null}
 
-          {/* Main Content Area */}
-          <main className="folio-safe-bottom mx-auto w-full max-w-[1240px] flex-1 px-3.5 py-5 sm:px-6 lg:pb-10 lg:pt-7">
+          {/* Main Content Area with smooth entrance */}
+          <main
+            key={pathname}
+            className="folio-page-enter folio-safe-bottom mx-auto w-full max-w-[1240px] flex-1 px-3.5 py-5 sm:px-6 lg:pb-10 lg:pt-7"
+          >
             {children}
           </main>
 
@@ -437,12 +467,12 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
         </div>
       ) : null}
 
-      {/* Mobile Bottom Navigation (<= 767px, 5 destinations, >= 44x44px touch targets) */}
+      {/* Mobile Bottom Navigation (<= 767px, frosted glass native feel, >= 44x44px touch targets) */}
       <nav
         aria-label="Điều hướng di động"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface pb-[env(safe-area-inset-bottom,0px)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-border/80 bg-surface/90 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur-md md:hidden"
       >
-        <div className="grid grid-cols-5">
+        <div className="grid grid-cols-5 px-1 py-1">
           {MOBILE_BOTTOM_TABS.map((tab) => {
             const Icon = tab.icon;
             const active = tab.matches.some(
@@ -453,11 +483,18 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                 key={tab.href}
                 href={tab.href}
                 prefetch={false}
-                className={`flex min-h-[54px] min-w-[44px] flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-[11px] transition-colors ${
+                onClick={() => startNav(tab.href)}
+                className={`flex min-h-[50px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-input px-1 py-1 text-[11px] transition-all duration-150 active:scale-95 ${
                   active ? 'font-semibold text-primary' : 'text-muted hover:text-ink'
                 }`}
               >
-                <Icon className="h-4 w-4 shrink-0" />
+                <span
+                  className={`inline-flex h-7 w-11 items-center justify-center rounded-full transition-colors ${
+                    active ? 'bg-accent text-primary' : ''
+                  }`}
+                >
+                  <Icon className="h-4 w-4 shrink-0" />
+                </span>
                 <span className="max-w-full truncate">{t(locale, tab.labelKey)}</span>
               </Link>
             );
@@ -471,28 +508,37 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
           role="dialog"
           aria-modal="true"
           aria-label="Chuyển nhanh phân hệ"
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 p-4 pt-20"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-black/45 p-4 pt-20 backdrop-blur-[2px]"
           onClick={() => setCmdOpen(false)}
         >
           <div
-            className="w-full max-w-md rounded-panel border border-border bg-surface p-3 shadow-lg"
+            className="folio-float folio-page-enter w-full max-w-md rounded-panel border border-border bg-surface p-3"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-2 border-b border-border pb-2">
-              <Search className="h-4 w-4 text-muted" />
+              <Search className="h-4 w-4 text-primary" />
               <input
                 autoFocus
                 value={cmdQuery}
                 onChange={(e) => setCmdQuery(e.target.value)}
-                placeholder="Nhập tên trang (Hôm nay, Case Lab, Theo dõi MT...)"
-                className="w-full bg-transparent py-1 text-sm text-ink focus:outline-none"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && filteredQuickLinks[0]) {
+                    const target = filteredQuickLinks[0].href;
+                    setCmdOpen(false);
+                    setCmdQuery('');
+                    startNav(target);
+                    router.push(target);
+                  }
+                }}
+                placeholder="Gõ tên trang rồi nhấn Enter (Thư viện, Case Lab, Phân tích...)"
+                className="w-full bg-transparent py-1 text-sm text-ink focus:shadow-none focus:outline-none"
               />
               <Button variant="ghost" size="sm" onClick={() => setCmdOpen(false)}>
-                Đóng
+                Esc
               </Button>
             </div>
             <div className="mt-2 max-h-72 space-y-1 overflow-y-auto">
-              {filteredQuickLinks.map((item) => {
+              {filteredQuickLinks.map((item, idx) => {
                 const Icon = item.icon;
                 return (
                   <button
@@ -501,12 +547,24 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                     onClick={() => {
                       setCmdOpen(false);
                       setCmdQuery('');
+                      startNav(item.href);
                       router.push(item.href);
                     }}
-                    className="flex min-h-[42px] w-full items-center gap-3 rounded-input px-3 text-left text-sm text-ink hover:bg-subtle"
+                    className={`flex min-h-[42px] w-full items-center justify-between gap-3 rounded-input px-3 text-left text-sm text-ink transition-colors ${
+                      idx === 0 && cmdQuery.trim()
+                        ? 'bg-accent font-medium'
+                        : 'hover:bg-subtle'
+                    }`}
                   >
-                    <Icon className="h-4 w-4 text-muted" />
-                    <span>{t(locale, item.labelKey)}</span>
+                    <span className="flex items-center gap-3">
+                      <Icon className="h-4 w-4 text-primary" />
+                      <span>{t(locale, item.labelKey)}</span>
+                    </span>
+                    {idx === 0 && cmdQuery.trim() ? (
+                      <kbd className="rounded border border-border bg-surface px-1.5 py-0.5 text-[10px] text-muted">
+                        Enter
+                      </kbd>
+                    ) : null}
                   </button>
                 );
               })}
