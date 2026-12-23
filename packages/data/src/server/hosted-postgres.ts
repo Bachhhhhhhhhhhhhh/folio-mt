@@ -10,19 +10,52 @@ class HostedPostgresEngine {
       throw new Error('INVALID_FOLIO_DATABASE_URL');
     }
     url.search = '';
+    // Upgrade Supabase Supavisor session pooler (:5432, max 15 clients globally)
+    // to transaction pooler (:6543, 200+ clients) because every query uses
+    // transaction-scoped SET LOCAL RLS inside BEGIN ... COMMIT.
+    if (
+      url.hostname.endsWith('.pooler.supabase.com') &&
+      (url.port === '' || url.port === '5432') &&
+      process.env.FOLIO_DATABASE_KEEP_SESSION_POOLER !== 'true'
+    ) {
+      url.port = '6543';
+    }
     const ca = process.env.FOLIO_DATABASE_CA;
     this.pool = new Pool({
       connectionString: url.toString(),
       ssl: { rejectUnauthorized: true, ...(ca ? { ca } : {}) },
-      max: 10,
-      connectionTimeoutMillis: 15_000,
-      idleTimeoutMillis: 20_000,
+      max: 3,
+      connectionTimeoutMillis: 10_000,
+      idleTimeoutMillis: 10_000,
+      allowExitOnIdle: true,
     });
     this.pool.on('error', () => console.error('FOLIO_DATABASE_IDLE_CONNECTION_FAILED'));
   }
 
+  private async connectWithRetry() {
+    let lastError: unknown;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        return await this.pool.connect();
+      } catch (err) {
+        lastError = err;
+        const msg = err instanceof Error ? err.message : '';
+        const isTransient =
+          msg.includes('EMAXCONNSESSION') ||
+          msg.includes('max clients') ||
+          msg.includes('timeout exceeded') ||
+          msg.includes('Connection terminated');
+        if (!isTransient || attempt === 2) {
+          throw err;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 150 * (attempt + 1)));
+      }
+    }
+    throw lastError;
+  }
+
   private async transaction<T>(run: (tx: QueryExecutor) => Promise<T>): Promise<T> {
-    const client = await this.pool.connect();
+    const client = await this.connectWithRetry();
     let discard = false;
     // Serialize concurrent Promise.all() calls on the same checked-out PoolClient
     // to prevent pg@9 concurrent-query deprecation warnings and protocol contention.
