@@ -8,6 +8,8 @@ import { Badge, Button, Panel } from '@/components/ui';
 const ERROR_MESSAGES: Record<string, string> = {
   supabase_oauth_pending_config:
     'Máy chủ chưa cấu hình NEXT_PUBLIC_SUPABASE_URL và Google Provider trên Supabase Cloud. Xem docs/OPERATIONS.md để gắn OAuth thực hoặc dùng Local Dev Fixture bên dưới khi chạy cục bộ.',
+  google_provider_not_enabled:
+    'Kết nối Supabase Cloud đã sẵn sàng, nhưng Google OAuth Provider chưa được bật trong Supabase Dashboard (Authentication → Providers → Google). Ngay khi chủ dự án bật Google Client ID & Secret, đăng nhập sẽ mở tức thì không cần deploy lại.',
   oauth_consent_denied: 'Bạn đã hủy cấp quyền đăng nhập Google. Bạn có thể thử lại bất kỳ lúc nào.',
   oauth_start_failed: 'Không thể khởi tạo phiên Google OAuth. Vui lòng kiểm tra cấu hình Provider.',
   oauth_exchange_failed: 'Phiên xác thực PKCE đã hết hạn hoặc không hợp lệ. Vui lòng đăng nhập lại.',

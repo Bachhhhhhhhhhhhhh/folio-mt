@@ -20,7 +20,27 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL || request.nextUrl.origin;
+  try {
+    const settingsRes = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/settings`, {
+      headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY! },
+      cache: 'no-store',
+    });
+    if (settingsRes.ok) {
+      const settings = (await settingsRes.json()) as { external?: { google?: boolean } };
+      if (settings?.external && settings.external.google === false) {
+        return NextResponse.redirect(
+          new URL('/login?error=google_provider_not_enabled', request.url)
+        );
+      }
+    }
+  } catch {
+    // Non-blocking fallback to standard OAuth initiation
+  }
+
+  const appUrl =
+    process.env.VERCEL_ENV === 'production' && process.env.NEXT_PUBLIC_APP_URL
+      ? process.env.NEXT_PUBLIC_APP_URL.replace(/\/+$/, '')
+      : request.nextUrl.origin;
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: 'google',

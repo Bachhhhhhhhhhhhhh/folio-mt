@@ -2,7 +2,8 @@
   "expo": {
     "name": "Folio MT",
     "slug": "folio-mt",
-    "version": "0.1.0",
+    "version": "1.0.0",
+    "icon": "./assets/icon.png",
     "orientation": "portrait",
     "scheme": "foliomt",
     "userInterfaceStyle": "automatic",
@@ -12,6 +13,11 @@
     },
     "android": {
       "package": "app.foliomt.client",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#3B5D46"
+      },
       "intentFilters": [
         {
           "action": "VIEW",

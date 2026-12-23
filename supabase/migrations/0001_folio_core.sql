@@ -22,20 +22,28 @@ BEGIN
 END
 $$;
 
-CREATE SCHEMA IF NOT EXISTS auth;
 CREATE SCHEMA IF NOT EXISTS private_grading;
-
-CREATE TABLE IF NOT EXISTS auth.users (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  email TEXT UNIQUE,
-  raw_user_meta_data JSONB NOT NULL DEFAULT '{}'::jsonb,
-  email_confirmed_at TIMESTAMPTZ,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
-);
 
 DO $compatibility$
 BEGIN
+  IF to_regnamespace('auth') IS NULL THEN
+    EXECUTE 'CREATE SCHEMA auth';
+    EXECUTE 'GRANT USAGE ON SCHEMA auth TO anon, authenticated, service_role';
+  END IF;
+
+  IF to_regclass('auth.users') IS NULL THEN
+    EXECUTE $users_table$
+    CREATE TABLE auth.users (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      email TEXT UNIQUE,
+      raw_user_meta_data JSONB NOT NULL DEFAULT '{}'::jsonb,
+      email_confirmed_at TIMESTAMPTZ,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    );
+    $users_table$;
+  END IF;
+
   IF to_regprocedure('auth.uid()') IS NULL THEN
     EXECUTE $definition$
     CREATE FUNCTION auth.uid()
@@ -85,7 +93,6 @@ END
 $compatibility$;
 
 GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
-GRANT USAGE ON SCHEMA auth TO anon, authenticated, service_role;
 REVOKE ALL ON SCHEMA private_grading FROM PUBLIC, anon, authenticated;
 GRANT ALL ON SCHEMA private_grading TO service_role;
 

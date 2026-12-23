@@ -16,6 +16,7 @@ BEGIN
     RAISE EXCEPTION 'FOLIO_PERSONAL_DOCS_BUCKET_MUST_BE_PRIVATE';
   END IF;
 
+  DROP POLICY IF EXISTS folio_private_cv_boundary ON storage.objects;
   CREATE POLICY folio_private_cv_boundary ON storage.objects
     AS RESTRICTIVE
     TO PUBLIC
@@ -28,6 +29,7 @@ BEGIN
       OR (public.is_active_member() AND split_part(name, '/', 1) = auth.uid()::text)
     );
 
+  DROP POLICY IF EXISTS folio_private_cv_owner ON storage.objects;
   CREATE POLICY folio_private_cv_owner ON storage.objects
     FOR ALL TO authenticated
     USING (bucket_id = 'personal-docs')
