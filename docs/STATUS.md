@@ -1,5 +1,17 @@
 # FOLIO MT — BÁO CÁO TRẠNG THÁI, BẰNG CHỨNG & BÀN GIAO (STATUS)
 
+## Trạng thái Triển khai Production & Phát hành — 23/12/2026
+
+- **Production Web URL (Vercel):** `https://folio-mt-staging.vercel.app` (`READY`, tắt Vercel SSO wall cho người dùng cuối, `NODE_ENV=production` khóa hoàn toàn Dev Fixture, `X-Frame-Options: DENY`).
+- **Android APK Download URL (GitHub Release `v1.0.0`):** `https://github.com/Bachhhhhhhhhhhhhh/folio-mt/releases/download/v1.0.0/folio-mt-v1.0.0.apk` (`90,5 MB`, `application/vnd.android.package-archive`, xác minh chữ ký `apksigner verify`, SHA-256 `21242a3762b1e0820aef9dc7d43a2f3da23ffbeb3bf0d5fe427a5b3b18074fcc`, biên dịch bởi GitHub Actions run `#51224444170`).
+- **iOS PWA Installation URL (Add to Home Screen):** `https://folio-mt-staging.vercel.app` (manifest `/manifest.webmanifest` + Service Worker `/sw.js` hoạt động `200 OK`; lưu ý đây là **PWA**, không phải ứng dụng native iOS/TestFlight vì chưa có Apple Developer Account).
+- **Shared Supabase Backend:** `https://jbswqjfpgrsnnljdezyl.supabase.co` (project `folio-mt-staging`, `ap-southeast-1`, PostgreSQL `17.12`, áp dụng đủ 6 migration `0001`–`0006`, `22` tập đoàn, `30` chương trình MT, `12` học liệu chuẩn hóa, `17` câu hỏi Aptitude + `private_grading`, `9` đề Case Lab, private bucket `personal-docs`, tài khoản runtime ít quyền `folio_app_login` qua Supavisor pooler + TLS CA).
+- **Mã mời Cohort mặc định cho nhóm bạn:** `FOLIO-MT-2027` (tối đa `35` lượt kích hoạt, hạn `180` ngày; tài khoản Google chủ dự án cấu hình trong `FOLIO_BOOTSTRAP_ADMIN_EMAILS` tự động là Admin khi đăng nhập Google).
+- **Hạn chế duy nhất còn lại để mở khóa đăng nhập Google trực tiếp:** Trên Supabase Auth (`https://supabase.com/dashboard/project/jbswqjfpgrsnnljdezyl/auth/providers`), cờ `external.google` hiện đang là `false` (cần chủ dự án dán Google OAuth Client ID & Client Secret một lần duy nhất; ngay khi bật, nút **Đăng nhập bằng Google** trên cả Web, Android APK và iOS PWA sẽ hoạt động ngay lập tức mà không cần deploy lại).
+- **PR #1 (`codex/production-hardening`):** Đã hợp nhất hoàn toàn (`MERGED`) vào nhánh chính `feat/folio-mt-build`, giữ nguyên 100% các bản vá của Codex.
+
+---
+
 ## Checkpoint Codex — 22/12/2026
 
 **NO_GO cho web production và phát hành native.** Baseline đã đọc từ GitHub là commit `679d282049d404e229c96aed942bfd99c583e386` trên nhánh mặc định `feat/folio-mt-build`. Các thay đổi ở `codex/production-hardening` bổ sung đường kết nối PostgreSQL/Storage cố định cho cloud, luồng xác thực native qua API, PWA offline, CI browser và điều chỉnh Expo SDK.
