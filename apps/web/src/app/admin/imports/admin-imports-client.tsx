@@ -2,9 +2,22 @@
 
 import React, { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { AlertTriangle, CheckCircle2, KeyRound, RefreshCw } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Copy, KeyRound, RefreshCw, Trash2 } from 'lucide-react';
 import { folioQueryKeys } from '@folio/data';
 import { Badge, Button, PageHeader, Panel } from '@/components/ui';
+
+interface SavedInvitation {
+  id: string;
+  code_hint: string;
+  intended_email: string | null;
+  granted_role: string;
+  single_use: boolean;
+  max_uses: number;
+  used_count: number;
+  expires_at: string;
+  revoked_at: string | null;
+  created_at: string;
+}
 
 interface AdminImportsPayload {
   runs: Array<{
@@ -40,14 +53,29 @@ interface AdminImportsPayload {
 
 export function AdminImportsClient({ userId }: { userId: string }) {
   const queryClient = useQueryClient();
-  const [createdInviteCode, setCreatedInviteCode] = useState<string | null>(null);
-  const [intendedEmail, setIntendedEmail] = useState('');
+  const [customInviteCode, setCustomInviteCode] = useState('');
+  const [maxUses, setMaxUses] = useState(30);
+  const [expiresInDays, setExpiresInDays] = useState(180);
+  const [inviteMessage, setInviteMessage] = useState<string | null>(null);
+  const [inviteError, setInviteError] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const { data, isLoading } = useQuery<AdminImportsPayload>({
     queryKey: folioQueryKeys.adminImports(userId),
     queryFn: async () => {
       const res = await fetch('/api/admin/imports', { cache: 'no-store' });
       if (!res.ok) throw new Error('ADMIN_IMPORTS_FAILED');
+      return res.json();
+    },
+  });
+
+  const { data: invitesData, refetch: refetchInvites } = useQuery<{
+    invitations: SavedInvitation[];
+  }>({
+    queryKey: ['folio', userId, 'admin-invites'],
+    queryFn: async () => {
+      const res = await fetch('/api/invites', { cache: 'no-store' });
+      if (!res.ok) throw new Error('INVITES_LOAD_FAILED');
       return res.json();
     },
   });
@@ -85,20 +113,53 @@ export function AdminImportsClient({ userId }: { userId: string }) {
 
   const createCohortInvite = async (e: React.FormEvent) => {
     e.preventDefault();
+    setInviteError(null);
+    setInviteMessage(null);
+    const trimmed = customInviteCode.trim();
+    if (trimmed.length > 0 && trimmed.length < 4) {
+      setInviteError('Mã mời tự nhập cần ít nhất 4 ký tự.');
+      return;
+    }
     const res = await fetch('/api/invites', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         action: 'create',
-        intendedEmail: intendedEmail.trim() || undefined,
-        maxUses: 1,
-        expiresInDays: 7,
+        customCode: trimmed || undefined,
+        maxUses,
+        expiresInDays,
       }),
     });
-    const json = (await res.json()) as { rawCode?: string };
-    if (res.ok && json.rawCode) {
-      setCreatedInviteCode(json.rawCode);
-      setIntendedEmail('');
+    const json = (await res.json()) as { rawCode?: string; error?: string };
+    if (!res.ok) {
+      setInviteError(json.error ?? 'Không thể lưu mã mời.');
+      return;
+    }
+    if (json.rawCode) {
+      setInviteMessage(`Đã lưu mã mời: ${json.rawCode}`);
+      setCustomInviteCode('');
+      void refetchInvites();
+    }
+  };
+
+  const revokeInvite = async (invitationId: string) => {
+    const res = await fetch('/api/invites', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'revoke', invitationId }),
+    });
+    if (res.ok) {
+      void refetchInvites();
+    }
+  };
+
+  const copyCode = async (id: string, code: string) => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId((curr) => (curr === id ? null : curr)), 1800);
+    } catch {
+      // ignore clipboard errors
     }
   };
 
@@ -171,30 +232,121 @@ export function AdminImportsClient({ userId }: { userId: string }) {
         ))}
       </div>
 
-      {/* Cohort Invite Generator */}
-      <Panel className="p-5">
-        <h2 className="text-sm font-semibold text-ink">Cấp mã mời một lần cho thành viên Beta</h2>
-        <form onSubmit={createCohortInvite} className="mt-3 flex flex-col gap-2.5 sm:flex-row">
+      {/* Custom Cohort Invite Code Manager */}
+      <Panel className="space-y-4 p-5">
+        <div>
+          <h2 className="text-sm font-semibold text-ink">
+            Tạo &amp; Lưu mã mời thành viên (không cần Gmail)
+          </h2>
+          <p className="mt-0.5 text-xs text-muted">
+            Nhập mã mời tùy ý bạn muốn dùng (hoặc để trống để hệ thống tự sinh), bấm Lưu là mã có hiệu lực ngay và được lưu lại ngay bên dưới.
+          </p>
+        </div>
+
+        <form onSubmit={createCohortInvite} className="grid grid-cols-1 gap-2.5 sm:grid-cols-12">
           <input
-            type="email"
-            value={intendedEmail}
-            onChange={(e) => setIntendedEmail(e.target.value)}
-            placeholder="Email thành viên (tùy chọn khóa theo đúng Gmail)..."
-            aria-label="Email người được mời"
-            className="min-h-[40px] flex-1 rounded-input border border-border bg-surface px-3 text-xs text-ink"
+            type="text"
+            value={customInviteCode}
+            onChange={(e) => setCustomInviteCode(e.target.value)}
+            placeholder="Nhập mã mời tự chọn (VD: BACH-MT-2027, NHOM-CASE-01)..."
+            aria-label="Mã mời tự nhập"
+            className="min-h-[40px] rounded-input border border-border bg-surface px-3 font-mono text-xs text-ink sm:col-span-6"
           />
-          <Button type="submit" size="sm">
+          <select
+            aria-label="Số lượt sử dụng"
+            value={maxUses}
+            onChange={(e) => setMaxUses(Number(e.target.value))}
+            className="min-h-[40px] rounded-input border border-border bg-surface px-2.5 text-xs text-ink sm:col-span-2"
+          >
+            <option value={1}>1 lượt</option>
+            <option value={10}>10 lượt</option>
+            <option value={30}>30 lượt</option>
+            <option value={100}>100 lượt</option>
+            <option value={500}>500 lượt</option>
+          </select>
+          <select
+            aria-label="Thời hạn mã mời"
+            value={expiresInDays}
+            onChange={(e) => setExpiresInDays(Number(e.target.value))}
+            className="min-h-[40px] rounded-input border border-border bg-surface px-2.5 text-xs text-ink sm:col-span-2"
+          >
+            <option value={7}>7 ngày</option>
+            <option value={30}>30 ngày</option>
+            <option value={180}>180 ngày</option>
+            <option value={365}>365 ngày</option>
+          </select>
+          <Button type="submit" size="sm" className="sm:col-span-2">
             <KeyRound className="h-3.5 w-3.5" />
-            <span>Tạo mã mời 1 lần (7 ngày)</span>
+            <span>Lưu mã mời</span>
           </Button>
         </form>
-        {createdInviteCode ? (
-          <p className="mt-2.5 text-xs text-ink">
-            Mã mời vừa tạo:{' '}
-            <code className="rounded bg-subtle px-2 py-1 font-mono font-bold text-primary">
-              {createdInviteCode}
-            </code>
-          </p>
+
+        {inviteError ? (
+          <p className="text-xs font-medium text-danger">{inviteError}</p>
+        ) : null}
+        {inviteMessage ? (
+          <p className="text-xs font-medium text-primary">{inviteMessage}</p>
+        ) : null}
+
+        {/* Saved Invite Codes List */}
+        {invitesData && invitesData.invitations.length > 0 ? (
+          <div className="space-y-2 border-t border-border pt-3">
+            <p className="text-xs font-semibold text-ink">
+              Danh sách mã mời đã lưu ({invitesData.invitations.length})
+            </p>
+            <div className="divide-y divide-border rounded-input border border-border bg-bg">
+              {invitesData.invitations.map((inv) => {
+                const isExpired = new Date(inv.expires_at).getTime() < Date.now();
+                const isUsedUp = inv.used_count >= inv.max_uses;
+                const isActive = !inv.revoked_at && !isExpired && !isUsedUp;
+                return (
+                  <div
+                    key={inv.id}
+                    className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs"
+                  >
+                    <div className="flex flex-wrap items-center gap-2">
+                      <code className="rounded bg-surface px-2 py-0.5 font-mono font-semibold text-ink">
+                        {inv.code_hint}
+                      </code>
+                      <Badge tone={isActive ? 'success' : 'neutral'}>
+                        {inv.revoked_at
+                          ? 'Đã thu hồi'
+                          : isExpired
+                            ? 'Hết hạn'
+                            : isUsedUp
+                              ? 'Hết lượt'
+                              : 'Đang hoạt động'}
+                      </Badge>
+                      <span className="text-muted">
+                        Đã dùng {inv.used_count}/{inv.max_uses} · Hết hạn{' '}
+                        {new Date(inv.expires_at).toLocaleDateString('vi-VN')}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => copyCode(inv.id, inv.code_hint)}
+                        className="inline-flex items-center gap-1 rounded-input border border-border bg-surface px-2 py-1 text-[11px] font-medium text-ink hover:bg-subtle"
+                      >
+                        <Copy className="h-3 w-3" />
+                        <span>{copiedId === inv.id ? 'Đã chép' : 'Chép'}</span>
+                      </button>
+                      {isActive ? (
+                        <button
+                          type="button"
+                          onClick={() => revokeInvite(inv.id)}
+                          className="inline-flex items-center gap-1 rounded-input border border-danger/30 bg-danger-subtle px-2 py-1 text-[11px] font-medium text-danger hover:opacity-90"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                          <span>Thu hồi</span>
+                        </button>
+                      ) : null}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         ) : null}
       </Panel>
 

@@ -11,9 +11,10 @@ const RedeemSchema = z.object({
 
 const CreateSchema = z.object({
   action: z.literal('create'),
+  customCode: z.string().trim().min(4).max(64).optional().or(z.literal('')),
   intendedEmail: z.string().trim().email().optional().or(z.literal('')),
-  maxUses: z.number().int().min(1).max(30).default(1),
-  expiresInDays: z.number().int().min(1).max(30).default(7),
+  maxUses: z.number().int().min(1).max(500).default(20),
+  expiresInDays: z.number().int().min(1).max(365).default(30),
 });
 
 const RevokeSchema = z.object({
@@ -83,27 +84,44 @@ export async function POST(request: NextRequest) {
   if (body?.action === 'create') {
     const parsed = CreateSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ error: 'Thông tin tạo mã mời chưa hợp lệ.' }, { status: 400 });
+      return NextResponse.json(
+        { error: 'Mã mời cần dài từ 4 đến 64 ký tự.' },
+        { status: 400 }
+      );
     }
-    const rawCode = `FMT-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
-    const codeHint = rawCode.slice(-4);
+    const rawCode =
+      parsed.data.customCode && parsed.data.customCode.length >= 4
+        ? parsed.data.customCode.trim()
+        : `FMT-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+    const codeHint = rawCode;
     const singleUse = parsed.data.maxUses === 1;
 
-    await engine.asUser(session, (tx) =>
-      tx.query(
-        `INSERT INTO public.invitations (token_hash, code_hint, intended_email, single_use, max_uses, expires_at, created_by)
-         VALUES ($1, $2, $3, $4, $5, now() + ($6::text || ' days')::interval, $7)`,
-        [
-          hashInviteToken(rawCode),
-          codeHint,
-          parsed.data.intendedEmail ? parsed.data.intendedEmail.toLowerCase() : null,
-          singleUse,
-          parsed.data.maxUses,
-          String(parsed.data.expiresInDays),
-          session.userId,
-        ]
-      )
-    );
+    try {
+      await engine.asUser(session, (tx) =>
+        tx.query(
+          `INSERT INTO public.invitations (token_hash, code_hint, intended_email, single_use, max_uses, expires_at, created_by)
+           VALUES ($1, $2, $3, $4, $5, now() + ($6::text || ' days')::interval, $7)`,
+          [
+            hashInviteToken(rawCode),
+            codeHint,
+            parsed.data.intendedEmail ? parsed.data.intendedEmail.toLowerCase() : null,
+            singleUse,
+            parsed.data.maxUses,
+            String(parsed.data.expiresInDays),
+            session.userId,
+          ]
+        )
+      );
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '';
+      if (msg.toLowerCase().includes('unique') || msg.toLowerCase().includes('duplicate')) {
+        return NextResponse.json(
+          { error: 'Mã mời này đã tồn tại trong hệ thống. Vui lòng nhập mã khác.' },
+          { status: 409 }
+        );
+      }
+      throw err;
+    }
 
     return NextResponse.json({ ok: true, rawCode, codeHint });
   }
