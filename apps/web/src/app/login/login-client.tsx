@@ -109,8 +109,12 @@ export function LoginClient({
 
       {/* Main Split Grand Lobby */}
       <main className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 px-4 py-8 lg:grid-cols-12 lg:px-8">
-        {/* Left Column: 3D Celestial Orrery Hero + Editorial Overview (7 cols) */}
-        <section className="space-y-6 lg:col-span-7">
+        {/* Left Column: 3D Celestial Orrery Hero (7 cols) */}
+        <section className="space-y-4 lg:col-span-7">
+          <h1 className="text-xl font-semibold leading-snug tracking-tight text-ink sm:text-2xl">
+            Không gian ôn luyện Management Trainee, Aptitude Test &amp; Business Case có cấu trúc.
+          </h1>
+
           <Lobby3DSphere
             weatherMood={weather.mood}
             cityName={city.name}
@@ -119,49 +123,6 @@ export function LoginClient({
             currentHourBranch={almanac.currentHourBranch}
             isAuspiciousNow={almanac.isAuspiciousNow}
           />
-
-          <div className="space-y-3">
-            <h1 className="text-2xl font-semibold leading-snug tracking-tight text-ink sm:text-3xl">
-              Không gian ôn luyện Management Trainee, Aptitude Test &amp; Business Case có cấu trúc.
-            </h1>
-            <p className="max-w-2xl text-sm leading-relaxed text-muted">
-              Thiết kế riêng cho hành trình 4 vòng tuyển dụng tập đoàn lớn. Ghi chú, bài giải Case,
-              câu chuyện STAR, CV cá nhân và tiến độ ứng tuyển được cô lập theo từng tài khoản bằng
-              PostgreSQL Row-Level Security.
-            </p>
-          </div>
-
-          <dl className="grid grid-cols-1 gap-3 border-t border-border pt-5 sm:grid-cols-2">
-            <div className="space-y-0.5">
-              <dt className="text-xs font-semibold text-ink">01 · Hồ sơ &amp; 22 Chương trình MT</dt>
-              <dd className="text-xs leading-relaxed text-muted">
-                Theo dõi lịch mở đơn Unilever, Nestlé, Suntory PepsiCo, Shopee, Techcombank, Masan...
-              </dd>
-            </div>
-            <div className="space-y-0.5">
-              <dt className="text-xs font-semibold text-ink">02 · 2.017 Câu Aptitude Bấm giờ</dt>
-              <dd className="text-xs leading-relaxed text-muted">
-                Luyện Numerical, Verbal (T/F/CS), Logical &amp; SJT với đồng hồ server và lời giải chi tiết.
-              </dd>
-            </div>
-            <div className="space-y-0.5">
-              <dt className="text-xs font-semibold text-ink">03 · 506 Câu STAR &amp; CV riêng</dt>
-              <dd className="text-xs leading-relaxed text-muted">
-                Ngân hàng STAR cá nhân song ngữ, checklist CV 1 trang và vùng lưu trữ tệp CV khóa quyền riêng.
-              </dd>
-            </div>
-            <div className="space-y-0.5">
-              <dt className="text-xs font-semibold text-ink">04 · 509 Case Lab, 3D Lab &amp; Game MT</dt>
-              <dd className="text-xs leading-relaxed text-muted">
-                213 giáo trình đa trang, mô hình 3D WebGL xoay 360°, 30 công thức LaTeX &amp; game điều hành MT.
-              </dd>
-            </div>
-          </dl>
-
-          <p className="text-xs leading-relaxed text-muted">
-            Folio MT là công cụ học tập độc lập của nhóm nghiên cứu cá nhân; không liên kết hoặc đại
-            diện chính thức cho bất kỳ doanh nghiệp tuyển dụng nào.
-          </p>
         </section>
 
         {/* Right Column: Google Sign-In + Weather, Giờ Hoàng Đạo & Tử vi (5 cols) */}

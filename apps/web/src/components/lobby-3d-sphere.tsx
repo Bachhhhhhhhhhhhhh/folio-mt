@@ -382,7 +382,7 @@ export function Lobby3DSphere({
       {/* Interactive WebGL Canvas */}
       <div
         ref={containerRef}
-        className="h-[340px] w-full cursor-grab active:cursor-grabbing sm:h-[390px]"
+        className="h-[360px] w-full cursor-grab active:cursor-grabbing sm:h-[460px] lg:h-[540px]"
         aria-label="Mô hình Thiên Cầu Hoàng Đạo 3D WebGL tương tác xoay 360 độ"
       />
 
