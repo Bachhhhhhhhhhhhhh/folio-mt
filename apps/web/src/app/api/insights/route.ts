@@ -14,7 +14,7 @@ export async function GET() {
   }
 
   const data = await engine.asUser(session, async (tx) => {
-    const [tasksRes, readingRes, quizRes, caseRes, starRes, sessionsByRoundRes] =
+    const [tasksRes, readingRes, quizRes, caseRes, starRes, sessionsByRoundRes, recentSessionsRes] =
       await Promise.all([
         tx.query<{ round_number: number; status: 'todo' | 'in_progress' | 'done' }>(
           'SELECT round_number, status FROM public.tasks'
@@ -44,6 +44,13 @@ export async function GET() {
            FROM public.study_sessions
            GROUP BY round_number
            ORDER BY round_number ASC`
+        ),
+        tx.query<{ day: string; minutes: string }>(
+          `SELECT to_char(created_at AT TIME ZONE 'Asia/Ho_Chi_Minh', 'YYYY-MM-DD') AS day,
+                  COALESCE(ROUND(SUM(duration_seconds) / 60.0), 0)::text AS minutes
+           FROM public.study_sessions
+           WHERE created_at >= now() - interval '14 days'
+           GROUP BY 1`
         ),
       ]);
 
@@ -82,6 +89,38 @@ export async function GET() {
       readingRes.rows.length > 0 ||
       totalStudyMinutes > 0;
 
+    // Build 14-day daily activity timeline (study minutes + submitted quizzes)
+    const minutesByDay = new Map<string, number>();
+    for (const row of recentSessionsRes.rows) {
+      minutesByDay.set(row.day, Number(row.minutes ?? '0'));
+    }
+    const quizzesByDay = new Map<string, number>();
+    for (const q of quizRes.rows) {
+      if (!q.submitted_at) continue;
+      const dayKey = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Ho_Chi_Minh',
+      }).format(new Date(q.submitted_at));
+      quizzesByDay.set(dayKey, (quizzesByDay.get(dayKey) ?? 0) + 1);
+    }
+
+    const dailyActivity: Array<{ day: string; label: string; minutes: number; quizzes: number }> = [];
+    const nowMs = Date.now();
+    for (let i = 13; i >= 0; i--) {
+      const d = new Date(nowMs - i * 86_400_000);
+      const dayKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(d);
+      const label = new Intl.DateTimeFormat('vi-VN', {
+        timeZone: 'Asia/Ho_Chi_Minh',
+        day: '2-digit',
+        month: '2-digit',
+      }).format(d);
+      dailyActivity.push({
+        day: dayKey,
+        label,
+        minutes: minutesByDay.get(dayKey) ?? 0,
+        quizzes: quizzesByDay.get(dayKey) ?? 0,
+      });
+    }
+
     return {
       hasRealActivity,
       totalStudyMinutes,
@@ -106,6 +145,7 @@ export async function GET() {
         durationSeconds: q.duration_seconds ?? 0,
         submittedAt: q.submitted_at,
       })),
+      dailyActivity,
     };
   });
 
